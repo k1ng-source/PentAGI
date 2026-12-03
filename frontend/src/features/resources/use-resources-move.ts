@@ -78,7 +78,7 @@ export function useResourcesMove(): UseResourcesMoveResult {
                     return { kind: 'conflict' };
                 }
 
-                const description = getApiErrorMessage(error, 'Failed to move resource');
+                const description = getApiErrorMessage(error, '移动资源失败');
 
                 toast.error('移动失败', { description });
 
