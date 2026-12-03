@@ -62,7 +62,7 @@ type APIToken = ApiTokenFragmentFragment;
 export const tokenNameSchema = z
     .string()
     .trim()
-    .refine((value) => [...value].length <= 100, 'Token name must be 100 characters or less')
+    .refine((value) => [...value].length <= 100, '令牌名称不能超过 100 个字符')
     .default('');
 
 const createTokenFormSchema = z.object({
@@ -107,18 +107,18 @@ const isTokenExpired = (token: APIToken): boolean => isPast(getTokenExpirationDa
 const getStatusDisplay = (
     token: APIToken,
 ): { label: string; variant: 'default' | 'destructive' | 'outline' | 'secondary' } => {
-    if (token.status === 'active') {
+    if (token.status === '有效') {
         return isTokenExpired(token)
-            ? { label: 'expired', variant: 'destructive' }
-            : { label: 'active', variant: 'default' };
+            ? { label: '已过期', variant: 'destructive' }
+            : { label: '有效', variant: 'default' };
     }
 
-    if (token.status === 'expired') {
-        return { label: 'expired', variant: 'destructive' };
+    if (token.status === '已过期') {
+        return { label: '已过期', variant: 'destructive' };
     }
 
-    if (token.status === 'revoked') {
-        return { label: 'revoked', variant: 'outline' };
+    if (token.status === '已撤销') {
+        return { label: '已撤销', variant: 'outline' };
     }
 
     return { label: token.status, variant: 'secondary' };
