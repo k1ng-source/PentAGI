@@ -56,14 +56,14 @@ export const formSchema = z.object({
         .string()
         .refine((value) => value.trim() !== '', { message: '请输入内容' })
         .refine((value) => [...value].length <= MAX_TEMPLATE_TEXT_LENGTH, {
-            message: `Text must not exceed ${MAX_TEMPLATE_TEXT_LENGTH} characters`,
+            message: `模板内容不能超过 ${MAX_TEMPLATE_TEXT_LENGTH} 个字符`,
         }),
     title: z
         .string()
         .trim()
         .min(1, { message: '请输入标题' })
         .refine((value) => [...value].length <= MAX_TEMPLATE_TITLE_LENGTH, {
-            message: `Title must not exceed ${MAX_TEMPLATE_TITLE_LENGTH} characters`,
+            message: `模板标题不能超过 ${MAX_TEMPLATE_TITLE_LENGTH} 个字符`,
         }),
 });
 
@@ -715,7 +715,7 @@ function TemplateForm({ templateId }: { templateId?: string }) {
 
     const introBlock = (
         <div className="flex flex-col gap-2 text-center">
-            <h2 className="text-2xl font-semibold">{isNew ? 'Create a new template' : 'Edit template'}</h2>
+            <h2 className="text-2xl font-semibold">{isNew ? '新建模板' : '编辑模板'}</h2>
             <p className="text-muted-foreground">填写标题及内容，或使用预设模板。</p>
         </div>
     );
@@ -864,7 +864,7 @@ function TemplateForm({ templateId }: { templateId?: string }) {
                 handleOpenChange={setIsDeleteDialogOpen}
                 isOpen={isDeleteDialogOpen}
                 itemName={templateName ?? undefined}
-                itemType="template"
+                itemType="模板"
             />
             <UnsavedChangesDialog
                 canSave={isValid}
