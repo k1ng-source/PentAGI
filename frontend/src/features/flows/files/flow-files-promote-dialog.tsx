@@ -196,13 +196,11 @@ function FlowFilesPromoteDialogForm({ files, flowId, onClose }: FlowFilesPromote
                     <DialogDescription>
                         {isMulti ? (
                             <>
-                                Promote every selected entry from this flow into your global resource library so you can
-                                reuse them in other flows.
+                                将当前流程中选中的所有项目保存到全局资源库，以便在其他流程中复用。
                             </>
                         ) : (
                             <>
-                                Promote <code>{files[0].path}</code> from this flow into your global resource library so
-                                you can reuse it in other flows.
+                                将当前流程中的 <code>{files[0].path}</code> 保存到全局资源库，以便在其他流程中复用。
                             </>
                         )}
                     </DialogDescription>
@@ -236,13 +234,11 @@ function FlowFilesPromoteDialogForm({ files, flowId, onClose }: FlowFilesPromote
                                     <FormDescription>
                                         {isMulti ? (
                                             <>
-                                                Relative directory inside your resource library. Leave empty for the
-                                                root. Each item keeps its current filename.
+                                                资源库中的相对目录。留空表示资源库根目录。每个项目保留当前文件名。
                                             </>
                                         ) : (
                                             <>
-                                                Relative path inside your resource library. Use <code>/</code> to nest
-                                                into subdirectories.
+                                                资源库中的相对路径。使用 <code>/</code> 可创建子目录。
                                             </>
                                         )}
                                     </FormDescription>
@@ -268,7 +264,7 @@ function FlowFilesPromoteDialogForm({ files, flowId, onClose }: FlowFilesPromote
                                 }}
                                 overwriteLabel={overwriteCtaLabel}
                                 primaryIcon={BookmarkPlus}
-                                primaryLabel="Save"
+                                primaryLabel="保存"
                                 primaryType="submit"
                             />
                         </div>
