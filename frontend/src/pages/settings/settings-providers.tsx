@@ -310,8 +310,37 @@ function SettingsProviders() {
             return <div className="text-muted-foreground p-4 text-sm">暂无智能体配置</div>;
         }
 
+        const displayNames: Record<string, string> = {
+            adviser: '顾问智能体',
+            apiKey: 'API 密钥',
+            baseURL: 'API 地址',
+            browser: '浏览器智能体',
+            cacheRead: '缓存读取价格',
+            cacheWrite: '缓存写入价格',
+            coder: '编码智能体',
+            executor: '执行智能体',
+            extraBody: '附加请求体',
+            frequencyPenalty: '频率惩罚',
+            installer: '安装智能体',
+            maxLength: '最大长度',
+            maxOutputTokens: '最大输出 Token 数',
+            maxTokens: '最大 Token 数',
+            minLength: '最小长度',
+            model: '模型',
+            output: '输出价格',
+            price: '价格',
+            reasoning: '推理配置',
+            reflector: '反思智能体',
+            researcher: '研究智能体',
+            searcher: '搜索智能体',
+            simpleJson: 'JSON 输出智能体',
+            temperature: '温度',
+            topK: 'Top K',
+            topP: 'Top P',
+            vectorStore: '向量存储',
+        };
         const getName = (key: string): string =>
-            key.replaceAll(/([A-Z])/g, ' $1').replace(/^./, (item) => item.toUpperCase());
+            displayNames[key] ?? key.replaceAll(/([A-Z])/g, ' $1').replace(/^./, (item) => item.toUpperCase());
 
         const formatValue = (value: boolean | number | string): string =>
             typeof value === 'boolean' ? (value ? '是' : '否') : String(value);
