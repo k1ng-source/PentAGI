@@ -89,7 +89,7 @@ Action plan:
 3. Authentication & Session: test for broken authentication, session fixation, weak password policies
 4. Business Logic: identify privilege escalation, price manipulation, workflow bypass opportunities
 5. Report: document all findings with reproduction steps and proof-of-concept exploits`,
-        title: 'Web Application Security Assessment',
+        title: 'Web 应用安全评估',
     },
     {
         text: `Perform network infrastructure reconnaissance of target: {{TARGET_NETWORK}}
@@ -103,7 +103,7 @@ Action plan:
 6. Banner Grabbing: collect detailed service information for exploit research
 7. Network Diagram: create visual map of discovered infrastructure
 8. Report: prioritized list of hosts, services, and potential attack vectors`,
-        title: 'Network Infrastructure Discovery & Mapping',
+        title: '网络基础设施探测与测绘',
     },
     {
         text: `Conduct Active Directory security assessment for domain: {{DOMAIN_NAME}}
@@ -117,7 +117,7 @@ Action plan:
 6. Persistence: identify opportunities for golden ticket, silver ticket, DCSync rights
 7. Domain Admin Path: map attack path from current privileges to Domain Admin
 8. Report: document attack chain, compromised accounts, security gaps in AD configuration`,
-        title: 'Active Directory Penetration Test',
+        title: 'Active Directory 渗透测试',
     },
     {
         text: `Perform comprehensive API security assessment: {{API_BASE_URL}}
@@ -132,7 +132,7 @@ Action plan:
 7. Security Misconfiguration: check CORS policy, security headers, verbose error messages
 8. GraphQL Specific (if applicable): test introspection, query depth limits, batching attacks
 9. Report: document API vulnerabilities with curl/Postman proof-of-concepts`,
-        title: 'API Security Testing',
+        title: 'API 安全测试',
     },
     {
         text: `Perform security audit of AWS infrastructure: {{AWS_ACCOUNT_ID or DOMAIN}}
@@ -147,7 +147,7 @@ Action plan:
 7. Lambda Functions: test for function URL exposure, environment variable leaks, IAM role permissions
 8. CloudTrail & Logging: verify logging is enabled, check for security monitoring gaps
 9. Report: prioritized cloud security findings with AWS-specific remediation steps`,
-        title: 'Cloud Infrastructure Security Audit (AWS)',
+        title: '云基础设施安全审计（AWS）',
     },
     {
         text: `Conduct WordPress security assessment: {{WORDPRESS_URL}}
@@ -164,7 +164,7 @@ Action plan:
 9. XSS Testing: test comments, search, contact forms, custom fields
 10. Configuration Issues: check wp-config.php exposure, directory listing, sensitive file access
 11. Report: document WordPress-specific vulnerabilities with exploit steps`,
-        title: 'WordPress Security Assessment',
+        title: 'WordPress 安全评估',
     },
     {
         text: `Perform external attack surface assessment for organization: {{ORGANIZATION_NAME or DOMAIN}}
@@ -180,7 +180,7 @@ Action plan:
 8. Third-Party Integrations: identify SaaS applications, API endpoints, partner integrations
 9. Vulnerability Prioritization: identify internet-facing critical vulnerabilities
 10. Report: comprehensive external attack surface map with risk-prioritized findings`,
-        title: 'External Attack Surface Assessment',
+        title: '外部攻击面评估',
     },
     {
         text: `Conduct internal network penetration test from position: {{INITIAL_ACCESS_LEVEL}}
@@ -196,7 +196,7 @@ Action plan:
 8. Data Exfiltration: identify sensitive data locations, test data loss prevention controls
 9. Persistence: establish persistent access mechanisms
 10. Report: document internal security posture, attack path visualization, remediation priorities`,
-        title: 'Internal Network Penetration Test',
+        title: '内网渗透测试',
     },
     {
         text: `Perform security testing of mobile application backend API: {{API_URL}}
@@ -212,7 +212,7 @@ Action plan:
 8. Rate Limiting: test brute force protection on login, API rate limits, account lockout
 9. Deep Linking: test for deep link hijacking, intent redirection (Android), URL scheme abuse (iOS)
 10. Report: mobile-specific vulnerabilities with mitigation recommendations`,
-        title: 'Mobile Application Security Testing (API Backend)',
+        title: '移动应用安全测试（API 后端）',
     },
     {
         text: `Assess DevOps infrastructure and CI/CD pipeline security: {{ORGANIZATION}}
@@ -228,7 +228,7 @@ Action plan:
 8. Infrastructure as Code: review Terraform/Ansible for misconfigurations, overly permissive IAM roles
 9. Monitoring & Logging: verify security logging, test log tampering, check for security monitoring gaps
 10. Report: DevOps security findings with secure pipeline recommendations`,
-        title: 'DevOps & CI/CD Pipeline Security',
+        title: 'DevOps 与 CI/CD 流水线安全',
     },
     {
         text: `Conduct database security assessment: {{DATABASE_TYPE}} at {{HOST:PORT}}
@@ -244,7 +244,7 @@ Action plan:
 8. Backup Security: test backup file access, check backup encryption, verify backup restoration procedures
 9. Audit Logging: verify audit logs enabled, test log tampering, check retention policies
 10. Report: database-specific security findings with hardening recommendations`,
-        title: 'Database Security Assessment',
+        title: '数据库安全评估',
     },
 ];
 
@@ -350,7 +350,7 @@ function TemplateForm({ templateId }: { templateId?: string }) {
             // Send the server's current `text`, not the form's, so renaming the title never persists the
             // user's unsaved body edits — those stay dirty in the form (kept by `keepDirtyValues`) until they save.
             await updateTemplate(templateId, { text: template.text, title: newTitle });
-            toast.success('Template renamed successfully');
+            toast.success('模板重命名成功');
             handleTemplateRenameCancel();
         } catch {
             // Error already handled in provider with toast
@@ -482,14 +482,14 @@ function TemplateForm({ templateId }: { templateId?: string }) {
                                                 className="max-w-64 min-w-0 cursor-text truncate select-none"
                                                 onDoubleClick={handleTemplateRenameStart}
                                             >
-                                                {templateName ?? 'Template'}
+                                                {templateName ?? '模板'}
                                             </BreadcrumbPage>
                                         </TooltipTrigger>
                                         <TooltipContent>双击重命名</TooltipContent>
                                     </Tooltip>
                                 ) : (
                                     <BreadcrumbPage className="min-w-0 truncate">
-                                        {isNew ? 'New template' : (templateName ?? 'Template')}
+                                        {isNew ? '新建模板' : (templateName ?? '模板')}
                                     </BreadcrumbPage>
                                 )}
                             </BreadcrumbItem>
@@ -503,14 +503,14 @@ function TemplateForm({ templateId }: { templateId?: string }) {
                                 controller={templateNav}
                                 renderItem={renderTemplateItem}
                                 sheetIcon={<FileText className="size-4" />}
-                                sheetTitle="Templates"
+                                sheetTitle="模板"
                             />
                         )}
                         <AppHeaderAction
                             disabled={isTemplatePending || (!isNew && !hasUnsavedChanges)}
                             form="template-form"
                             icon={<Save />}
-                            label={isNew ? 'Create' : 'Save'}
+                            label={isNew ? '创建' : '保存'}
                             loading={isSaving}
                             type="submit"
                         />
@@ -542,7 +542,7 @@ function TemplateForm({ templateId }: { templateId?: string }) {
                                                     <div className="-my-1.5 -mr-2 ml-auto flex items-center">
                                                         <DetailNavigationButtons<Template>
                                                             controller={templateNav}
-                                                            sheetTitle="Templates"
+                                                            sheetTitle="模板"
                                                             size="sm"
                                                         />
                                                     </div>
@@ -569,7 +569,7 @@ function TemplateForm({ templateId }: { templateId?: string }) {
                                         className="-my-1.5 -mr-2 ml-auto"
                                         mode={viewMode}
                                         onModeChange={setViewMode}
-                                        rawTooltip="Edit the raw template"
+                                        rawTooltip="编辑原始模板"
                                     />
                                 </DropdownMenuItem>
                                 {!isNew && (
@@ -603,7 +603,7 @@ function TemplateForm({ templateId }: { templateId?: string }) {
                     controller={templateNav}
                     renderItem={renderTemplateItem}
                     sheetIcon={<FileText className="size-4" />}
-                    sheetTitle="Templates"
+                    sheetTitle="模板"
                 />
             )}
         </>
