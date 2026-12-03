@@ -508,7 +508,7 @@ function SettingsAPITokens() {
                         title="令牌 ID"
                     />
                 ),
-                meta: { columnMenuLabel: 'Token ID', searchable: true },
+                meta: { columnMenuLabel: '令牌 ID', searchable: true },
                 size: 200,
             },
             {
@@ -657,7 +657,7 @@ function SettingsAPITokens() {
                         title="创建时间"
                     />
                 ),
-                meta: { columnMenuLabel: 'Created' },
+                meta: { columnMenuLabel: '创建时间' },
                 size: 120,
                 sortingFn: (rowA, rowB) => {
                     const dateA = new Date(rowA.getValue('createdAt') as string);
