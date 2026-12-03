@@ -89,9 +89,9 @@ function NewFlow() {
                             placeholder={
                                 !isLoading
                                     ? flowType === 'automation'
-                                        ? 'Describe what you would like PentAGI to test...'
-                                        : 'What would you like me to help you with?'
-                                    : 'Creating a new flow...'
+                                        ? '请描述希望 PentAGI 执行的测试任务…'
+                                        : '请描述你需要协助完成的工作…'
+                                    : '正在创建新流程…'
                             }
                             type={flowType}
                         />
