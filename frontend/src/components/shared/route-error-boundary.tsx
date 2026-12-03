@@ -28,18 +28,18 @@ const describeFailure = ({
     isOnline: boolean;
 }) => {
     if (isChunk && !isOnline) {
-        return 'You are offline, so this page could not load. It will reload once the connection is back.';
+        return '当前处于离线状态，页面暂时无法加载。网络恢复后将自动重新加载。';
     }
 
     if (isChunk) {
-        return 'A new version was likely just deployed. Reloading will load the latest one.';
+        return '检测到应用可能刚刚更新。重新加载即可使用最新版本。';
     }
 
     if (isDesync) {
-        return 'The page hit a display glitch. Reloading usually clears it.';
+        return '页面显示异常，通常重新加载即可恢复。';
     }
 
-    return 'The page ran into an unexpected error. Reloading usually clears it.';
+    return '页面发生意外错误，通常重新加载即可恢复。';
 };
 
 /**
