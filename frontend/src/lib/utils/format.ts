@@ -1,5 +1,5 @@
 import { format, isThisYear, isToday } from 'date-fns';
-import { enUS } from 'date-fns/locale';
+import { zhCN } from 'date-fns/locale';
 
 const PROVIDER_LABELS: Record<string, string> = {
     github: 'GitHub',
@@ -9,11 +9,52 @@ const PROVIDER_LABELS: Record<string, string> = {
 export const formatAccountProvider = (provider?: string): null | string =>
     provider ? (PROVIDER_LABELS[provider] ?? provider) : null;
 
-export const formatName = (name?: string): string =>
-    (name || '')
+const NAME_LABELS: Record<string, string> = {
+    active: '活跃',
+    advice: '建议',
+    adviser: '顾问智能体',
+    answer: '回答',
+    ask: '提问',
+    assistant: '助手',
+    browser: '浏览器',
+    coder: '编码智能体',
+    created: '已创建',
+    custom: '自定义',
+    deepseek: 'DeepSeek',
+    enricher: '信息增强智能体',
+    error: '错误',
+    failed: '失败',
+    finished: '已完成',
+    generator: '生成智能体',
+    github: 'GitHub',
+    google: 'Google',
+    installer: '安装智能体',
+    input: '输入',
+    memorist: '记忆智能体',
+    pentester: '渗透测试智能体',
+    primary_agent: '主控智能体',
+    refiner: '优化智能体',
+    reflector: '反思智能体',
+    reporter: '报告智能体',
+    running: '运行中',
+    search: '搜索',
+    searcher: '搜索智能体',
+    simple: '简易智能体',
+    simple_json: 'JSON 输出智能体',
+    summarizer: '总结智能体',
+    terminal: '终端',
+    thoughts: '思考',
+    waiting: '等待中',
+};
+
+export const formatName = (name?: string): string => {
+    const normalized = (name || '').toLowerCase();
+
+    return NAME_LABELS[normalized] ?? normalized
         .split('_')
         .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
         .join(' ');
+};
 
 export const formatDate = (date: Date) => {
     if (isToday(date)) {
@@ -21,7 +62,7 @@ export const formatDate = (date: Date) => {
     }
 
     if (isThisYear(date)) {
-        return format(date, 'HH:mm, d MMM', { locale: enUS });
+        return format(date, 'HH:mm, d MMM', { locale: zhCN });
     }
 
     return format(date, 'HH:mm, d MMM yyyy', { locale: enUS });
@@ -30,7 +71,7 @@ export const formatDate = (date: Date) => {
 export const formatTableDate = (date: Date) =>
     isThisYear(date) ? formatDate(date) : format(date, 'd MMM yyyy', { locale: enUS });
 
-export const formatNumber = (value: number): string => new Intl.NumberFormat('en-US').format(value);
+export const formatNumber = (value: number): string => new Intl.NumberFormat('zh-CN').format(value);
 
 export const formatTokenCount = (count: number): string => {
     if (count >= 1_000_000_000) {
@@ -69,19 +110,19 @@ export const formatDuration = (seconds: number): string => {
         const hours = Math.floor(seconds / 3600);
         const minutes = Math.floor((seconds % 3600) / 60);
 
-        return `${hours}h ${minutes}m`;
+        return `${hours}小时 ${minutes}分钟`;
     }
 
     if (seconds >= 60) {
         const minutes = Math.floor(seconds / 60);
         const remainingSeconds = Math.floor(seconds % 60);
 
-        return `${minutes}m ${remainingSeconds}s`;
+        return `${minutes}分钟 ${remainingSeconds}秒`;
     }
 
     if (seconds >= 1) {
-        return `${seconds.toFixed(1)}s`;
+        return `${seconds.toFixed(1)}秒`;
     }
 
-    return `${(seconds * 1000).toFixed(0)}ms`;
+    return `${(seconds * 1000).toFixed(0)}毫秒`;
 };
