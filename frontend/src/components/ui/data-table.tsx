@@ -211,7 +211,7 @@ function DataTableEmptyState({ entityName, filterValue }: DataTableEmptyStatePro
                 <EmptyTitle>{hasFilter ? '无匹配结果' : `暂无${entityName}`}</EmptyTitle>
                 {hasFilter ? (
                     <EmptyDescription>
-                        No {entityName} match <code>{filterValue}</code>. Try a different query.
+                        没有找到与 <code>{filterValue}</code> 匹配的{entityName}，请尝试其他搜索词。
                     </EmptyDescription>
                 ) : null}
             </EmptyHeader>
@@ -852,12 +852,12 @@ function DataTable<TData, TValue = unknown>({
                 <div className="text-muted-foreground flex-1 text-xs text-nowrap">
                     {totalRows > 0 ? (
                         <>
-                            Showing {rangeStart}–{rangeEnd} of {totalRows}
+                            显示 {rangeStart}–{rangeEnd} 条，共 {totalRows} 条
                         </>
                     ) : empty?.entityName ? (
-                        `No ${empty.entityName}`
+                        `暂无${empty.entityName}`
                     ) : (
-                        'No results'
+                        '暂无结果'
                     )}
                 </div>
                 <div className="flex items-center gap-2">
@@ -893,7 +893,7 @@ function DataTable<TData, TValue = unknown>({
                 </div>
                 {pageCount > 0 ? (
                     <div className="flex items-center justify-center text-xs font-medium lg:w-24">
-                        Page {safePageIndex + 1} of {pageCount}
+                        第 {safePageIndex + 1} 页，共 {pageCount} 页
                     </div>
                 ) : (
                     <div
