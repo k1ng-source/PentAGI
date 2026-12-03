@@ -203,7 +203,7 @@ export function KnowledgeMetaFields({ control, isNew, isSaving }: KnowledgeMetaF
                                                 key={value}
                                                 value={value}
                                             >
-                                                {value}
+                                                {formatName(value)}
                                             </SelectItem>
                                         ))}
                                     </SelectContent>
@@ -237,7 +237,7 @@ export function KnowledgeMetaFields({ control, isNew, isSaving }: KnowledgeMetaF
                                                 key={value}
                                                 value={value}
                                             >
-                                                {value}
+                                                {formatName(value)}
                                             </SelectItem>
                                         ))}
                                     </SelectContent>
