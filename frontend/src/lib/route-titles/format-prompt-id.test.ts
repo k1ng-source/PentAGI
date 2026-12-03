@@ -6,7 +6,7 @@ describe('formatPromptId', () => {
     it.each([
         ['assistant', '助手'],
         ['primaryAgent', '主控智能体'],
-    ['primary_agent', '主控智能体'],
+        ['primary_agent', '主控智能体'],
         ['toolCallFixer', '工具调用修复'],
         ['getShortExecutionContext', '精简执行上下文'],
         ['detectToolCallIdPattern', '工具调用 ID 检测规则'],
