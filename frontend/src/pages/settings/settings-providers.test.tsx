@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { format } from 'date-fns';
+import { formatTableDate } from '@/lib/utils/format';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -75,10 +75,10 @@ describe('SettingsProvidersHeader create menu', () => {
         const user = userEvent.setup();
         render(<SettingsProvidersHeader />);
 
-        await user.click(screen.getByRole('button', { name: /create provider/i }));
+        await user.click(screen.getByRole('button', { name: /创建模型供应商/ }));
 
         expect(screen.queryByRole('menuitem', { name: /MiniMax/ })).not.toBeInTheDocument();
-        expect(screen.queryByRole('menuitem', { name: /Custom/ })).not.toBeInTheDocument();
+        expect(screen.queryByRole('menuitem', { name: /自定义/ })).not.toBeInTheDocument();
         expect(screen.getByRole('menuitem', { name: /Anthropic/ })).toBeInTheDocument();
         expect(screen.getByRole('menuitem', { name: /OpenAI/ })).toBeInTheDocument();
     });
@@ -98,9 +98,9 @@ describe('SettingsProvidersHeader create menu', () => {
         const user = userEvent.setup();
         render(<SettingsProvidersHeader />);
 
-        await user.click(screen.getByRole('button', { name: /create provider/i }));
+        await user.click(screen.getByRole('button', { name: /创建模型供应商/ }));
 
-        expect(screen.getByRole('menuitem', { name: /no available provider types/i })).toBeInTheDocument();
+        expect(screen.getByRole('menuitem', { name: /没有可用的供应商类型/ })).toBeInTheDocument();
         expect(screen.queryByRole('menuitem', { name: /OpenAI/ })).not.toBeInTheDocument();
     });
 });
@@ -129,7 +129,7 @@ describe('SettingsProviders list load states', () => {
         );
 
         expect(screen.getByText('Seeded Provider')).toBeInTheDocument();
-        expect(screen.queryByText('Loading providers...')).not.toBeInTheDocument();
+        expect(screen.queryByText('正在加载模型供应商…')).not.toBeInTheDocument();
     });
 
     it('dates a provider from an earlier year without the time', () => {
@@ -146,8 +146,8 @@ describe('SettingsProviders list load states', () => {
             </MemoryRouter>,
         );
 
-        expect(screen.getByText(format(new Date('2025-06-15T12:00:00Z'), 'd MMM yyyy'))).toBeInTheDocument();
-        expect(screen.getByText(format(new Date('2025-06-16T12:00:00Z'), 'd MMM yyyy'))).toBeInTheDocument();
+        expect(screen.getByText(formatTableDate(new Date('2025-06-15T12:00:00Z')))).toBeInTheDocument();
+        expect(screen.getByText(formatTableDate(new Date('2025-06-16T12:00:00Z')))).toBeInTheDocument();
     });
 });
 
@@ -183,7 +183,7 @@ describe('SettingsProviders agent configuration panel', () => {
 
         await expand();
 
-        expect(screen.getByText('Json:').parentElement).toHaveTextContent('Json: yes');
+        expect(screen.getByText('JSON 模式:').parentElement).toHaveTextContent('JSON 模式: 是');
     });
 
     it('keeps a zero-valued field visible so it reads as zero, not as unset', async () => {
@@ -196,7 +196,7 @@ describe('SettingsProviders agent configuration panel', () => {
 
         await expand();
 
-        expect(screen.getByText('Temperature:').parentElement).toHaveTextContent('Temperature: 0');
+        expect(screen.getByText('温度:').parentElement).toHaveTextContent('温度: 0');
     });
 
     it('drops a price the catalogue never carried instead of printing it as a zero tariff', async () => {
@@ -209,10 +209,10 @@ describe('SettingsProviders agent configuration panel', () => {
 
         await expand();
 
-        expect(screen.queryByText('Price Cache Read:')).not.toBeInTheDocument();
-        expect(screen.queryByText('Price Cache Write:')).not.toBeInTheDocument();
-        expect(screen.getByText('Price Input:').parentElement).toHaveTextContent('Price Input: 2');
-        expect(screen.getByText('Price Output:').parentElement).toHaveTextContent('Price Output: 8');
+        expect(screen.queryByText('价格 缓存读取:')).not.toBeInTheDocument();
+        expect(screen.queryByText('价格 缓存写入:')).not.toBeInTheDocument();
+        expect(screen.getByText('价格 输入:').parentElement).toHaveTextContent('价格 输入: 2');
+        expect(screen.getByText('价格 输出:').parentElement).toHaveTextContent('价格 输出: 8');
     });
 
     it('still omits a field the provider did not set', async () => {
@@ -225,7 +225,7 @@ describe('SettingsProviders agent configuration panel', () => {
 
         await expand();
 
-        expect(screen.queryByText('Temperature:')).not.toBeInTheDocument();
+        expect(screen.queryByText('温度:')).not.toBeInTheDocument();
         expect(screen.queryByText('Top P:')).not.toBeInTheDocument();
     });
 });
