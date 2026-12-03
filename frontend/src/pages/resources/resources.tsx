@@ -554,7 +554,7 @@ function Resources() {
                     handleOpenChange={handleDeleteDialogOpenChange}
                     isOpen={!!deletion.fileToDelete}
                     itemName={deletion.fileToDelete?.name}
-                    itemType={deletion.fileToDelete?.isDir ? 'directory' : 'resource'}
+                    itemType={deletion.fileToDelete?.isDir ? '文件夹' : '资源'}
                     title={deletion.fileToDelete?.isDir ? '删除文件夹' : '删除资源'}
                 />
             </div>
