@@ -49,11 +49,11 @@ type AgentPromptTableData = {
     displayName: string;
     hasHuman: boolean;
     hasSystem: boolean;
-    humanStatus: 'Custom' | 'Default' | 'N/A';
+    humanStatus: '自定义' | '默认' | '不适用';
     humanTemplate?: string;
     humanType?: PromptType;
     name: string;
-    systemStatus: 'Custom' | 'Default' | 'N/A';
+    systemStatus: '自定义' | '默认' | '不适用';
     systemTemplate: string;
     systemType?: PromptType;
 };
@@ -62,7 +62,7 @@ type ToolPromptTableData = {
     displayName: string;
     name: string;
     promptType?: PromptType;
-    status: 'Custom' | 'Default' | 'N/A';
+    status: '自定义' | '默认' | '不适用';
     template: string;
 };
 
@@ -189,7 +189,7 @@ function SettingsPrompts() {
 
             setResetOperation(null);
         } catch (error) {
-            toast.error('Failed to reset prompt', {
+            toast.error('重置提示词失败', {
                 description: error instanceof Error ? error.message : undefined,
             });
         }
@@ -261,11 +261,11 @@ function SettingsPrompts() {
                 displayName: formatPromptId(key),
                 hasHuman: !!(prompts as AgentPrompts)?.human,
                 hasSystem: !!(prompts as AgentPrompts)?.system,
-                humanStatus: (prompts as AgentPrompts)?.human ? (hasCustomHuman ? 'Custom' : 'Default') : 'N/A',
+                humanStatus: (prompts as AgentPrompts)?.human ? (hasCustomHuman ? '自定义' : '默认') : '不适用',
                 humanTemplate: (prompts as AgentPrompts)?.human?.template,
                 humanType,
                 name: key,
-                systemStatus: (prompts as AgentPrompts)?.system ? (hasCustomSystem ? 'Custom' : 'Default') : 'N/A',
+                systemStatus: (prompts as AgentPrompts)?.system ? (hasCustomSystem ? '自定义' : '默认') : '不适用',
                 systemTemplate: (prompts as AgentPrompts)?.system?.template || '',
                 systemType,
             };
@@ -297,7 +297,7 @@ function SettingsPrompts() {
                 displayName: formatPromptId(key),
                 name: key,
                 promptType: toolType,
-                status: (prompt as DefaultPrompt)?.template ? (hasCustomTool ? 'Custom' : 'Default') : 'N/A',
+                status: (prompt as DefaultPrompt)?.template ? (hasCustomTool ? '自定义' : '默认') : '不适用',
                 template: (prompt as DefaultPrompt)?.template || '',
             };
 
@@ -330,7 +330,7 @@ function SettingsPrompts() {
                     </Button>
                 );
             },
-            meta: { columnMenuLabel: 'Agent Name', searchable: true },
+            meta: { columnMenuLabel: '智能体名称', searchable: true },
         },
         {
             accessorKey: 'systemStatus',
@@ -338,7 +338,7 @@ function SettingsPrompts() {
                 const status = row.getValue('systemStatus') as string;
 
                 return (
-                    <Badge variant={status === 'Custom' ? 'default' : status === 'Default' ? 'secondary' : 'outline'}>
+                    <Badge variant={status === '自定义' ? 'default' : status === '默认' ? 'secondary' : 'outline'}>
                         {status}
                     </Badge>
                 );
@@ -353,7 +353,7 @@ function SettingsPrompts() {
                 const status = row.getValue('humanStatus') as string;
 
                 return (
-                    <Badge variant={status === 'Custom' ? 'default' : status === 'Default' ? 'secondary' : 'outline'}>
+                    <Badge variant={status === '自定义' ? 'default' : status === '默认' ? 'secondary' : 'outline'}>
                         {status}
                     </Badge>
                 );
@@ -514,7 +514,7 @@ function SettingsPrompts() {
                 const status = row.getValue('status') as string;
 
                 return (
-                    <Badge variant={status === 'Custom' ? 'default' : status === 'Default' ? 'secondary' : 'outline'}>
+                    <Badge variant={status === '自定义' ? 'default' : status === '默认' ? 'secondary' : 'outline'}>
                         {status}
                     </Badge>
                 );
