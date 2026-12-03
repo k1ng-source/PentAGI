@@ -57,7 +57,7 @@ function FlowSubtask({ searchValue = '', subtask }: FlowSubtaskProps) {
             <FlowTaskStatusIcon
                 className="bg-background ring-border ring-background relative z-1 mt-px rounded-full ring-3"
                 status={status}
-                tooltip={`Subtask ID: ${id}`}
+                tooltip={`子任务 ID：${id}`}
             />
             <div className="flex flex-1 flex-col gap-2">
                 <div className="text-sm">
