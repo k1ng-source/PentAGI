@@ -54,7 +54,7 @@ export function NameChangeForm({ onCancel, onSuccess }: NameChangeFormProps) {
 
             onSuccess?.();
         } catch (err: unknown) {
-            setError(resolveApiErrorMessage(err, ERROR_BY_CODE, 'Failed to update name'));
+            setError(resolveApiErrorMessage(err, ERROR_BY_CODE, '更新显示名称失败'));
         }
     };
 
