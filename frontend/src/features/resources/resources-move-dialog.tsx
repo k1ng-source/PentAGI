@@ -149,11 +149,11 @@ function ResourcesMoveDialogForm({ files, onClose }: ResourcesMoveDialogFormProp
     // errors instead of a silently-dead button). Mirrors FormSubmitButton's requireValid gate.
     const isSubmitDisabled = form.formState.isSubmitted && !form.formState.isValid;
     const titleText = isMulti
-        ? `Move ${files.length} items`
+        ? `移动 ${files.length} 个项目`
         : files[0].isDir
-          ? 'Move directory'
-          : 'Rename or move resource';
-    const overwriteCtaLabel = isMulti ? `Move ${files.length} with overwrite` : 'Move with overwrite';
+          ? '移动目录'
+          : '重命名或移动资源';
+    const overwriteCtaLabel = isMulti ? `覆盖移动 ${files.length} 个项目` : '覆盖移动';
 
     return (
         <>
@@ -168,7 +168,7 @@ function ResourcesMoveDialogForm({ files, onClose }: ResourcesMoveDialogFormProp
                             <>将所有选中项目移动到目标目录。</>
                         ) : (
                             <>
-                                Update the path of <code>{files[0].path}</code>.
+                                修改 <code>{files[0].path}</code> 的路径。
                             </>
                         )}
                     </DialogDescription>
@@ -185,7 +185,7 @@ function ResourcesMoveDialogForm({ files, onClose }: ResourcesMoveDialogFormProp
                             name="destination"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>{isMulti ? 'Destination directory' : 'New path'}</FormLabel>
+                                    <FormLabel>{isMulti ? '目标目录' : '新路径'}</FormLabel>
                                     <FormControl>
                                         <Input
                                             {...field}
@@ -193,20 +193,18 @@ function ResourcesMoveDialogForm({ files, onClose }: ResourcesMoveDialogFormProp
                                             autoFocus
                                             disabled={isMoving}
                                             placeholder={
-                                                isMulti ? 'Leave empty to move into the library root' : undefined
+                                                isMulti ? '留空表示移动到资源库根目录' : undefined
                                             }
                                         />
                                     </FormControl>
                                     <FormDescription>
                                         {isMulti ? (
                                             <>
-                                                Relative directory inside your library. Leave empty for the root. Each
-                                                item keeps its current filename.
+                                                资源库中的相对目录。留空表示根目录。每个项目保留当前文件名。
                                             </>
                                         ) : (
                                             <>
-                                                Relative path inside your library. End with <code>/</code> to drop the
-                                                entry into that directory.
+                                                资源库中的相对路径。以 <code>/</code> 结尾表示将项目放入该目录。
                                             </>
                                         )}
                                     </FormDescription>
@@ -232,7 +230,7 @@ function ResourcesMoveDialogForm({ files, onClose }: ResourcesMoveDialogFormProp
                                 }}
                                 overwriteLabel={overwriteCtaLabel}
                                 primaryIcon={FolderInput}
-                                primaryLabel="Move"
+                                primaryLabel="移动"
                                 primaryType="submit"
                             />
                         </div>
