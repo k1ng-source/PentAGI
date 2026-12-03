@@ -27,7 +27,7 @@ const renderTree = (onSelect: (files: FileNode[]) => void, onMoveItems?: (source
         />,
     );
 
-    fireEvent.click(screen.getByRole('button', { name: 'Expand all' }));
+    fireEvent.click(screen.getByRole('button', { name: '全部展开' }));
 };
 
 const rowFor = (path: string): HTMLElement =>
@@ -62,7 +62,7 @@ describe('bulk actions on a partially selected directory', () => {
 
         expect(barText()).toMatch(/^已选择 1 项/);
 
-        fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+        fireEvent.click(screen.getByRole('button', { name: '删除' }));
 
         expect(onSelect).toHaveBeenCalledTimes(1);
         expect(onSelect.mock.calls[0]![0].map((entry: FileNode) => entry.path)).toEqual(['docs/b.txt']);
@@ -77,7 +77,7 @@ describe('bulk actions on a partially selected directory', () => {
 
         expect(barText()).toMatch(/^已选择 3 项/);
 
-        fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+        fireEvent.click(screen.getByRole('button', { name: '删除' }));
 
         expect(onSelect.mock.calls[0]![0].map((entry: FileNode) => entry.path)).toEqual(['docs']);
     });
@@ -92,8 +92,8 @@ describe('bulk actions on a partially selected directory', () => {
         fireEvent.click(screen.getByRole('checkbox', { name: '选择b.txt' }));
 
         expect(barText()).toMatch(/^已选择 0 项/);
-        expect(screen.getByRole('button', { name: 'Cancel' })).toBeEnabled();
-        expect(screen.getByRole('button', { name: 'Delete' })).toBeDisabled();
+        expect(screen.getByRole('button', { name: '取消' })).toBeEnabled();
+        expect(screen.getByRole('button', { name: '删除' })).toBeDisabled();
     });
 });
 
