@@ -469,7 +469,7 @@ function Knowledges() {
                 <DataTable
                     columns={columns}
                     data={knowledges}
-                    empty={{ entityName: 'knowledge documents' }}
+                    empty={{ entityName: '知识文档' }}
                     filterPlaceholder="搜索知识文档…"
                     filterValue={filter}
                     label="知识文档"
