@@ -242,7 +242,7 @@ describe('a revoked token that also outlived its ttl', () => {
         );
 
         expect(screen.getByText('已撤销')).toBeInTheDocument();
-        expect(screen.queryByText('expired')).not.toBeInTheDocument();
+        expect(screen.queryByText('已过期')).not.toBeInTheDocument();
     });
 });
 
