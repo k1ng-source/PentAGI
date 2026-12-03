@@ -107,17 +107,17 @@ const isTokenExpired = (token: APIToken): boolean => isPast(getTokenExpirationDa
 const getStatusDisplay = (
     token: APIToken,
 ): { label: string; variant: 'default' | 'destructive' | 'outline' | 'secondary' } => {
-    if (token.status === '有效') {
+    if (token.status === 'active') {
         return isTokenExpired(token)
             ? { label: '已过期', variant: 'destructive' }
             : { label: '有效', variant: 'default' };
     }
 
-    if (token.status === '已过期') {
+    if (token.status === 'expired') {
         return { label: '已过期', variant: 'destructive' };
     }
 
-    if (token.status === '已撤销') {
+    if (token.status === 'revoked') {
         return { label: '已撤销', variant: 'outline' };
     }
 
@@ -518,7 +518,7 @@ function SettingsAPITokens() {
                     const isCreating = token.id === 'create-new';
 
                     if (isCreating) {
-                        return <Badge variant="default">active</Badge>;
+                        return <Badge variant="default">有效</Badge>;
                     }
 
                     const isEditing = editingTokenId === token.tokenId;
@@ -547,8 +547,8 @@ function SettingsAPITokens() {
                                         </SelectTrigger>
                                         <SelectContent>
                                             <SelectGroup>
-                                                <SelectItem value={TokenStatusEnum.Active}>active</SelectItem>
-                                                <SelectItem value={TokenStatusEnum.Revoked}>revoked</SelectItem>
+                                                <SelectItem value={TokenStatusEnum.Active}>有效</SelectItem>
+                                                <SelectItem value={TokenStatusEnum.Revoked}>已撤销</SelectItem>
                                             </SelectGroup>
                                         </SelectContent>
                                     </Select>
