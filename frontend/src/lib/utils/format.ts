@@ -47,13 +47,35 @@ const NAME_LABELS: Record<string, string> = {
     running: '运行中',
     search: '搜索',
     searcher: '搜索智能体',
-    simple: '简易智能体',
+    simple: '通用智能体',
     simple_json: 'JSON 输出智能体',
     summarizer: '总结智能体',
     terminal: '终端',
     thoughts: '思考',
     execution_logs: '执行日志',
     full_execution_context: '完整执行上下文',
+    adaptive: '自适应',
+    budget: '预算',
+    empty_template: '模板为空',
+    expired: '已过期',
+    flow_descriptor: '流程描述',
+    markdown: 'Markdown',
+    off: '关闭',
+    plain: '纯文本',
+    primary: '主终端',
+    rendering_failed: '渲染失败',
+    revoked: '已撤销',
+    secondary: '辅助终端',
+    stderr: '标准错误',
+    stdin: '标准输入',
+    stdout: '标准输出',
+    success: '成功',
+    syntax_error: '语法错误',
+    terminal: '终端',
+    unauthorized_variable: '未授权变量',
+    unknown_type: '未知类型',
+    variable_type_mismatch: '变量类型不匹配',
+
     image_chooser: '图像选择',
     input_toolcall_fixer: '输入工具调用修复',
     language_chooser: '语言选择',
@@ -102,11 +124,11 @@ export const formatDate = (date: Date) => {
         return format(date, 'HH:mm, d MMM', { locale: zhCN });
     }
 
-    return format(date, 'HH:mm, d MMM yyyy', { locale: enUS });
+    return format(date, 'HH:mm, d MMM yyyy', { locale: zhCN });
 };
 
 export const formatTableDate = (date: Date) =>
-    isThisYear(date) ? formatDate(date) : format(date, 'd MMM yyyy', { locale: enUS });
+    isThisYear(date) ? formatDate(date) : format(date, 'd MMM yyyy', { locale: zhCN });
 
 export const formatNumber = (value: number): string => new Intl.NumberFormat('zh-CN').format(value);
 
