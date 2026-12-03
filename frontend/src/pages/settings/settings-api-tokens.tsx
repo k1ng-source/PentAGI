@@ -310,7 +310,7 @@ function SettingsAPITokens() {
                 setEditingTokenId(null);
                 editForm.reset(EDIT_TOKEN_DEFAULTS);
             } catch (error) {
-                toast.error('Failed to update token', {
+                toast.error('更新令牌失败', {
                     description: error instanceof Error ? error.message : undefined,
                 });
             }
@@ -364,7 +364,7 @@ function SettingsAPITokens() {
             setCreatingToken(false);
             createForm.reset(CREATE_TOKEN_DEFAULTS);
         } catch (error) {
-            toast.error('Failed to create token', {
+            toast.error('创建令牌失败', {
                 description: error instanceof Error ? error.message : undefined,
             });
         }
@@ -389,7 +389,7 @@ function SettingsAPITokens() {
 
                 setDeletingToken(null);
             } catch (error) {
-                toast.error('Failed to delete token', {
+                toast.error('删除令牌失败', {
                     description: error instanceof Error ? error.message : undefined,
                 });
             }
@@ -401,12 +401,12 @@ function SettingsAPITokens() {
         const success = await copyToClipboard(tokenId);
 
         if (success) {
-            toast.success('Token ID copied to clipboard');
+            toast.success('令牌 ID 已复制到剪贴板');
 
             return;
         }
 
-        toast.error('Failed to copy token ID to clipboard');
+        toast.error('复制令牌 ID 失败');
     }, []);
 
     const columns: ColumnDef<APIToken>[] = useMemo(
@@ -911,7 +911,7 @@ function SettingsAPITokens() {
                     columns={columns}
                     data={creatingToken ? [createNewTokenPlaceholder, ...tokens] : tokens}
                     empty={{ entityName: 'API tokens' }}
-                    filterPlaceholder="Filter tokens..."
+                    filterPlaceholder="搜索令牌…"
                     filterValue={filter}
                     label="API 令牌"
                     onFilterChange={setFilter}
@@ -949,9 +949,9 @@ function SettingsAPITokens() {
                                     const success = await copyToClipboard(tokenSecret);
 
                                     if (success) {
-                                        toast.success('Token copied to clipboard');
+                                        toast.success('令牌已复制到剪贴板');
                                     } else {
-                                        toast.error('Failed to copy token to clipboard');
+                                        toast.error('复制令牌失败');
                                     }
                                 }
                             }}
