@@ -327,7 +327,7 @@ function SettingsProviders() {
             maxRetries: '最大重试次数',
             mode: '推理模式',
             responseMimeType: '响应 MIME 类型',
-            timeout: '超时时间',,
+            timeout: '超时时间',
             input: '输入',
             json: 'JSON 模式',
             frequencyPenalty: '频率惩罚',
