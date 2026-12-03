@@ -81,7 +81,7 @@ export function useFlowFilesAttachResources({
                     return { kind: 'conflict' };
                 }
 
-                const description = getApiErrorMessage(error, 'Failed to attach resources');
+                const description = getApiErrorMessage(error, '附加资源失败');
 
                 toast.error('附加失败', { description });
 
