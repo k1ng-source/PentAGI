@@ -17,7 +17,7 @@ import {
     UsageStatsByFlowDocument,
     UsageStatsByModelAgentsForFlowDocument,
 } from '@/graphql/types';
-import { formatCost, formatDuration, formatNumber, formatTokenCount } from '@/lib/utils/format';
+import { formatCost, formatDuration, formatName, formatNumber, formatTokenCount } from '@/lib/utils/format';
 
 export function FlowDashboardOverview({ flowId }: { flowId: string }) {
     const {
@@ -72,7 +72,7 @@ export function FlowDashboardOverview({ flowId }: { flowId: string }) {
                 return true;
             })
             .map((item) => ({
-                label: item.agentType,
+                label: formatName(item.agentType),
                 stats: item.stats,
             }));
     }, [usageByAgentData]);
