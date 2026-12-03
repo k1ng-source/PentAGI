@@ -65,12 +65,12 @@ export function describeTiming(info: VersionInfoFragmentFragment, now: Date = ne
     const facts: VersionFact[] = [];
 
     if (info.checkedAt) {
-        facts.push({ label: 'Checked', value: formatDistance(new Date(info.checkedAt), now, { addSuffix: true }) });
+        facts.push({ label: '检查时间', value: formatDistance(new Date(info.checkedAt), now, { addSuffix: true }) });
     }
 
     if (info.failedAt) {
         facts.push({
-            label: 'Last check failed',
+            label: '上次检查失败',
             value: formatDistance(new Date(info.failedAt), now, { addSuffix: true }),
         });
     }
@@ -291,9 +291,9 @@ function VersionDetails({
 }) {
     const { className: statusClass, icon: StatusIcon } = indicatorIcons[presentation.indicator];
     const facts: VersionFact[] = [
-        { isMono: true, label: 'Installed', value: presentation.label },
+        { isMono: true, label: '已安装', value: presentation.label },
         ...(presentation.indicator === 'update' && presentation.latest
-            ? [{ isAccented: true, isMono: true, label: 'Available', value: presentation.latest }]
+            ? [{ isAccented: true, isMono: true, label: '可用版本', value: presentation.latest }]
             : []),
         ...describeTiming(versionInfo),
     ];
@@ -367,7 +367,7 @@ function VersionDetails({
             {releaseNotes && (
                 <ExternalLinkRow href={releaseNotes}>Release notes for {presentation.latest}</ExternalLinkRow>
             )}
-            <ExternalLinkRow href={PENTAGI_RELEASES_URL}>All releases</ExternalLinkRow>
+            <ExternalLinkRow href={PENTAGI_RELEASES_URL}>所有版本</ExternalLinkRow>
         </>
     );
 }
