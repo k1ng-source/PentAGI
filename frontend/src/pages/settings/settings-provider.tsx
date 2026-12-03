@@ -89,10 +89,45 @@ interface ProviderTest {
 
 type ProviderTestResults = Record<string, null | undefined | { tests?: null | ProviderTest[] }>;
 
+const FIELD_LABELS: Record<string, string> = {
+    agents: '智能体配置',
+    apiKey: 'API 密钥',
+    baseURL: 'API 地址',
+    baseUrl: 'API 地址',
+    cacheRead: '缓存读取价格',
+    cacheWrite: '缓存写入价格',
+    effort: '推理强度',
+    extraBody: '附加请求体',
+    frequencyPenalty: '频率惩罚',
+    input: '输入价格',
+    json: 'JSON 模式',
+    maxLength: '最大长度',
+    maxOutputTokens: '最大输出 Token 数',
+    maxRetries: '最大重试次数',
+    maxTokens: '最大 Token 数',
+    minLength: '最小长度',
+    minP: '最小 P 值',
+    mode: '推理模式',
+    model: '模型',
+    n: '候选数量',
+    name: '名称',
+    output: '输出价格',
+    presencePenalty: '存在惩罚',
+    price: '价格',
+    reasoning: '推理配置',
+    repetitionPenalty: '重复惩罚',
+    responseMimeType: '响应 MIME 类型',
+    temperature: '温度',
+    timeout: '超时时间',
+    topK: 'Top K',
+    topP: 'Top P',
+    type: '类型',
+};
+
 const formatFieldName = (fieldPath: string): string =>
     fieldPath
         .split('.')
-        .map((part) => part.charAt(0).toUpperCase() + part.slice(1).replaceAll(/([A-Z])/g, ' $1'))
+        .map((part) => FIELD_LABELS[part] ?? part.charAt(0).toUpperCase() + part.slice(1).replaceAll(/([A-Z])/g, ' $1'))
         .join(' → ');
 
 const getErrorMessage = (error: unknown): string | undefined =>
@@ -1008,14 +1043,14 @@ function ReasoningFields({
                                     </Select>
                                     <FormDescription>
                                         {pinnedThinking
-                                            ? `Extra Body sets "${pinnedThinking}" for this agent, which overwrites this choice in the request.`
+                                            ? `附加请求体为该智能体固定设置了“${pinnedThinking}”，请求时将覆盖此处的选择。`
                                             : isLevelRefused
                                               ? `${selectedModel} refuses a reasoning effort or budget on requests with function tools, which this agent sends: leave the mode unset or choose Off.`
                                               : isAdaptiveOnly
                                                 ? canDisable
-                                                    ? 'This model thinks adaptively; choose Off to disable thinking.'
-                                                    : 'This model supports only adaptive thinking and cannot be disabled.'
-                                                : 'Adaptive lets the model decide how much to think; budget uses a fixed token budget; off disables thinking.'}
+                                                    ? '此模型采用自适应推理；选择“关闭”可禁用推理。'
+                                                    : '此模型仅支持自适应推理，无法关闭。'
+                                                : '自适应模式由模型决定推理深度；预算模式使用固定 Token 预算；关闭模式不启用推理。'}
                                     </FormDescription>
                                     <FormMessage />
                                 </FormItem>
@@ -1296,7 +1331,7 @@ function TestResultsDialog({ handleOpenChange, isOpen, results }: TestResultsDia
                                                     isNonePassed ? 'destructive' : isAllPassed ? 'green' : 'secondary'
                                                 }
                                             >
-                                                {successTestsCount}/{testsCount} passed
+                                                通过 {successTestsCount}/{testsCount} 项
                                             </Badge>
                                         </div>
                                     </AccordionTrigger>
@@ -1329,12 +1364,12 @@ function TestResultsDialog({ handleOpenChange, isOpen, results }: TestResultsDia
                                                         <div className="mt-2 flex flex-wrap gap-1.5">
                                                             {test.reasoning !== undefined && (
                                                                 <Badge variant="outline">
-                                                                    Reasoning: {test.reasoning ? 'Yes' : 'No'}
+                                                                    推理：{test.reasoning ? '支持' : '不支持'}
                                                                 </Badge>
                                                             )}
                                                             {test.streaming !== undefined && (
                                                                 <Badge variant="outline">
-                                                                    Streaming: {test.streaming ? 'Yes' : 'No'}
+                                                                    流式输出：{test.streaming ? '支持' : '不支持'}
                                                                 </Badge>
                                                             )}
                                                             {Boolean(test.latency) && (
