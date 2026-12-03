@@ -454,7 +454,7 @@ function Flow() {
                 handleOpenChange={setIsDeleteDialogOpen}
                 isOpen={isDeleteDialogOpen}
                 itemName={flow?.title}
-                itemType="flow"
+                itemType="流程"
             />
         </>
     );
