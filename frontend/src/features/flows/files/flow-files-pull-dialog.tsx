@@ -343,8 +343,7 @@ function FlowFilesPullDialogForm({ cachedFiles, flowId, onClose, onSuccess }: Fl
                 </EmptyMedia>
                 <EmptyTitle>此处无可读取内容</EmptyTitle>
                 <EmptyDescription>
-                    None of the {listingFailures.length} {listingFailures.length === 1 ? 'entry' : 'entries'} in{' '}
-                    <code>{currentPath}</code> could be read.
+                    无法读取 <code>{currentPath}</code> 中的 {listingFailures.length} 个条目。
                 </EmptyDescription>
             </EmptyHeader>
             <ul className="text-muted-foreground max-w-full space-y-1 px-4 text-left text-xs">
@@ -356,7 +355,7 @@ function FlowFilesPullDialogForm({ cachedFiles, flowId, onClose, onSuccess }: Fl
                         <span className="text-foreground font-medium">{failure.name}</span> — {failure.message}
                     </li>
                 ))}
-                {listingFailures.length > 5 && <li>…and {listingFailures.length - 5} more</li>}
+                {listingFailures.length > 5 && <li>…另有 {listingFailures.length - 5} 项未显示</li>}
             </ul>
         </Empty>
     ) : (
@@ -367,7 +366,7 @@ function FlowFilesPullDialogForm({ cachedFiles, flowId, onClose, onSuccess }: Fl
                 </EmptyMedia>
                 <EmptyTitle>目录为空</EmptyTitle>
                 <EmptyDescription>
-                    Nothing to pull from <code>{currentPath}</code>.
+                    目录 <code>{currentPath}</code> 中没有可获取的内容。
                 </EmptyDescription>
             </EmptyHeader>
         </Empty>
@@ -382,8 +381,7 @@ function FlowFilesPullDialogForm({ cachedFiles, flowId, onClose, onSuccess }: Fl
                         从容器获取
                     </DialogTitle>
                     <DialogDescription>
-                        Browse the running container and select files or directories to sync into the local cache under{' '}
-                        <code>container/</code>. Click the arrow on a folder row or double-click the row to drill in.
+                        浏览正在运行的容器，选择要同步到本地缓存 <code>container/</code> 目录的文件或文件夹。点击文件夹行上的箭头或双击该行可进入目录。
                     </DialogDescription>
                 </DialogHeader>
 
@@ -458,16 +456,15 @@ function FlowFilesPullDialogForm({ cachedFiles, flowId, onClose, onSuccess }: Fl
                         <Alert>
                             <TriangleAlert />
                             <AlertTitle>
-                                {listingFailures.length} {listingFailures.length === 1 ? 'entry' : 'entries'} could not
-                                be read
+                                {listingFailures.length} 个条目无法读取
                             </AlertTitle>
                             <AlertDescription>
-                                The readable entries are shown below. Skipped:{' '}
+                                以下为可读取的条目。已跳过：{' '}
                                 {listingFailures
                                     .slice(0, 5)
                                     .map((failure) => failure.name)
                                     .join(', ')}
-                                {listingFailures.length > 5 ? `, and ${listingFailures.length - 5} more` : ''}.
+                                {listingFailures.length > 5 ? `，另有 ${listingFailures.length - 5} 项` : ''}。
                             </AlertDescription>
                         </Alert>
                     )}
@@ -477,8 +474,7 @@ function FlowFilesPullDialogForm({ cachedFiles, flowId, onClose, onSuccess }: Fl
                             <TriangleAlert />
                             <AlertTitle>目录列表已截断</AlertTitle>
                             <AlertDescription>
-                                This directory has too many entries to list in full; only the first {files.length} are
-                                shown. Open a subfolder to see the rest.
+                                此目录条目过多，无法完整列出；当前仅显示前 {files.length} 项。请进入子目录查看其余内容。
                             </AlertDescription>
                         </Alert>
                     )}
