@@ -164,6 +164,7 @@ const estimateRowSize = () => ROW_HEIGHT_ESTIMATE;
 
 const COLUMN_LABELS: Record<string, string> = {
     actions: '操作',
+    agent: '智能体',
     createdAt: '创建时间',
     docType: '文档类型',
     expiresAt: '到期时间',
@@ -171,11 +172,13 @@ const COLUMN_LABELS: Record<string, string> = {
     id: 'ID',
     name: '名称',
     provider: '模型供应商',
+    role: '角色',
     question: '问题',
     status: '状态',
     terminals: '终端',
     text: '文本',
     title: '标题',
+    tool: '工具',
     tokenId: '令牌 ID',
     type: '类型',
     updatedAt: '更新时间',
