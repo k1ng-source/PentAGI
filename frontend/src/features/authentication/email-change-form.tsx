@@ -23,10 +23,10 @@ const emailChangeFormSchema = z.object({
 });
 
 const ERROR_BY_CODE: Record<string, string> = {
-    'Users.ChangeEmailCurrentUser.EmailAlreadyExists': 'Email address is already in use',
-    'Users.ChangeEmailCurrentUser.InvalidCurrentPassword': 'Current password is incorrect',
-    'Users.ChangeEmailCurrentUser.InvalidEmail': 'New email does not meet requirements',
-    'Users.NotFound': 'User not found',
+    'Users.ChangeEmailCurrentUser.EmailAlreadyExists': '该邮箱地址已被使用',
+    'Users.ChangeEmailCurrentUser.InvalidCurrentPassword': '当前密码不正确',
+    'Users.ChangeEmailCurrentUser.InvalidEmail': '新邮箱地址不符合要求',
+    'Users.NotFound': '未找到用户',
 };
 
 interface EmailChangeFormProps {
@@ -58,14 +58,14 @@ export function EmailChangeForm({ onCancel, onSuccess }: EmailChangeFormProps) {
             });
 
             form.reset();
-            toast.success('Email successfully updated');
+            toast.success('邮箱更新成功');
 
             patchUser({ mail: values.newEmail });
             await refreshAuthInfo();
 
             onSuccess?.();
         } catch (err: unknown) {
-            setError(resolveApiErrorMessage(err, ERROR_BY_CODE, 'Failed to update email'));
+            setError(resolveApiErrorMessage(err, ERROR_BY_CODE, '更新邮箱失败'));
         }
     };
 
