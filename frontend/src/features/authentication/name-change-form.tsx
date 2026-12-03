@@ -14,8 +14,8 @@ const nameChangeFormSchema = z.object({
     name: z
         .string()
         .trim()
-        .min(1, { message: 'Name is required' })
-        .max(70, { message: 'Name must not exceed 70 characters' }),
+        .min(1, { message: '请输入名称' })
+        .max(70, { message: '名称长度不得超过 70 个字符' }),
 });
 
 const ERROR_BY_CODE: Record<string, string> = {
@@ -70,11 +70,11 @@ export function NameChangeForm({ onCancel, onSuccess }: NameChangeFormProps) {
                     name="name"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Display name</FormLabel>
+                            <FormLabel>显示名称</FormLabel>
                             <FormControl>
                                 <Input
                                     {...field}
-                                    placeholder="Enter your display name"
+                                    placeholder="请输入显示名称"
                                 />
                             </FormControl>
                             <FormMessage />
@@ -92,11 +92,11 @@ export function NameChangeForm({ onCancel, onSuccess }: NameChangeFormProps) {
                             type="button"
                             variant="outline"
                         >
-                            Cancel
+                            取消
                         </Button>
                     )}
                     <FormSubmitButton size="sm">
-                        <span>Update Name</span>
+                        <span>更新名称</span>
                     </FormSubmitButton>
                 </div>
             </form>
