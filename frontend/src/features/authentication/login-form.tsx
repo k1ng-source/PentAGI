@@ -21,21 +21,21 @@ const formSchema = z.object({
     mail: z
         .string()
         .min(1, {
-            message: 'Login is required',
+            message: '请输入登录账号',
         })
         .refine(
             (value) => z.string().email().safeParse(value).success || ['admin', 'demo'].includes(value.toLowerCase()),
             {
-                message: 'Invalid login',
+                message: '登录账号格式无效',
             },
         ),
     password: z.string().min(1, {
-        message: 'Password is required',
+        message: '请输入密码',
     }),
 });
 
-const errorMessage = 'Invalid login or password';
-const errorProviderMessage = 'Authentication failed';
+const errorMessage = '账号或密码错误';
+const errorProviderMessage = '身份验证失败';
 
 interface AuthProviderAction {
     icon: React.ReactNode;
@@ -47,12 +47,12 @@ const providerActions: AuthProviderAction[] = [
     {
         icon: <Google className="size-5" />,
         id: 'google',
-        name: 'Continue with Google',
+        name: '使用 Google 登录',
     },
     {
         icon: <Github className="size-5" />,
         id: 'github',
-        name: 'Continue with GitHub',
+        name: '使用 GitHub 登录',
     },
 ];
 
@@ -154,9 +154,9 @@ function LoginForm({ providers, returnUrl = routes.newFlow }: LoginFormProps) {
     if (shouldShowPasswordChange) {
         return (
             <div className="mx-auto flex w-[350px] flex-col gap-6">
-                <h1 className="text-center text-3xl font-bold">Update Password</h1>
+                <h1 className="text-center text-3xl font-bold">更新密码</h1>
                 <p className="text-muted-foreground text-center text-sm">
-                    You need to change your password before continuing.
+                    继续操作前需要修改密码。
                 </p>
                 <PasswordChangeForm
                     layout="vertical"
@@ -200,7 +200,7 @@ function LoginForm({ providers, returnUrl = routes.newFlow }: LoginFormProps) {
                                 <div className="w-full border-t border-gray-300" />
                             </div>
                             <div className="relative flex justify-center text-sm">
-                                <span className="bg-background px-2">or</span>
+                                <span className="bg-background px-2">或</span>
                             </div>
                         </div>
                     </>
@@ -212,12 +212,12 @@ function LoginForm({ providers, returnUrl = routes.newFlow }: LoginFormProps) {
                         name="mail"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>Login</FormLabel>
+                                <FormLabel>账号</FormLabel>
                                 <FormControl>
                                     <Input
                                         {...field}
                                         autoFocus
-                                        placeholder="Enter your email"
+                                        placeholder="请输入邮箱"
                                     />
                                 </FormControl>
                                 <FormMessage />
@@ -230,11 +230,11 @@ function LoginForm({ providers, returnUrl = routes.newFlow }: LoginFormProps) {
                         name="password"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>Password</FormLabel>
+                                <FormLabel>密码</FormLabel>
                                 <FormControl>
                                     <InputPassword
                                         {...field}
-                                        placeholder="Enter your password"
+                                        placeholder="请输入密码"
                                     />
                                 </FormControl>
                                 <FormMessage />
@@ -243,7 +243,7 @@ function LoginForm({ providers, returnUrl = routes.newFlow }: LoginFormProps) {
                     />
 
                     <FormSubmitButton className="w-full">
-                        <span>Sign in</span>
+                        <span>登录</span>
                     </FormSubmitButton>
 
                     {error && <FormMessage>{error}</FormMessage>}
