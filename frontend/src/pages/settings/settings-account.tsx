@@ -1,5 +1,5 @@
 import { format, isValid } from 'date-fns';
-import { enUS } from 'date-fns/locale';
+import { zhCN } from 'date-fns/locale';
 import { Lock, Mail, User } from 'lucide-react';
 import { useState } from 'react';
 
@@ -37,7 +37,7 @@ function SettingsAccount() {
     const displayName = user.name?.trim() || user.mail;
     const initial = ([...(displayName || '?')][0] ?? '?').toUpperCase();
     const createdAt = user.created_at ? new Date(user.created_at) : null;
-    const memberSince = createdAt && isValid(createdAt) ? format(createdAt, 'yyyy年M月', { locale: enUS }) : null;
+    const memberSince = createdAt && isValid(createdAt) ? format(createdAt, 'yyyy年M月', { locale: zhCN }) : null;
     const accountLabel = isLocal ? '本地账号' : (formatAccountProvider(user.provider) ?? 'OAuth 账号');
 
     return (
