@@ -69,7 +69,7 @@ export const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-const PRESETS_TITLE = 'Preset templates';
+const PRESETS_TITLE = '预设模板';
 
 const PRESET_TEMPLATES: { text: string; title: string }[] = [
     {
