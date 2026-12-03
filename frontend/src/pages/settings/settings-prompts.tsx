@@ -344,7 +344,7 @@ function SettingsPrompts() {
                 );
             },
             header: '系统提示词',
-            meta: { columnMenuLabel: 'System Prompt', searchable: true },
+            meta: { columnMenuLabel: '系统提示词', searchable: true },
             size: 100,
         },
         {
@@ -359,7 +359,7 @@ function SettingsPrompts() {
                 );
             },
             header: '用户提示词',
-            meta: { columnMenuLabel: 'Human Prompt', searchable: true },
+            meta: { columnMenuLabel: '用户提示词', searchable: true },
             size: 100,
         },
         {
@@ -506,7 +506,7 @@ function SettingsPrompts() {
                     </Button>
                 );
             },
-            meta: { columnMenuLabel: 'Tool Name', searchable: true },
+            meta: { columnMenuLabel: '工具名称', searchable: true },
         },
         {
             accessorKey: 'status',
@@ -520,7 +520,7 @@ function SettingsPrompts() {
                 );
             },
             header: '提示词',
-            meta: { columnMenuLabel: 'Prompt', searchable: true },
+            meta: { columnMenuLabel: '提示词', searchable: true },
             size: 100,
         },
         {
@@ -849,8 +849,8 @@ function SettingsPrompts() {
                         <DataTable<AgentPromptTableData>
                             columns={agentColumns}
                             data={agentPrompts}
-                            empty={{ entityName: 'agent prompts' }}
-                            filterPlaceholder="Filter agents..."
+                            empty={{ entityName: '智能体提示词' }}
+                            filterPlaceholder="搜索智能体…"
                             initialPageSize={1000}
                             label="智能体提示词"
                             renderRowContextMenu={renderAgentRowContextMenu}
@@ -871,8 +871,8 @@ function SettingsPrompts() {
                         <DataTable<ToolPromptTableData>
                             columns={toolColumns}
                             data={toolPrompts}
-                            empty={{ entityName: 'tool prompts' }}
-                            filterPlaceholder="Filter tools..."
+                            empty={{ entityName: '工具提示词' }}
+                            filterPlaceholder="搜索工具…"
                             initialPageSize={1000}
                             label="工具提示词"
                             renderRowContextMenu={renderToolRowContextMenu}
