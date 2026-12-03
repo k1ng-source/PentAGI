@@ -75,8 +75,7 @@ function ResourcesMkdirDialogForm({ defaultParentPath, onClose }: ResourcesMkdir
                     创建目录
                 </DialogTitle>
                 <DialogDescription>
-                    Create a virtual directory inside your resource library. Existing parent directories are reused
-                    automatically.
+                    在资源库中创建虚拟目录。若上级目录已存在，将直接使用。
                 </DialogDescription>
             </DialogHeader>
 
@@ -102,7 +101,7 @@ function ResourcesMkdirDialogForm({ defaultParentPath, onClose }: ResourcesMkdir
                                     />
                                 </FormControl>
                                 <FormDescription>
-                                    Relative path. Use <code>/</code> to nest into subdirectories.
+                                    资源库中的相对路径。使用 <code>/</code> 可创建子目录。
                                 </FormDescription>
                                 <FormMessage />
                             </FormItem>
