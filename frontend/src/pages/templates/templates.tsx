@@ -351,7 +351,7 @@ function Templates() {
                     handleOpenChange={setIsDeleteDialogOpen}
                     isOpen={isDeleteDialogOpen}
                     itemName={deletingTemplate?.title}
-                    itemType="template"
+                    itemType="模板"
                 />
             </div>
         </>
