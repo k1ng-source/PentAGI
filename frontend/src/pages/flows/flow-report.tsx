@@ -78,7 +78,7 @@ function FlowReport() {
         state = 'loading';
     } else if (!data?.flow) {
         state = 'error';
-        errorMessage = 'Failed to load flow data';
+        errorMessage = '加载流程数据失败';
     } else if (pdfPhase === 'error') {
         state = 'error';
         errorMessage = pdfError;
@@ -100,7 +100,7 @@ function FlowReport() {
                         <div className="mx-auto size-8 animate-spin rounded-full border-b-2 border-blue-600" />
                         <p className="max-w-md text-gray-600 dark:text-gray-400">
                             {state === 'loading'
-                                ? 'Please wait while we prepare your penetration testing report.'
+                                ? '正在生成渗透测试报告，请稍候。'
                                 : 'Creating your PDF document. This may take a few moments.'}
                         </p>
                     </div>
@@ -117,7 +117,7 @@ function FlowReport() {
                     <div className="flex flex-col gap-4 text-center">
                         <h1 className="text-2xl font-semibold text-red-600 dark:text-red-400">加载报告失败</h1>
                         <p className="max-w-md text-gray-600 dark:text-gray-400">
-                            {errorMessage || 'An unexpected error occurred while loading the report.'}
+                            {errorMessage || '加载报告时发生意外错误。'}
                         </p>
                         <button
                             className="mt-4 rounded-md bg-red-600 px-4 py-2 text-white transition-colors hover:bg-red-700"
