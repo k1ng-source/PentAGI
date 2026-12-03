@@ -17,7 +17,7 @@ const file = (path: string, overrides: Partial<FileNode> = {}): FileNode => ({
 const dir = (path: string): FileNode => file(path, { isDir: true, size: 0 });
 
 const renderTree = (onSelect: (files: FileNode[]) => void, onMoveItems?: (sources: FileNode[], to: string) => void) => {
-    const bulkActions: FileManagerBulkAction[] = [{ icon: undefined, id: 'delete', label: 'Delete', onSelect }];
+    const bulkActions: FileManagerBulkAction[] = [{ icon: undefined, id: 'delete', label: '删除', onSelect }];
 
     render(
         <FileManager
@@ -49,7 +49,7 @@ const stubDataTransfer = () => {
     };
 };
 
-const barText = () => screen.getByText(/selected/).textContent;
+const barText = () => screen.getByText(/已选择/).textContent;
 
 describe('bulk actions on a partially selected directory', () => {
     it('hands the action the ticked descendants instead of the directory', () => {
@@ -57,10 +57,10 @@ describe('bulk actions on a partially selected directory', () => {
 
         renderTree(onSelect);
 
-        fireEvent.click(screen.getByRole('checkbox', { name: 'Select docs' }));
-        fireEvent.click(screen.getByRole('checkbox', { name: 'Select a.txt' }));
+        fireEvent.click(screen.getByRole('checkbox', { name: '选择docs' }));
+        fireEvent.click(screen.getByRole('checkbox', { name: '选择a.txt' }));
 
-        expect(barText()).toMatch(/^1 selected/);
+        expect(barText()).toMatch(/^已选择 1 项/);
 
         fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
 
@@ -73,9 +73,9 @@ describe('bulk actions on a partially selected directory', () => {
 
         renderTree(onSelect);
 
-        fireEvent.click(screen.getByRole('checkbox', { name: 'Select docs' }));
+        fireEvent.click(screen.getByRole('checkbox', { name: '选择docs' }));
 
-        expect(barText()).toMatch(/^3 selected/);
+        expect(barText()).toMatch(/^已选择 3 项/);
 
         fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
 
@@ -87,11 +87,11 @@ describe('bulk actions on a partially selected directory', () => {
 
         renderTree(onSelect);
 
-        fireEvent.click(screen.getByRole('checkbox', { name: 'Select docs' }));
-        fireEvent.click(screen.getByRole('checkbox', { name: 'Select a.txt' }));
-        fireEvent.click(screen.getByRole('checkbox', { name: 'Select b.txt' }));
+        fireEvent.click(screen.getByRole('checkbox', { name: '选择docs' }));
+        fireEvent.click(screen.getByRole('checkbox', { name: '选择a.txt' }));
+        fireEvent.click(screen.getByRole('checkbox', { name: '选择b.txt' }));
 
-        expect(barText()).toMatch(/^0 selected/);
+        expect(barText()).toMatch(/^已选择 0 项/);
         expect(screen.getByRole('button', { name: 'Cancel' })).toBeEnabled();
         expect(screen.getByRole('button', { name: 'Delete' })).toBeDisabled();
     });
@@ -103,8 +103,8 @@ describe('dragging a partially selected directory', () => {
 
         renderTree(vi.fn(), onMoveItems);
 
-        fireEvent.click(screen.getByRole('checkbox', { name: 'Select docs' }));
-        fireEvent.click(screen.getByRole('checkbox', { name: 'Select a.txt' }));
+        fireEvent.click(screen.getByRole('checkbox', { name: '选择docs' }));
+        fireEvent.click(screen.getByRole('checkbox', { name: '选择a.txt' }));
 
         const dataTransfer = stubDataTransfer();
 
