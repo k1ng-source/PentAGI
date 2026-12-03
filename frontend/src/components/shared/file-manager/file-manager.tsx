@@ -57,9 +57,9 @@ const EMPTY_BULK_ACTIONS: readonly FileManagerBulkAction[] = Object.freeze([]);
 const EMPTY_AREA_ACTIONS: readonly FileManagerEmptyAreaAction[] = Object.freeze([]);
 
 const COLUMN_LABEL_FOR_ARIA: Record<FileManagerSortColumn, string> = {
-    modified: 'modified date',
-    name: 'name',
-    size: 'size',
+    modified: '修改日期',
+    name: '名称',
+    size: '大小',
 };
 
 const defaultSortHeaderAriaLabel = (
@@ -69,14 +69,14 @@ const defaultSortHeaderAriaLabel = (
     const label = COLUMN_LABEL_FOR_ARIA[column];
 
     if (direction === 'asc') {
-        return `Sort by ${label} (descending)`;
+        return `按${label}降序排列`;
     }
 
     if (direction === 'desc') {
-        return `Clear sorting on ${label}`;
+        return `清除${label}排序`;
     }
 
-    return `Sort by ${label} (ascending)`;
+    return `按${label}升序排列`;
 };
 
 const renderEmptyAreaItems = (items: readonly FileManagerEmptyAreaAction[]): ReactNode[] => {
@@ -412,7 +412,7 @@ export function FileManager({
     // clicks outside any row, which is the entire point.
     const treeBody = (
         <div
-            aria-label="File tree"
+            aria-label="文件树"
             aria-multiselectable={isCheckboxVisible || undefined}
             className={cn(
                 'flex flex-1 flex-col overflow-y-auto py-1 transition-colors',
