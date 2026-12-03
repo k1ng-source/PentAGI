@@ -74,7 +74,7 @@ export function useResourcesCopy(): UseResourcesCopyResult {
                     return { kind: 'conflict' };
                 }
 
-                const description = getApiErrorMessage(error, 'Failed to copy resource');
+                const description = getApiErrorMessage(error, '复制资源失败');
 
                 toast.error('复制失败', { description });
 
