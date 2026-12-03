@@ -69,7 +69,7 @@ const renderFlowItem = (item: FlowItem, isCurrent: boolean): ReactNode => (
             status={item.status}
         />
         <span className={cn('min-w-0 flex-1 truncate', isCurrent && 'font-medium')}>
-            {item.title || `Flow #${item.id}`}
+            {item.title || `流程 #${item.id}`}
         </span>
         <Badge
             className="ml-auto shrink-0 font-mono text-[10px]"
