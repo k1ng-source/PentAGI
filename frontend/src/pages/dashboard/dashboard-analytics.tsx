@@ -1,5 +1,6 @@
 import { useQuery } from '@apollo/client/react';
 import { format } from 'date-fns';
+import { zhCN } from 'date-fns/locale';
 import { ChevronRight, Clock, Wrench } from 'lucide-react';
 import { memo, useDeferredValue, useMemo, useRef, useState } from 'react';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Tooltip, XAxis, YAxis } from 'recharts';
@@ -33,7 +34,7 @@ const CHART_COLORS = {
 
 const formatDateLabel = (dateString: string): string => {
     try {
-        return format(new Date(dateString), 'MMM d');
+        return format(new Date(dateString), 'MMM d', { locale: zhCN });
     } catch {
         return dateString;
     }
