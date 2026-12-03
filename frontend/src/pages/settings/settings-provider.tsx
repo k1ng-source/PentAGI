@@ -90,7 +90,17 @@ interface ProviderTest {
 type ProviderTestResults = Record<string, null | undefined | { tests?: null | ProviderTest[] }>;
 
 const FIELD_LABELS: Record<string, string> = {
+    adviser: '顾问智能体',
     agents: '智能体配置',
+    browser: '浏览器智能体',
+    coder: '编码智能体',
+    executor: '执行智能体',
+    installer: '安装智能体',
+    reflector: '反思智能体',
+    researcher: '研究智能体',
+    searcher: '搜索智能体',
+    simpleJson: 'JSON 输出智能体',
+    vectorStore: '向量存储',
     apiKey: 'API 密钥',
     baseURL: 'API 地址',
     baseUrl: 'API 地址',
@@ -722,7 +732,8 @@ type FormData = z.output<typeof formSchema>;
 
 type FormInput = z.input<typeof formSchema>;
 
-const getName = (key: string): string => key.replaceAll(/([A-Z])/g, ' $1').replace(/^./, (item) => item.toUpperCase());
+const getName = (key: string): string =>
+    FIELD_LABELS[key] ?? key.replaceAll(/([A-Z])/g, ' $1').replace(/^./, (item) => item.toUpperCase());
 
 const getReasoningEffort = (effort: null | string | undefined): null | ReasoningEffort => {
     if (!effort) {
