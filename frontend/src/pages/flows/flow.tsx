@@ -141,7 +141,7 @@ function Flow() {
                 });
 
                 if (data?.renameFlow === ResultType.Success) {
-                    toast.success('Flow renamed successfully');
+                    toast.success('流程重命名成功');
                     handleFlowRenameCancel();
                 }
             } catch (error) {
@@ -267,14 +267,14 @@ function Flow() {
                                                 className="max-w-64 min-w-0 cursor-text truncate select-none"
                                                 onDoubleClick={handleFlowRenameStart}
                                             >
-                                                {flowTitle || 'Select a flow'}
+                                                {flowTitle || '选择流程'}
                                             </BreadcrumbPage>
                                         </TooltipTrigger>
                                         <TooltipContent>双击重命名</TooltipContent>
                                     </Tooltip>
                                 ) : (
                                     <BreadcrumbPage className="min-w-0 truncate">
-                                        {flowTitle || 'Select a flow'}
+                                        {flowTitle || '选择流程'}
                                     </BreadcrumbPage>
                                 )}
                             </BreadcrumbItem>
@@ -288,7 +288,7 @@ function Flow() {
                             controller={flowNav}
                             renderItem={renderFlowItem}
                             sheetIcon={<GitFork className="size-4" />}
-                            sheetTitle="Flows"
+                            sheetTitle="流程"
                         />
                     )}
                     {flowId && !isMobile && isFavoriteSlotShown && (
@@ -332,7 +332,7 @@ function Flow() {
                                         <div className="-my-1.5 -mr-2 ml-auto flex items-center">
                                             <DetailNavigationButtons<FlowItem>
                                                 controller={flowNav}
-                                                sheetTitle="Flows"
+                                                sheetTitle="流程"
                                                 size="sm"
                                             />
                                         </div>
@@ -349,7 +349,7 @@ function Flow() {
                                                         : 'size-4'
                                                 }
                                             />
-                                            {isFavoriteFlow(flowId) ? 'Remove from favorites' : 'Add to favorites'}
+                                            {isFavoriteFlow(flowId) ? '取消收藏' : '添加到收藏'}
                                         </DropdownMenuItem>
                                     )}
                                     <DropdownMenuSeparator />
@@ -406,7 +406,7 @@ function Flow() {
                     controller={flowNav}
                     renderItem={renderFlowItem}
                     sheetIcon={<GitFork className="size-4" />}
-                    sheetTitle="Flows"
+                    sheetTitle="流程"
                 />
             )}
             <div className="relative flex h-[calc(100dvh-3rem)] w-full max-w-full flex-1">
@@ -476,10 +476,10 @@ function FlowReportDropdown() {
         const success = await copyToClipboard(reportContent);
 
         if (success) {
-            toast.success('Report copied to clipboard');
+            toast.success('报告已复制到剪贴板');
         } else {
-            Log.error('Failed to copy report to clipboard');
-            toast.error('Failed to copy report to clipboard');
+            Log.error('复制报告失败');
+            toast.error('复制报告失败');
         }
     };
 
