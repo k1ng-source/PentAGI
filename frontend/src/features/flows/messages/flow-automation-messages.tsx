@@ -307,8 +307,7 @@ function FlowAutomationMessages({ className }: FlowAutomationMessagesProps) {
                         </EmptyMedia>
                         <EmptyTitle>暂无活动任务</EmptyTitle>
                         <EmptyDescription>
-                            Starting a new task may take some time as the PentAGI agent downloads the required Docker
-                            image
+                            首次启动任务可能需要一些时间，因为 PentAGI 智能体需要先下载所需的 Docker 镜像。
                         </EmptyDescription>
                     </EmptyHeader>
                 </Empty>
