@@ -910,7 +910,7 @@ function SettingsAPITokens() {
                 <DataTable<APIToken>
                     columns={columns}
                     data={creatingToken ? [createNewTokenPlaceholder, ...tokens] : tokens}
-                    empty={{ entityName: 'API tokens' }}
+                    empty={{ entityName: 'API 令牌' }}
                     filterPlaceholder="搜索令牌…"
                     filterValue={filter}
                     label="API 令牌"
