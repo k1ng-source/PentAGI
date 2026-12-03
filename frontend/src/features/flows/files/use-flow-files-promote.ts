@@ -5,7 +5,6 @@ import { z } from 'zod';
 import type { OverwriteOutcome } from '@/components/shared/overwrite';
 import type { RestResourceList } from '@/features/resources/resources-rest';
 
-import { pluralizeItems } from '@/components/shared/file-manager';
 import { api, getApiErrorMessage, getApiErrorStatusCode } from '@/lib/axios';
 
 import { FLOW_FILES_PROMOTE_API_PATH } from './flow-files-constants';
@@ -14,9 +13,9 @@ export const flowFilesPromoteFormSchema = z.object({
     destination: z
         .string()
         .trim()
-        .min(1, { message: 'Destination cannot be empty' })
-        .refine((value) => !value.startsWith('/'), { message: 'Destination must be a relative path' })
-        .refine((value) => !value.split('/').includes('..'), { message: 'Destination must not contain ".."' }),
+        .min(1, { message: '目标路径不能为空' })
+        .refine((value) => !value.startsWith('/'), { message: '目标必须为相对路径' })
+        .refine((value) => !value.split('/').includes('..'), { message: '目标路径不得包含“..”' }),
 });
 
 export type FlowFilesPromoteFormValues = z.infer<typeof flowFilesPromoteFormSchema>;
@@ -76,10 +75,10 @@ export function useFlowFilesPromote({ flowId }: UseFlowFilesPromoteParams): UseF
 
                 const description =
                     sources.length === 1
-                        ? `Stored at ${destination.trim()} in your resource library`
-                        : `Stored ${sources.length} ${pluralizeItems(sources.length)} under ${destination.trim()} in your resource library`;
+                        ? `已保存至资源库 ${destination.trim()}`
+                        : `已将 ${sources.length} 项保存至资源库 ${destination.trim()}`;
 
-                toast.success('Saved to resources', { description });
+                toast.success('已保存至资源库', { description });
 
                 return { kind: 'ok' };
             } catch (error) {
@@ -89,7 +88,7 @@ export function useFlowFilesPromote({ flowId }: UseFlowFilesPromoteParams): UseF
 
                 const description = getApiErrorMessage(error, 'Failed to save resource');
 
-                toast.error('Save as resource failed', { description });
+                toast.error('保存为资源失败', { description });
 
                 return { kind: 'error' };
             } finally {
