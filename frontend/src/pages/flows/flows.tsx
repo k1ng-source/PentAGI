@@ -365,7 +365,7 @@ function Flows() {
                     />
                 ),
                 maxSize: 170,
-                meta: { columnMenuLabel: 'Created' },
+                meta: { columnMenuLabel: '创建时间' },
                 minSize: 128,
                 size: 136,
                 sortingFn: (rowA, rowB) => {
@@ -389,7 +389,7 @@ function Flows() {
                     />
                 ),
                 maxSize: 170,
-                meta: { columnMenuLabel: 'Updated' },
+                meta: { columnMenuLabel: '更新时间' },
                 minSize: 128,
                 size: 136,
                 sortingFn: (rowA, rowB) => {
