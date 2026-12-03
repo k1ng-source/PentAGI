@@ -44,7 +44,7 @@ const optionalTrimmed = (max: number, label: string) =>
     z
         .string()
         .trim()
-        .refine(withinLimit(max), { message: `${label} must be ${max} characters or fewer` })
+        .refine(withinLimit(max), { message: `${label}不能超过 ${max} 个字符` })
         .optional();
 
 export const formSchema = z
@@ -57,7 +57,7 @@ export const formSchema = z
             .string()
             .refine((value) => value.trim() !== '', { message: '请输入内容' })
             .refine(withinLimit(KNOWLEDGE_LIMITS.content), {
-                message: `Content must be ${KNOWLEDGE_LIMITS.content} characters or fewer`,
+                message: `知识内容不能超过 ${KNOWLEDGE_LIMITS.content} 个字符`,
             }),
         description: optionalTrimmed(KNOWLEDGE_LIMITS.description, '描述'),
         docType: z.nativeEnum(KnowledgeDocType),
@@ -67,7 +67,7 @@ export const formSchema = z
             .trim()
             .min(1, { message: '请输入问题' })
             .refine(withinLimit(KNOWLEDGE_LIMITS.question), {
-                message: `Question must be ${KNOWLEDGE_LIMITS.question} characters or fewer`,
+                message: `知识问题不能超过 ${KNOWLEDGE_LIMITS.question} 个字符`,
             }),
     })
     .superRefine((value, ctx) => {
