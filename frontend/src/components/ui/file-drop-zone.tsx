@@ -32,7 +32,7 @@ export interface FileDropZoneProps {
 export function FileDropZone({
     actionLabel = '浏览文件',
     className,
-    description = 'or click the button to choose files from your computer',
+    description = '或点击按钮从电脑中选择文件',
     hint,
     isDragging = false,
     isUploading = false,
