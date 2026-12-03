@@ -361,7 +361,7 @@ function FlowFiles() {
                 handleOpenChange={handleDeleteDialogOpenChange}
                 isOpen={!!deletion.fileToDelete}
                 itemName={deletion.fileToDelete?.name}
-                itemType={deletion.fileToDelete?.isDir ? 'directory' : 'file'}
+                itemType={deletion.fileToDelete?.isDir ? '目录' : '文件'}
                 title={deletion.fileToDelete?.isDir ? '删除目录' : '删除文件'}
             />
         </div>
