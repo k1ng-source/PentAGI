@@ -66,7 +66,7 @@ function FlowReport() {
             })
             .catch((err) => {
                 Log.error('PDF generation failed:', err);
-                setPdfError('Failed to generate PDF');
+                setPdfError('生成 PDF 失败');
                 setPdfPhase('error');
             });
     }, [dataReady, download, silent, reportContent, data]);
@@ -95,13 +95,13 @@ function FlowReport() {
                     <Logo className="animate-logo-spin mb-8 size-16 text-white" />
                     <div className="flex flex-col gap-4 text-center">
                         <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">
-                            {state === 'loading' ? 'Loading Report...' : 'Generating PDF...'}
+                            {state === 'loading' ? '正在加载报告…' : '正在生成 PDF…'}
                         </h1>
                         <div className="mx-auto size-8 animate-spin rounded-full border-b-2 border-blue-600" />
                         <p className="max-w-md text-gray-600 dark:text-gray-400">
                             {state === 'loading'
                                 ? '正在生成渗透测试报告，请稍候。'
-                                : 'Creating your PDF document. This may take a few moments.'}
+                                : '正在生成 PDF 文档，请稍候。'}
                         </p>
                     </div>
                 </div>
