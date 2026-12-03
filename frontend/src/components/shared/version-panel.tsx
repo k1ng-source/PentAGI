@@ -2,6 +2,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { formatDistance } from 'date-fns';
+import { zhCN } from 'date-fns/locale';
 import { ChevronsUpDown, CircleArrowDown, CircleCheck, CircleQuestionMark, ExternalLink } from 'lucide-react';
 
 import type { VersionInfoFragmentFragment } from '@/graphql/types';
@@ -25,7 +26,7 @@ import { useVersionInfo } from '@/providers/version-info-provider';
 export const PENTAGI_RELEASES_URL = 'https://github.com/vxcontrol/pentagi/releases';
 
 export const UPDATE_INSTRUCTION =
-    'Run the installer tool on the host where PentAGI is deployed and choose Maintenance → Update PentAGI.';
+    '请在部署 PentAGI 的主机上运行安装程序，选择“维护 → 更新 PentAGI”。';
 
 export interface VersionFact {
     isAccented?: boolean;
@@ -65,18 +66,29 @@ export function describeTiming(info: VersionInfoFragmentFragment, now: Date = ne
     const facts: VersionFact[] = [];
 
     if (info.checkedAt) {
-        facts.push({ label: '检查时间', value: formatDistance(new Date(info.checkedAt), now, { addSuffix: true }) });
+        facts.push({ label: '检查时间', value: formatDistance(new Date(info.checkedAt), now, { addSuffix: true, locale: zhCN }) });
     }
 
     if (info.failedAt) {
         facts.push({
             label: '上次检查失败',
-            value: formatDistance(new Date(info.failedAt), now, { addSuffix: true }),
+            value: formatDistance(new Date(info.failedAt), now, { addSuffix: true, locale: zhCN }),
         });
     }
 
     return facts;
 }
+
+const UPDATE_CHANNEL_LABELS: Record<string, string> = {
+    beta: '测试',
+    edge: '开发',
+    latest: '最新',
+    nightly: '每日构建',
+    stable: '稳定',
+};
+
+const formatUpdateChannel = (channel: string): string =>
+    UPDATE_CHANNEL_LABELS[channel.toLowerCase()] ?? channel;
 
 export function describeVersion(info: VersionInfoFragmentFragment): VersionPresentation {
     const { version } = splitVersion(info.current);
@@ -88,36 +100,36 @@ export function describeVersion(info: VersionInfoFragmentFragment): VersionPrese
         case UpdateState.Disabled:
             return {
                 ...base,
-                detail: 'Automatic update checks are switched off in the server configuration.',
-                headline: 'Update checks are disabled',
+                detail: '服务器配置已关闭自动更新检查。',
+                headline: '已禁用更新检查',
                 indicator: 'question',
-                tooltip: 'Update checks are disabled in the server configuration.',
+                tooltip: '已禁用更新检查 in the server configuration.',
             };
         case UpdateState.Pending:
             return {
                 ...base,
-                detail: 'The first update check has not completed yet. It runs shortly after the server starts.',
-                headline: 'Checking for updates',
+                detail: '首次更新检查尚未完成，服务器启动后不久将自动执行。',
+                headline: '正在检查更新',
                 indicator: 'question',
-                tooltip: 'Checking for updates…',
+                tooltip: '正在检查更新…',
             };
         case UpdateState.Unreachable:
             return {
                 ...base,
-                detail: 'The update service could not be reached, so it is unknown whether a newer version exists.',
-                headline: 'Update status unknown',
+                detail: '无法连接更新服务，暂时无法确认是否存在新版本。',
+                headline: '更新状态未知',
                 indicator: 'question',
-                tooltip: 'Update status unknown: the update service could not be reached.',
+                tooltip: '更新状态未知: the update service could not be reached.',
             };
         case UpdateState.UpdateAvailable:
             if (latest) {
                 return {
                     ...base,
                     action: UPDATE_INSTRUCTION,
-                    detail: 'Update to get the latest fixes and features.',
-                    headline: `New version ${latest} is available`,
+                    detail: '更新以获取最新修复和功能。',
+                    headline: `发现新版本 ${latest}`,
                     indicator: 'update',
-                    tooltip: `New version ${latest} is available. Run the installer tool to update.`,
+                    tooltip: `发现新版本 ${latest}，请运行安装程序完成更新。`,
                 };
             }
 
@@ -125,10 +137,10 @@ export function describeVersion(info: VersionInfoFragmentFragment): VersionPrese
         case UpdateState.UpToDate:
             return {
                 ...base,
-                detail: `${label} is the newest version on the ${info.strategy} channel.`,
-                headline: 'PentAGI is up to date',
+                detail: `当前版本 ${label} 已是“${formatUpdateChannel(info.strategy)}”通道的最新版本。`,
+                headline: 'PentAGI 已是最新版本',
                 indicator: 'none',
-                tooltip: `PentAGI ${label} is up to date.`,
+                tooltip: `PentAGI ${label} 已是最新版本。`,
             };
         case UpdateState.Unknown:
         default:
@@ -165,14 +177,14 @@ export function splitVersion(current: string): { revision: null | string; versio
 }
 
 function describeUnknown(base: Pick<VersionPresentation, 'action' | 'label' | 'latest'>) {
-    const newest = base.latest ? ` The newest published version is ${base.latest}.` : '';
+    const newest = base.latest ? ` 最新发布版本为 ${base.latest}。` : '';
 
     return {
         ...base,
-        detail: `The update service could not tell whether a newer version exists for this build.${newest}`,
-        headline: 'Update status unknown',
+        detail: `更新服务无法确认此构建版本是否存在更新。${newest}`,
+        headline: '更新状态未知',
         indicator: 'question' as const,
-        tooltip: 'Update status unknown: the update service could not tell whether a newer version exists.',
+        tooltip: '更新状态未知: the update service could not tell whether a newer version exists.',
     };
 }
 
@@ -307,22 +319,22 @@ function VersionDetails({
                     <div className="min-w-0">
                         <div className="truncate font-semibold">PentAGI {presentation.label}</div>
                         <div className="text-muted-foreground truncate font-mono text-xs">
-                            build {versionInfo.build}
+                            构建版本：{versionInfo.build}
                         </div>
                     </div>
                     {versionInfo.strategy && (
                         <Tooltip>
                             <TooltipTrigger asChild>
                                 <Badge
-                                    aria-label={`Update channel: ${versionInfo.strategy}`}
+                                    aria-label={`更新通道：${formatUpdateChannel(versionInfo.strategy)}`}
                                     className="shrink-0 cursor-help capitalize"
                                     variant="secondary"
                                 >
-                                    {versionInfo.strategy}
+                                    {formatUpdateChannel(versionInfo.strategy)}
                                 </Badge>
                             </TooltipTrigger>
                             <TooltipContent className="max-w-64">
-                                Updates are offered from the {versionInfo.strategy} channel, and the installer pulls its
+                                Updates are offered from the {formatUpdateChannel(versionInfo.strategy)} channel, and the installer pulls its
                                 images from the same one. UPDATE_STRATEGY on the host sets which channel that is.
                             </TooltipContent>
                         </Tooltip>
@@ -365,7 +377,7 @@ function VersionDetails({
             <DropdownMenuSeparator />
 
             {releaseNotes && (
-                <ExternalLinkRow href={releaseNotes}>Release notes for {presentation.latest}</ExternalLinkRow>
+                <ExternalLinkRow href={releaseNotes}>版本 {presentation.latest} 的发行说明</ExternalLinkRow>
             )}
             <ExternalLinkRow href={PENTAGI_RELEASES_URL}>所有版本</ExternalLinkRow>
         </>
