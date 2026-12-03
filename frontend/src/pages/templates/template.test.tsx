@@ -35,7 +35,7 @@ describe('the flow template form schema', () => {
         ['line breaks and tabs', '\n\t \n'],
     ])('refuses a text of nothing but %s', (_name, text) => {
         expect(parse({ text }).error?.issues.find((issue) => issue.path[0] === 'text')?.message).toBe(
-            'Text is required',
+            '请输入内容',
         );
     });
 
