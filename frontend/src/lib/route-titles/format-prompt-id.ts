@@ -1,7 +1,7 @@
 import { formatName } from '@/lib/utils/format';
 
 export const formatPromptId = (key: string): string => {
-    if (!key.trim()) {
+    if (!/^[a-z][a-zA-Z]*$/.test(key) && !/^[a-z]+(?:_[a-z]+)*$/.test(key)) {
         return '提示词';
     }
 
