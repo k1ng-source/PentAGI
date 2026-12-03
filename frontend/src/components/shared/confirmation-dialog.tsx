@@ -54,11 +54,13 @@ function ConfirmationDialog({
     // Both localized and legacy default confirm labels use the generic title:
     // Other labels retain the action-specific title.
     const verb = confirmText.trim();
-    const resolvedTitle = title ?? (verb && verb !== '确认' && verb !== 'Confirm' ? `${verb} ${itemType}` : '确认操作');
+    const resolvedTitle = title ?? (verb && verb !== '确认' && verb !== 'Confirm' ? `${verb}${itemType}` : '确认操作');
+
+    const actionText = verb && verb !== '确认' && verb !== 'Confirm' ? verb.toLowerCase() : '执行此操作';
 
     const defaultDescription = description || (
         <>
-            确定要{verb.toLowerCase() || '执行此操作'}{' '}
+            确定要{actionText}{' '}
             <strong className="text-foreground font-semibold">{itemName}</strong> {itemType}？
         </>
     );
