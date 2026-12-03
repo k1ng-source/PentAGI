@@ -6,7 +6,6 @@ import {
     FileManager,
     type FileManagerBulkAction,
     type FileNode,
-    pluralizeItems,
 } from '@/components/shared/file-manager';
 import { OverwriteButtons, OverwriteDialog, useOverwrite } from '@/components/shared/overwrite';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -310,7 +309,7 @@ function FlowFilesPullDialogForm({ cachedFiles, flowId, onClose, onSuccess }: Fl
             return `获取 ${currentPath}`;
         }
 
-        return `获取 ${selectedPaths.size} ${pluralizeItems(selectedPaths.size)}`;
+        return `获取 ${selectedPaths.size} 项`;
     }, [currentPath, selectedPaths.size]);
 
     const overwriteLabel = useMemo(() => {
