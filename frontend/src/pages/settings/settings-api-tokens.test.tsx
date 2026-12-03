@@ -161,7 +161,7 @@ describe('the create row date picker', () => {
 
         shownMonth = date;
 
-        return within(screen.getByRole('grid')).getByRole('button', { name: format(date, 'PPPP', { locale: zhCN }) });
+        return within(screen.getByRole('grid')).getByRole('button', { name: format(date, 'yyyy年M月d日 EEEE', { locale: zhCN }) });
     };
 
     const submitButton = () => screen.getByRole('button', { name: '提交' });
@@ -180,7 +180,7 @@ describe('the create row date picker', () => {
         expect(screen.getByRole('button', { name: '选择日期' })).toBeInTheDocument();
 
         fireEvent.click(dayButton(lastAllowed));
-        expect(screen.getByRole('button', { name: format(lastAllowed, 'd MMM yyyy', { locale: zhCN }) })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: format(lastAllowed, 'yyyy年M月d日 EEEE', { locale: zhCN }) })).toBeInTheDocument();
         await waitFor(() => expect(submitButton()).toBeEnabled());
     }, 30_000);
 });
@@ -304,7 +304,7 @@ describe('creating the very first token', () => {
         fireEvent.click(screen.getByRole('button', { name: '选择日期' }));
         fireEvent.click(
             within(screen.getByRole('grid')).getByRole('button', {
-                name: format(addDays(new Date('2026-09-01T12:00:00'), 7), 'PPPP', { locale: zhCN }),
+                name: format(addDays(new Date('2026-09-01T12:00:00'), 7), 'yyyy年M月d日 EEEE', { locale: zhCN }),
             }),
         );
 
