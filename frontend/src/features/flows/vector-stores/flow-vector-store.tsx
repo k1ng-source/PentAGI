@@ -9,7 +9,7 @@ import FlowAgentIcon from '@/features/flows/agents/flow-agent-icon';
 import { VectorStoreAction } from '@/graphql/types';
 import { copyMessageToClipboard } from '@/lib/clipboard';
 import { matchesSearchTerm } from '@/lib/text-filter';
-import { formatDate } from '@/lib/utils/format';
+import { formatDate, formatName } from '@/lib/utils/format';
 
 import FlowVectorStoreActionIcon from './flow-vector-store-action-icon';
 
@@ -30,7 +30,7 @@ const getDescription = (log: VectorStoreLogFragmentFragment) => {
         if (docType === 'memory') {
             description += `${prefix}记忆`;
         } else {
-            description += `${prefix}${docType}`;
+            description += `${prefix}${formatName(docType)}`;
         }
     }
 
@@ -43,11 +43,11 @@ const getDescription = (log: VectorStoreLogFragmentFragment) => {
     }
 
     if (guideType) {
-        description += `${description ? '，' : ''}指南类型：${guideType}`;
+        description += `${description ? '，' : ''}指南类型：${formatName(guideType)}`;
     }
 
     if (answerType) {
-        description += `${description ? '，' : ''}答案类型：${answerType}`;
+        description += `${description ? '，' : ''}答案类型：${formatName(answerType)}`;
     }
 
     return description;
