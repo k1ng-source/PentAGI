@@ -86,14 +86,14 @@ import { useBreakpoint } from '@/hooks/use-breakpoint';
 import { composeRefs } from '@/lib/compose-refs';
 import { formatPromptId } from '@/lib/route-titles/format-prompt-id';
 
-const VARIABLES_TITLE = 'Available variables';
+const VARIABLES_TITLE = '可用变量';
 
 const systemFormSchema = z.object({
-    template: z.string().min(1, 'System template is required'),
+    template: z.string().min(1, '系统提示词模板不能为空'),
 });
 
 const humanFormSchema = z.object({
-    template: z.string().min(1, 'Human template is required'),
+    template: z.string().min(1, '用户提示词模板不能为空'),
 });
 
 interface FormMarkdownItemProps<T extends FieldValues> {
@@ -678,7 +678,7 @@ function SettingsPromptEditor({ promptId }: { promptId?: string }) {
                     <AppHeaderAction
                         disabled={isLoading}
                         icon={isValidateLoading ? <Spinner variant="circle" /> : <CheckCircle />}
-                        label={isValidateLoading ? 'Validating...' : 'Validate'}
+                        label={isValidateLoading ? '正在验证…' : '验证'}
                         onClick={handleValidate}
                         type="button"
                         variant="outline"
@@ -716,7 +716,7 @@ function SettingsPromptEditor({ promptId }: { promptId?: string }) {
                                         onClick={handleReset}
                                     >
                                         {isDeleteLoading ? <Spinner variant="circle" /> : <RotateCcw />}
-                                        {isDeleteLoading ? 'Resetting...' : 'Reset'}
+                                        {isDeleteLoading ? '正在重置…' : '重置'}
                                     </DropdownMenuItem>
                                     <DropdownMenuSeparator />
                                 </>
@@ -730,7 +730,7 @@ function SettingsPromptEditor({ promptId }: { promptId?: string }) {
                                     className="-my-1.5 -mr-2 ml-auto"
                                     mode={viewMode}
                                     onModeChange={setViewMode}
-                                    rawTooltip="Edit the raw prompt template"
+                                    rawTooltip="编辑原始提示词模板"
                                 />
                             </DropdownMenuItem>
                         </DropdownMenuContent>
