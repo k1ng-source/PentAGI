@@ -122,13 +122,13 @@ function FlowAgent({ log, searchValue = '' }: FlowAgentProps) {
                 {taskId && (
                     <>
                         <span className="text-muted-foreground/50">|</span>
-                        <span className="text-muted-foreground/50">Task ID: {taskId}</span>
+                        <span className="text-muted-foreground/50">任务 ID：{taskId}</span>
                     </>
                 )}
                 {subtaskId && (
                     <>
                         <span className="text-muted-foreground/50">|</span>
-                        <span className="text-muted-foreground/50">Subtask ID: {subtaskId}</span>
+                        <span className="text-muted-foreground/50">子任务 ID：{subtaskId}</span>
                     </>
                 )}
             </div>
