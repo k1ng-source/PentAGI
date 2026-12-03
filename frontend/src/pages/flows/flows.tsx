@@ -143,11 +143,11 @@ function Flows() {
             });
 
             if (data?.renameFlow === ResultType.Success) {
-                toast.success('Flow renamed successfully');
+                toast.success('流程重命名成功');
                 setEditingFlowId(null);
             }
         } catch (error) {
-            const errorMessage = error instanceof Error ? error.message : 'Failed to rename flow';
+            const errorMessage = error instanceof Error ? error.message : '流程重命名失败';
             toast.error(errorMessage);
         }
     }, [editingFlowId, renameFlowMutation]);
@@ -324,7 +324,7 @@ function Flows() {
                                         >
                                             <span className="text-xs">{terminal.image}</span>
                                             <span className="text-muted-foreground text-xs">
-                                                ({terminal.connected ? 'connected' : 'disconnected'})
+                                                ({terminal.connected ? '已连接' : '未连接'})
                                             </span>
                                         </div>
                                     ))}
@@ -523,7 +523,7 @@ function Flows() {
                         <>
                             <ContextMenuItem onClick={async () => toggleFavoriteFlow(flow.id)}>
                                 <Star />
-                                {isFavoriteFlow(flow.id) ? 'Remove from favorites' : 'Add to favorites'}
+                                {isFavoriteFlow(flow.id) ? '取消收藏' : '添加到收藏'}
                             </ContextMenuItem>
                             <ContextMenuSeparator />
                         </>
@@ -543,7 +543,7 @@ function Flows() {
                             onClick={() => handleFlowFinish(flow)}
                         >
                             <Pause />
-                            {finishingFlowIds.has(flow.id) ? 'Finishing...' : 'Finish'}
+                            {finishingFlowIds.has(flow.id) ? '正在结束…' : '结束'}
                         </ContextMenuItem>
                     )}
                     <ContextMenuSeparator />
@@ -552,7 +552,7 @@ function Flows() {
                         onClick={() => handleFlowDeleteDialogOpen(flow)}
                     >
                         <Trash />
-                        {deletingFlowIds.has(flow.id) ? 'Deleting...' : 'Delete'}
+                        {deletingFlowIds.has(flow.id) ? '正在删除…' : '删除'}
                     </ContextMenuItem>
                 </>
             );
@@ -661,7 +661,7 @@ function Flows() {
                     columns={columns}
                     data={flows}
                     empty={{ entityName: 'flows' }}
-                    filterPlaceholder="Filter flows..."
+                    filterPlaceholder="搜索流程…"
                     filterValue={filter}
                     isVirtualized
                     label="测试流程"
