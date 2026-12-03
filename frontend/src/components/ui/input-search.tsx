@@ -247,7 +247,7 @@ export function InputSearch({
             {isExpanded && localValue ? (
                 <InputGroupAddon align="inline-end">
                     <InputGroupButton
-                        aria-label={`Clear ${ariaLabel.toLowerCase()}`}
+                        aria-label={`清除${ariaLabel}`}
                         onClick={handleClear}
                         type="button"
                     >
