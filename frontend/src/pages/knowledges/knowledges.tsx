@@ -149,7 +149,7 @@ function Knowledges() {
 
         try {
             await renameKnowledge(editingKnowledgeId, newQuestion);
-            toast.success('Knowledge renamed successfully');
+            toast.success('知识条目重命名成功');
             setEditingKnowledgeId(null);
         } catch {
             // Error already handled in provider with toast
@@ -277,7 +277,7 @@ function Knowledges() {
                             className="shrink-0 whitespace-nowrap"
                             variant={k.manual ? 'secondary' : 'outline'}
                         >
-                            {k.manual ? 'manual' : 'agent'}
+                            {k.manual ? '手动' : '智能体'}
                         </Badge>
                     </div>
                 );
@@ -372,7 +372,7 @@ function Knowledges() {
                 onClick={() => handleDeleteDialogOpen(k)}
             >
                 <Trash />
-                {deletingIds.has(k.id) ? 'Deleting...' : 'Delete'}
+                {deletingIds.has(k.id) ? '正在删除…' : '删除'}
             </ContextMenuItem>
         </>
     );
@@ -384,7 +384,7 @@ function Knowledges() {
             </AppHeaderContent>
             <AppHeaderActions>
                 <InputSearch
-                    ariaLabel="Search knowledge documents"
+                    ariaLabel="搜索知识文档"
                     // Mod+K, not Mod+F — Mod+F collides with the browser's native find-in-page.
                     hotkey="k"
                     maxWidth={220}
@@ -470,7 +470,7 @@ function Knowledges() {
                     columns={columns}
                     data={knowledges}
                     empty={{ entityName: 'knowledge documents' }}
-                    filterPlaceholder="Filter knowledge documents..."
+                    filterPlaceholder="搜索知识文档…"
                     filterValue={filter}
                     label="知识文档"
                     onFilterChange={setFilter}
