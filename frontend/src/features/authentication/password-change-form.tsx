@@ -12,14 +12,14 @@ import { cn } from '@/lib/utils';
 
 const passwordChangeFormSchema = z
     .object({
-        confirmPassword: z.string().min(1, { message: 'Confirm your password' }),
-        currentPassword: z.string().min(1, { message: 'Current password is required' }),
+        confirmPassword: z.string().min(1, { message: '请确认密码' }),
+        currentPassword: z.string().min(1, { message: '请输入当前密码' }),
         newPassword: z
             .string()
-            .min(8, { message: 'Password must be at least 8 characters' })
+            .min(8, { message: '密码长度至少为 8 个字符' })
             // bcrypt, which hashes it server-side, refuses anything longer than 72 bytes.
             .refine((password) => new TextEncoder().encode(password).length <= 72, {
-                message: 'Password must not exceed 72 characters',
+                message: '密码长度不得超过 72 个字符',
             })
             .refine(
                 (password) => {
@@ -44,11 +44,11 @@ const passwordChangeFormSchema = z
             ),
     })
     .refine((data) => data.newPassword === data.confirmPassword, {
-        message: "Passwords don't match",
+        message: "两次密码输入不一致",
         path: ['confirmPassword'],
     })
     .refine((data) => data.currentPassword !== data.newPassword, {
-        message: 'New password must be different from current password',
+        message: '新密码必须与当前密码不同',
         path: ['newPassword'],
     });
 
@@ -116,7 +116,7 @@ export function PasswordChangeForm({
             type="button"
             variant="ghost"
         >
-            Skip for now
+            暂时跳过
         </Button>
     );
     const cancelButton = onCancel && (
@@ -127,7 +127,7 @@ export function PasswordChangeForm({
             type="button"
             variant="outline"
         >
-            Cancel
+            取消
         </Button>
     );
     const submitButton = (
@@ -135,7 +135,7 @@ export function PasswordChangeForm({
             className={cn(isVertical && 'w-full')}
             size={buttonSize}
         >
-            <span>Update Password</span>
+            <span>更新密码</span>
         </FormSubmitButton>
     );
 
@@ -151,11 +151,11 @@ export function PasswordChangeForm({
                     name="currentPassword"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Current Password</FormLabel>
+                            <FormLabel>当前密码</FormLabel>
                             <FormControl>
                                 <InputPassword
                                     {...field}
-                                    placeholder="Enter your current password"
+                                    placeholder="请输入当前密码"
                                 />
                             </FormControl>
                             <FormMessage />
@@ -168,11 +168,11 @@ export function PasswordChangeForm({
                     name="newPassword"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>New Password</FormLabel>
+                            <FormLabel>新密码</FormLabel>
                             <FormControl>
                                 <InputPassword
                                     {...field}
-                                    placeholder="Enter your new password"
+                                    placeholder="请输入新密码"
                                 />
                             </FormControl>
                             <FormDescription className="text-xs">
@@ -189,11 +189,11 @@ export function PasswordChangeForm({
                     name="confirmPassword"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Confirm New Password</FormLabel>
+                            <FormLabel>确认新密码</FormLabel>
                             <FormControl>
                                 <InputPassword
                                     {...field}
-                                    placeholder="Confirm your new password"
+                                    placeholder="请再次输入新密码"
                                 />
                             </FormControl>
                             <FormMessage />
