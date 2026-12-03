@@ -19,15 +19,15 @@ interface FlowTaskProps {
 const describeMissingSubtasks = (status: StatusType) => {
     switch (status) {
         case StatusType.Failed: {
-            return 'The task failed before any subtasks were created.';
+            return '任务在创建子任务前已失败。';
         }
 
         case StatusType.Finished: {
-            return 'The task ended before any subtasks were created.';
+            return '任务结束时尚未创建子任务。';
         }
 
         default: {
-            return 'Waiting for subtasks to be created...';
+            return '等待创建子任务…';
         }
     }
 };
@@ -91,7 +91,7 @@ function FlowTask({ searchValue = '', task }: FlowTaskProps) {
                 <FlowTaskStatusIcon
                     className="bg-background ring-border ring-background relative z-1 -mt-px size-5 rounded-full ring-3"
                     status={status}
-                    tooltip={`Task ID: ${id}`}
+                    tooltip={`任务 ID：${id}`}
                 />
                 <div className="flex flex-1 flex-col gap-2">
                     <div className="font-semibold">
@@ -110,7 +110,7 @@ function FlowTask({ searchValue = '', task }: FlowTaskProps) {
                                 value={progress}
                             />
                             <div className="text-muted-foreground shrink-0 text-xs text-nowrap">
-                                {progress}% completed ({completedSubtasksCount} of {subtasks?.length})
+                                已完成 {progress}%（{completedSubtasksCount}/{subtasks?.length}）
                             </div>
                         </div>
                     )}
@@ -121,7 +121,7 @@ function FlowTask({ searchValue = '', task }: FlowTaskProps) {
                                 className="cursor-pointer"
                                 onClick={() => setIsDetailsVisible(!isDetailsVisible)}
                             >
-                                {isDetailsVisible ? 'Hide details' : 'Show details'}
+                                {isDetailsVisible ? '收起详情' : '展开详情'}
                             </div>
                             {isDetailsVisible && (
                                 <Card className="mt-4">
