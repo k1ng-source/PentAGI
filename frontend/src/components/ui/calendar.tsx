@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { DayPicker, type DayPickerProps } from 'react-day-picker';
+import { zhCN } from 'date-fns/locale';
 
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -48,6 +49,7 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
                 Chevron: ({ orientation }) =>
                     orientation === 'left' ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />,
             }}
+            locale={zhCN}
             showOutsideDays={showOutsideDays}
             {...props}
         />
