@@ -99,6 +99,7 @@ const FIELD_LABELS: Record<string, string> = {
     reflector: '反思智能体',
     researcher: '研究智能体',
     searcher: '搜索智能体',
+    simple: '通用智能体',
     simpleJson: 'JSON 输出智能体',
     vectorStore: '向量存储',
     apiKey: 'API 密钥',
@@ -854,7 +855,7 @@ function MaxTokensField({
     return (
         <FormInputNumberItem
             control={control}
-            description={ceiling == null ? undefined : `Model ceiling: ${ceiling.toLocaleString('en-US')} tokens`}
+            description={ceiling == null ? undefined : `模型上限：${ceiling.toLocaleString('zh-CN')} Token`}
             disabled={isLoading}
             label="最大 Token 数"
             max={ceiling == null ? undefined : String(ceiling)}
@@ -969,9 +970,9 @@ function ReasoningFields({
         savedReasoning?.mode === ReasoningMode.Off
             ? null
             : savedEffort != null
-              ? `Reasoning Effort was ${reasoningEffortLabel[savedEffort]}`
+              ? `已保存的推理强度：${reasoningEffortLabel[savedEffort]}`
               : savedReasoning?.maxTokens != null
-                ? `Reasoning Max Tokens was ${savedReasoning.maxTokens}`
+                ? `已保存的推理最大 Token 数：${savedReasoning.maxTokens}`
                 : null;
     const droppedLevel = isLevelRefused && reasoningEffort == null && reasoningMaxTokens == null ? savedLevel : null;
     const droppedBudget =
@@ -989,8 +990,8 @@ function ReasoningFields({
                         role="status"
                     >
                         {isNonReasoning
-                            ? `Reasoning Mode was Off, but ${selectedModel} does not reason, so it was reset. Save to keep the change.`
-                            : `Reasoning Mode was Off, which ${selectedModel} cannot disable, so it was reset. Save to keep the change.`}
+                            ? `${selectedModel} 不支持推理，原有的“关闭推理”设置已重置。保存后将保留此更改。`
+                            : `${selectedModel} 不支持关闭推理，原有设置已重置。保存后将保留此更改。`}
                     </p>
                 )}
                 {droppedLevel && (
@@ -998,7 +999,7 @@ function ReasoningFields({
                         className="text-muted-foreground text-sm"
                         role="status"
                     >
-                        {`${droppedLevel}, which ${selectedModel} refuses on requests with function tools, so it was reset. Save to keep the change.`}
+                        {`${droppedLevel}。${selectedModel} 在启用函数工具的请求中不支持此设置，因此已重置。保存后将保留此更改。`}
                     </p>
                 )}
                 {droppedBudget != null && (
@@ -1006,12 +1007,12 @@ function ReasoningFields({
                         className="text-muted-foreground text-sm"
                         role="status"
                     >
-                        {`Reasoning Max Tokens was ${droppedBudget}, which ${selectedModel} does not take, so it was reset. Save to keep the change.`}
+                        {`推理最大 Token 数原为 ${droppedBudget}，但 ${selectedModel} 不支持该设置，因此已重置。保存后将保留此更改。`}
                     </p>
                 )}
                 {isNonReasoning && (
                     <p className="text-muted-foreground text-sm">
-                        {`${selectedModel} does not reason, so it has no reasoning settings.`}
+                        {`${selectedModel} 不支持推理，因此没有推理配置项。`}
                     </p>
                 )}
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -1056,7 +1057,7 @@ function ReasoningFields({
                                         {pinnedThinking
                                             ? `附加请求体为该智能体固定设置了“${pinnedThinking}”，请求时将覆盖此处的选择。`
                                             : isLevelRefused
-                                              ? `${selectedModel} refuses a reasoning effort or budget on requests with function tools, which this agent sends: leave the mode unset or choose Off.`
+                                              ? `${selectedModel} 在启用函数工具的请求中不支持推理强度或预算设置，而此智能体会使用函数工具。请将推理模式留空或选择“关闭”。`
                                               : isAdaptiveOnly
                                                 ? canDisable
                                                     ? '此模型采用自适应推理；选择“关闭”可禁用推理。'
@@ -1384,7 +1385,7 @@ function TestResultsDialog({ handleOpenChange, isOpen, results }: TestResultsDia
                                                                 </Badge>
                                                             )}
                                                             {Boolean(test.latency) && (
-                                                                <Badge variant="outline">{test.latency} ms</Badge>
+                                                                <Badge variant="outline">{test.latency} 毫秒</Badge>
                                                             )}
                                                         </div>
                                                     )}
@@ -1462,7 +1463,7 @@ function DeleteProviderDialog({ control, handleConfirm, handleOpenChange, isOpen
             handleOpenChange={handleOpenChange}
             isOpen={isOpen}
             itemName={providerName}
-            itemType="provider"
+            itemType="模型供应商"
         />
     );
 }
@@ -1668,7 +1669,7 @@ function SettingsProvider() {
             // unknown or disabled type would otherwise create a dead provider or dump a raw
             // zod error on submit. Bounce it to the list. (Clone-by-id is gated separately below.)
             if (!queryId && queryType && !providers.enabled[queryType as keyof typeof providers.enabled]) {
-                toast.error(`Provider type "${queryType}" is not available`);
+                toast.error(`模型供应商类型“${queryType}”不可用`);
                 navigate(routes.settings.providers, { replace: true });
 
                 return;
@@ -1683,7 +1684,7 @@ function SettingsProvider() {
                     // Cloning a provider whose type is now disabled would only make
                     // another dead one — gate it the same as the ?type= path.
                     if (sourceType && !providers.enabled[sourceType as keyof typeof providers.enabled]) {
-                        toast.error(`Provider type "${sourceType}" is not available`);
+                        toast.error(`模型供应商类型“${sourceType}”不可用`);
                         navigate(routes.settings.providers, { replace: true });
 
                         return;
@@ -1766,7 +1767,7 @@ function SettingsProvider() {
             return true;
         } catch (error) {
             console.error('Submit error:', error);
-            setSubmitError(error instanceof Error ? error.message : 'An error occurred while saving');
+            setSubmitError(error instanceof Error ? error.message : '保存时发生错误');
 
             return false;
         }
@@ -1774,7 +1775,7 @@ function SettingsProvider() {
 
     const reportInvalid = (errors: FieldErrors<FormInput>) => {
         setSubmitError(
-            `Please fix the following validation errors:\n\n${formatFormErrors(errors as Record<string, unknown>)}`,
+            `请修正以下校验错误：\n\n${formatFormErrors(errors as Record<string, unknown>)}`,
         );
     };
 
@@ -1867,7 +1868,7 @@ function SettingsProvider() {
             navigate(routes.settings.providers);
         } catch (error) {
             console.error('Delete error:', error);
-            setSubmitError(error instanceof Error ? error.message : 'An error occurred while deleting');
+            setSubmitError(error instanceof Error ? error.message : '删除时发生错误');
         }
     };
 
@@ -1894,7 +1895,7 @@ function SettingsProvider() {
             setIsTestDialogOpen(true);
         } catch (error) {
             console.error('Test error:', error);
-            setSubmitError(error instanceof Error ? error.message : 'An error occurred while testing');
+            setSubmitError(error instanceof Error ? error.message : '测试时发生错误');
         }
     };
 
@@ -1929,7 +1930,7 @@ function SettingsProvider() {
             return;
         } catch (error) {
             console.error('Test error:', error);
-            setSubmitError(error instanceof Error ? error.message : 'An error occurred while testing');
+            setSubmitError(error instanceof Error ? error.message : '测试时发生错误');
             setCurrentAgentKey(null);
         }
     };
@@ -1940,7 +1941,7 @@ function SettingsProvider() {
                 <AppHeader>
                     <AppHeaderContent>
                         <AppHeaderTitle icon={<Plug className="size-4 shrink-0" />}>
-                            {isNew ? 'Create Provider' : 'Edit Provider'}
+                            {isNew ? '新建模型供应商' : '编辑模型供应商'}
                         </AppHeaderTitle>
                     </AppHeaderContent>
                 </AppHeader>
@@ -1960,7 +1961,7 @@ function SettingsProvider() {
                 <AppHeader>
                     <AppHeaderContent>
                         <AppHeaderTitle icon={<Plug className="size-4 shrink-0" />}>
-                            {isNew ? 'Create Provider' : 'Edit Provider'}
+                            {isNew ? '新建模型供应商' : '编辑模型供应商'}
                         </AppHeaderTitle>
                     </AppHeaderContent>
                 </AppHeader>
@@ -1982,9 +1983,9 @@ function SettingsProvider() {
     const metaFields = (
         <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2 text-center">
-                <h2 className="text-2xl font-semibold">{isNew ? 'Create a new provider' : 'Edit provider'}</h2>
+                <h2 className="text-2xl font-semibold">{isNew ? '新建模型供应商' : '编辑模型供应商'}</h2>
                 <p className="text-muted-foreground">
-                    {isNew ? 'Configure a new language model provider' : 'Update provider settings and configuration'}
+                    {isNew ? '配置新的大语言模型供应商' : '更新模型供应商设置和配置'}
                 </p>
             </div>
 
@@ -2064,7 +2065,7 @@ function SettingsProvider() {
                                         <Play />
                                     )}
                                     <span className="no-underline! hover:no-underline!">
-                                        {isAgentTestLoading && currentAgentKey === agentKey ? 'Testing...' : 'Test'}
+                                        {isAgentTestLoading && currentAgentKey === agentKey ? '正在测试…' : '测试'}
                                     </span>
                                 </span>
                             </Button>
@@ -2288,14 +2289,14 @@ function SettingsProvider() {
             <AppHeader>
                 <AppHeaderContent>
                     <AppHeaderTitle icon={<Plug className="size-4 shrink-0" />}>
-                        {isNew ? 'Create Provider' : 'Edit Provider'}
+                        {isNew ? '新建模型供应商' : '编辑模型供应商'}
                     </AppHeaderTitle>
                 </AppHeaderContent>
                 <AppHeaderActions>
                     <AppHeaderAction
                         disabled={isLoading || isTestLoading || isAgentTestLoading}
                         icon={isTestLoading ? <Spinner variant="circle" /> : <Play />}
-                        label={isTestLoading ? 'Testing...' : 'Test'}
+                        label={isTestLoading ? '正在测试…' : '测试'}
                         onClick={() => handleTest()}
                         type="button"
                         variant="outline"
@@ -2303,7 +2304,7 @@ function SettingsProvider() {
                     <AppHeaderAction
                         form="provider-form"
                         icon={<Save />}
-                        label={isNew ? 'Create' : 'Save'}
+                        label={isNew ? '创建' : '保存'}
                         loading={isLoading}
                         type="submit"
                     />
@@ -2328,7 +2329,7 @@ function SettingsProvider() {
                                     onClick={handleDelete}
                                 >
                                     {isDeleteLoading ? <Spinner variant="circle" /> : <Trash2 />}
-                                    {isDeleteLoading ? 'Deleting...' : 'Delete'}
+                                    {isDeleteLoading ? '正在删除…' : '删除'}
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
