@@ -12,14 +12,14 @@ import { api, resolveApiErrorMessage } from '@/lib/axios';
 import { useUser } from '@/providers/user-provider';
 
 const emailChangeFormSchema = z.object({
-    currentPassword: z.string().min(1, { message: 'Current password is required' }),
+    currentPassword: z.string().min(1, { message: '请输入当前密码' }),
     newEmail: z
         .string()
         .trim()
         .toLowerCase()
-        .min(1, { message: 'Email is required' })
-        .email({ message: 'Invalid email address' })
-        .max(50, { message: 'Email must not exceed 50 characters' }),
+        .min(1, { message: '请输入邮箱' })
+        .email({ message: '邮箱地址无效' })
+        .max(50, { message: '邮箱长度不得超过 50 个字符' }),
 });
 
 const ERROR_BY_CODE: Record<string, string> = {
@@ -83,11 +83,11 @@ export function EmailChangeForm({ onCancel, onSuccess }: EmailChangeFormProps) {
                     name="currentPassword"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Current Password</FormLabel>
+                            <FormLabel>当前密码</FormLabel>
                             <FormControl>
                                 <InputPassword
                                     {...field}
-                                    placeholder="Enter your current password"
+                                    placeholder="请输入当前密码"
                                 />
                             </FormControl>
                             <FormMessage />
@@ -100,11 +100,11 @@ export function EmailChangeForm({ onCancel, onSuccess }: EmailChangeFormProps) {
                     name="newEmail"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>New Email</FormLabel>
+                            <FormLabel>新邮箱</FormLabel>
                             <FormControl>
                                 <Input
                                     {...field}
-                                    placeholder="Enter your new email address"
+                                    placeholder="请输入新邮箱地址"
                                     type="email"
                                 />
                             </FormControl>
@@ -123,11 +123,11 @@ export function EmailChangeForm({ onCancel, onSuccess }: EmailChangeFormProps) {
                             type="button"
                             variant="outline"
                         >
-                            Cancel
+                            取消
                         </Button>
                     )}
                     <FormSubmitButton size="sm">
-                        <span>Update Email</span>
+                        <span>更新邮箱</span>
                     </FormSubmitButton>
                 </div>
             </form>
