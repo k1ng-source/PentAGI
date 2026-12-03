@@ -46,11 +46,11 @@ const docTypeBadgeVariant: Record<KnowledgeDocType, BadgeVariant> = {
 
 const docTypeSubtype = (k: Knowledge): null | string => {
     if (k.docType === KnowledgeDocType.Guide) {
-        return k.guideType ?? null;
+        return k.guideType ? formatName(k.guideType) : null;
     }
 
     if (k.docType === KnowledgeDocType.Answer) {
-        return k.answerType ?? null;
+        return k.answerType ? formatName(k.answerType) : null;
     }
 
     if (k.docType === KnowledgeDocType.Code) {
