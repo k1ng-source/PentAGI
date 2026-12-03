@@ -24,6 +24,7 @@ const NAME_LABELS: Record<string, string> = {
     custom: '自定义',
     development: '开发',
     deepseek: 'DeepSeek',
+    detect_tool_call_id_pattern: '工具调用 ID 检测规则',
     enricher: '信息增强智能体',
     error: '错误',
     failed: '失败',
