@@ -891,17 +891,17 @@ function SettingsPrompts() {
                 confirmVariant="destructive"
                 description={
                     resetOperation?.type === 'system'
-                        ? `Are you sure you want to reset the system prompt for "${resetOperation.displayName}"? This will revert it to the default template and cannot be undone.`
+                        ? `确定要重置“${resetOperation.displayName}”的系统提示词吗？此操作将恢复默认模板，且无法撤销。`
                         : resetOperation?.type === 'human'
-                          ? `Are you sure you want to reset the human prompt for "${resetOperation.displayName}"? This will revert it to the default template and cannot be undone.`
+                          ? `确定要重置“${resetOperation.displayName}”的用户提示词吗？此操作将恢复默认模板，且无法撤销。`
                           : resetOperation?.type === 'all'
-                            ? `Are you sure you want to reset all prompts for "${resetOperation.displayName}"? This will revert both system and human prompts to their default templates and cannot be undone.`
-                            : `Are you sure you want to reset the prompt for "${resetOperation?.displayName}"? This will revert it to the default template and cannot be undone.`
+                            ? `确定要重置“${resetOperation.displayName}”的全部提示词吗？此操作将恢复系统提示词和用户提示词的默认模板，且无法撤销。`
+                            : `确定要重置“${resetOperation?.displayName}”的提示词吗？此操作将恢复默认模板，且无法撤销。`
                 }
                 handleConfirm={handleResetPrompt}
                 handleOpenChange={setResetDialogOpen}
                 isOpen={resetDialogOpen}
-                title={`Reset ${resetOperation?.displayName || 'Prompt'}`}
+                title={`重置${resetOperation?.displayName || '提示词'}`}
             />
         </>
     );
