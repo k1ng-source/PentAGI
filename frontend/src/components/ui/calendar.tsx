@@ -49,6 +49,7 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
                 Chevron: ({ orientation }) =>
                     orientation === 'left' ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />,
             }}
+            labels={{ labelNext: () => '下个月', labelPrevious: () => '上个月' }}
             locale={zhCN}
             showOutsideDays={showOutsideDays}
             {...props}
