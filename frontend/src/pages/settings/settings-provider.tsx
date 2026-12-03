@@ -100,17 +100,18 @@ const FIELD_LABELS: Record<string, string> = {
     researcher: '研究智能体',
     searcher: '搜索智能体',
     simple: '通用智能体',
+    simple: '通用智能体',
     simpleJson: 'JSON 输出智能体',
     vectorStore: '向量存储',
     apiKey: 'API 密钥',
     baseURL: 'API 地址',
     baseUrl: 'API 地址',
-    cacheRead: '缓存读取价格',
-    cacheWrite: '缓存写入价格',
+    cacheRead: '缓存读取',
+    cacheWrite: '缓存写入',
     effort: '推理强度',
     extraBody: '附加请求体',
     frequencyPenalty: '频率惩罚',
-    input: '输入价格',
+    input: '输入',
     json: 'JSON 模式',
     maxLength: '最大长度',
     maxOutputTokens: '最大输出 Token 数',
@@ -122,7 +123,7 @@ const FIELD_LABELS: Record<string, string> = {
     model: '模型',
     n: '候选数量',
     name: '名称',
-    output: '输出价格',
+    output: '输出',
     presencePenalty: '存在惩罚',
     price: '价格',
     reasoning: '推理配置',
@@ -474,11 +475,11 @@ function FormModelComboboxItem<T extends FieldValues = FieldValues>({
             const cacheParts: string[] = [];
 
             if (price.cacheRead && price.cacheRead > 0) {
-                cacheParts.push(`R:$${formatValue(price.cacheRead)}`);
+                cacheParts.push(`缓存读取：${formatValue(price.cacheRead)}`);
             }
 
             if (price.cacheWrite && price.cacheWrite > 0) {
-                cacheParts.push(`W:$${formatValue(price.cacheWrite)}`);
+                cacheParts.push(`缓存写入：${formatValue(price.cacheWrite)}`);
             }
 
             return `${basePrice} (${cacheParts.join(', ')})`;
