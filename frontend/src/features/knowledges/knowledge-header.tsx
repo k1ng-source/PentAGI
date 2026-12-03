@@ -128,7 +128,7 @@ export function KnowledgeHeader({
             // The sibling edit form picks up the new `question` via
             // `useForm({ values })` once the cache updates — no manual sync here.
             await renameKnowledge(knowledge.id, newQuestion);
-            toast.success('Knowledge renamed successfully');
+            toast.success('知识文档重命名成功');
             handleRenameCancel();
         } catch {
             // Error already handled in provider with toast
@@ -180,14 +180,14 @@ export function KnowledgeHeader({
                                                 className="max-w-64 min-w-0 cursor-text truncate select-none"
                                                 onDoubleClick={handleRenameStart}
                                             >
-                                                {knowledgeName ?? 'Knowledge'}
+                                                {knowledgeName ?? '知识文档'}
                                             </BreadcrumbPage>
                                         </TooltipTrigger>
                                         <TooltipContent>双击重命名</TooltipContent>
                                     </Tooltip>
                                 ) : (
                                     <BreadcrumbPage className="min-w-0 truncate">
-                                        {isNew ? 'New knowledge' : (knowledgeName ?? 'Knowledge')}
+                                        {isNew ? '新建知识文档' : (knowledgeName ?? '知识文档')}
                                     </BreadcrumbPage>
                                 )}
                             </BreadcrumbItem>
@@ -200,7 +200,7 @@ export function KnowledgeHeader({
                             controller={knowledgeNav}
                             renderItem={renderKnowledgeItem}
                             sheetIcon={<LibraryBig className="size-4" />}
-                            sheetTitle="Knowledges"
+                            sheetTitle="知识库"
                         />
                     )}
                     {canAnonymize && !isMobile && (
@@ -217,7 +217,7 @@ export function KnowledgeHeader({
                         <AppHeaderAction
                             disabled
                             icon={<Save />}
-                            label={isNew ? 'Create' : 'Save'}
+                            label={isNew ? '创建' : '保存'}
                             type="button"
                         />
                     )}
@@ -267,7 +267,7 @@ export function KnowledgeHeader({
                                         <div className="-my-1.5 -mr-2 ml-auto flex items-center">
                                             <DetailNavigationButtons<Knowledge>
                                                 controller={knowledgeNav}
-                                                sheetTitle="Knowledges"
+                                                sheetTitle="知识库"
                                                 size="sm"
                                             />
                                         </div>
@@ -299,7 +299,7 @@ export function KnowledgeHeader({
                                             className="-my-1.5 -mr-2 ml-auto"
                                             mode={viewMode}
                                             onModeChange={onModeChange}
-                                            rawTooltip="Edit the raw markdown"
+                                            rawTooltip="编辑原始 Markdown"
                                         />
                                     </DropdownMenuItem>
                                 </>
@@ -334,7 +334,7 @@ export function KnowledgeHeader({
                     controller={knowledgeNav}
                     renderItem={renderKnowledgeItem}
                     sheetIcon={<LibraryBig className="size-4" />}
-                    sheetTitle="Knowledges"
+                    sheetTitle="知识库"
                 />
             )}
             <ConfirmationDialog
@@ -344,7 +344,7 @@ export function KnowledgeHeader({
                 handleOpenChange={setIsDeleteDialogOpen}
                 isOpen={isDeleteDialogOpen}
                 itemName={knowledgeName ?? undefined}
-                itemType="knowledge document"
+                itemType="知识文档"
             />
         </>
     );
