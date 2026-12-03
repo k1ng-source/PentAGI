@@ -21,7 +21,7 @@ export const downloadAction = (
         getHrefDownloadAttr: (file) => (file.isDir ? `${file.name}.${archiveExtension}` : file.name),
         icon: Download,
         id: '__builtin_download',
-        label: 'Download',
+        label: '下载',
         onSelect: () => {},
     };
 };
@@ -30,7 +30,7 @@ export const copyPathAction = (onCopyPath: (file: FileNode) => void): FileManage
     appliesToDirs: true,
     icon: ClipboardCopy,
     id: '__builtin_copy_path',
-    label: 'Copy path',
+    label: '复制路径',
     onSelect: onCopyPath,
 });
 
@@ -42,7 +42,7 @@ export const deleteAction = (onDelete: (file: FileNode) => void): FileManagerAct
     appliesToDirs: true,
     icon: Trash2,
     id: '__builtin_delete',
-    label: 'Delete',
+    label: '删除',
     onSelect: onDelete,
     separatorBefore: true,
     variant: 'destructive',
@@ -68,15 +68,15 @@ export const bulkDeleteAction = (
     onDelete: (files: FileNode[]) => Promise<void> | void,
     options: BulkDeleteOptions = {},
 ): FileManagerBulkAction => {
-    const label = options.label ?? 'Delete';
+    const label = options.label ?? '删除';
 
     return {
         confirm: {
             confirmText: options.confirmText ?? label,
             description:
                 options.confirmDescription ??
-                ((countLabel) => `This will delete ${countLabel}. This action cannot be undone.`),
-            title: options.confirmTitle ?? ((countLabel) => `Delete ${countLabel}`),
+                ((countLabel) => `将删除 ${countLabel}。此操作无法撤销。`),
+            title: options.confirmTitle ?? ((countLabel) => `删除 ${countLabel}`),
         },
         icon: Trash2,
         id: '__builtin_bulk_delete',
@@ -97,7 +97,7 @@ export const bulkCopyPathsAction = (
 ): FileManagerBulkAction => ({
     icon: ClipboardCopy,
     id: '__builtin_bulk_copy_paths',
-    label: options.label ?? 'Copy paths',
+    label: options.label ?? '复制路径',
     onSelect: (files) => onCopy(files.map((file) => file.path)),
     overflow: options.overflow ?? true,
 });
@@ -112,7 +112,7 @@ export const bulkMoveAction = (
 ): FileManagerBulkAction => ({
     icon: FileSymlink,
     id: '__builtin_bulk_move',
-    label: options.label ?? 'Move to…',
+    label: options.label ?? '移动到…',
     onSelect: onMove,
     overflow: options.overflow,
 });
@@ -127,7 +127,7 @@ export const bulkCopyAction = (
 ): FileManagerBulkAction => ({
     icon: Copy,
     id: '__builtin_bulk_copy',
-    label: options.label ?? 'Copy to…',
+    label: options.label ?? '复制到…',
     onSelect: onCopy,
     overflow: options.overflow,
 });
@@ -142,7 +142,7 @@ export const bulkPromoteAction = (
 ): FileManagerBulkAction => ({
     icon: FolderOutput,
     id: '__builtin_bulk_promote',
-    label: options.label ?? 'Save as resources',
+    label: options.label ?? '保存为资源',
     onSelect: onPromote,
     overflow: options.overflow,
 });
@@ -186,7 +186,7 @@ export const bulkDownloadAction = (
 ): FileManagerBulkAction => ({
     icon: Download,
     id: '__builtin_bulk_download',
-    label: options.label ?? 'Download',
+    label: options.label ?? '下载',
     onSelect: (files) => {
         if (files.length === 0) {
             return;
