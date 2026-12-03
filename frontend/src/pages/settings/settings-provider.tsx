@@ -1700,7 +1700,7 @@ function SettingsProvider() {
 
                     reset({
                         agents: agents ? (normalizeGraphQLData(agents) as FormAgents) : {},
-                        name: `${name} (Copy)`,
+                        name: `${name}（副本）`,
                         type: sourceType ?? undefined,
                     });
 
