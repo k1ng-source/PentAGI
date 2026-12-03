@@ -171,7 +171,7 @@ describe('VersionPanel', () => {
         expect(dialog).toHaveTextContent('可用版本');
         expect(dialog).toHaveTextContent('检查时间');
         expect(dialog).toHaveTextContent('10 分钟前');
-        expect(screen.getByRole('menuitem', { name: /Release notes for v2\.4\.0/ })).toHaveAttribute(
+        expect(screen.getByRole('menuitem', { name: /版本 v2\.4\.0/ })).toHaveAttribute(
             'href',
             'https://github.com/vxcontrol/pentagi/releases/tag/v2.4.0',
         );
