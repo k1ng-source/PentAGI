@@ -31,6 +31,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { useBreakpoint } from '@/hooks/use-breakpoint';
 import { routes } from '@/lib/routes';
 import { cn } from '@/lib/utils';
+import { formatName } from '@/lib/utils/format';
 import { type Knowledge, useKnowledges } from '@/providers/knowledges-provider';
 
 import { useKnowledgeDetailNavigation } from './use-knowledge-detail-navigation';
@@ -61,7 +62,7 @@ const renderKnowledgeItem = (item: Knowledge, isCurrent: boolean): ReactNode => 
             className="shrink-0 text-[10px] whitespace-nowrap"
             variant="outline"
         >
-            {item.docType}
+            {formatName(item.docType)}
         </Badge>
         <span className={cn('min-w-0 flex-1 truncate', isCurrent && 'font-medium')}>{item.question}</span>
     </>
