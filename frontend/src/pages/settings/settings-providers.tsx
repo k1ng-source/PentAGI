@@ -37,7 +37,7 @@ type Provider = ProviderConfigFragmentFragment;
 const providerLabels: Record<ProviderType, string> = {
     [ProviderType.Anthropic]: 'Anthropic',
     [ProviderType.Bedrock]: 'Bedrock',
-    [ProviderType.Custom]: 'Custom',
+    [ProviderType.Custom]: '自定义',
     [ProviderType.Deepseek]: 'DeepSeek',
     [ProviderType.Gemini]: 'Gemini',
     [ProviderType.Glm]: 'GLM',
@@ -129,7 +129,7 @@ function SettingsProviders() {
 
                 setDeletingProvider(null);
             } catch (error) {
-                toast.error('Failed to delete provider', {
+                toast.error('删除模型供应商失败', {
                     description: error instanceof Error ? error.message : undefined,
                 });
             }
@@ -314,7 +314,7 @@ function SettingsProviders() {
             key.replaceAll(/([A-Z])/g, ' $1').replace(/^./, (item) => item.toUpperCase());
 
         const formatValue = (value: boolean | number | string): string =>
-            typeof value === 'boolean' ? (value ? 'yes' : 'no') : String(value);
+            typeof value === 'boolean' ? (value ? '是' : '否') : String(value);
 
         const getFields = (obj: unknown, prefix = '', isPrice = false): { label: string; value: string }[] => {
             if (!obj || typeof obj !== 'object') {
@@ -394,7 +394,7 @@ function SettingsProviders() {
                     onClick={() => handleProviderDeleteDialogOpen(provider)}
                 >
                     <Trash />
-                    {isDeleteLoading && deletingProvider?.id === provider.id ? 'Deleting...' : 'Delete'}
+                    {isDeleteLoading && deletingProvider?.id === provider.id ? '正在删除…' : '删除'}
                 </ContextMenuItem>
             </>
         ),
@@ -481,8 +481,8 @@ function SettingsProviders() {
                 <DataTable<Provider>
                     columns={columns}
                     data={providers}
-                    empty={{ entityName: 'providers' }}
-                    filterPlaceholder="Filter providers..."
+                    empty={{ entityName: '模型供应商' }}
+                    filterPlaceholder="搜索模型供应商…"
                     filterValue={filter}
                     label="模型供应商"
                     onFilterChange={setFilter}
