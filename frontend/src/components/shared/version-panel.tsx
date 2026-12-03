@@ -103,7 +103,7 @@ export function describeVersion(info: VersionInfoFragmentFragment): VersionPrese
                 detail: '服务器配置已关闭自动更新检查。',
                 headline: '已禁用更新检查',
                 indicator: 'question',
-                tooltip: '已禁用更新检查 in the server configuration.',
+                tooltip: '服务器配置已关闭自动更新检查。',
             };
         case UpdateState.Pending:
             return {
@@ -119,7 +119,7 @@ export function describeVersion(info: VersionInfoFragmentFragment): VersionPrese
                 detail: '无法连接更新服务，暂时无法确认是否存在新版本。',
                 headline: '更新状态未知',
                 indicator: 'question',
-                tooltip: '更新状态未知: the update service could not be reached.',
+                tooltip: '更新状态未知：无法连接更新服务。',
             };
         case UpdateState.UpdateAvailable:
             if (latest) {
@@ -184,7 +184,7 @@ function describeUnknown(base: Pick<VersionPresentation, 'action' | 'label' | 'l
         detail: `更新服务无法确认此构建版本是否存在更新。${newest}`,
         headline: '更新状态未知',
         indicator: 'question' as const,
-        tooltip: '更新状态未知: the update service could not tell whether a newer version exists.',
+        tooltip: '更新状态未知：更新服务无法确认是否存在新版本。',
     };
 }
 
@@ -334,8 +334,7 @@ function VersionDetails({
                                 </Badge>
                             </TooltipTrigger>
                             <TooltipContent className="max-w-64">
-                                Updates are offered from the {formatUpdateChannel(versionInfo.strategy)} channel, and the installer pulls its
-                                images from the same one. UPDATE_STRATEGY on the host sets which channel that is.
+                                更新将从“{formatUpdateChannel(versionInfo.strategy)}”通道提供，安装程序也会从同一通道拉取镜像。主机上的 UPDATE_STRATEGY 配置项用于指定更新通道。
                             </TooltipContent>
                         </Tooltip>
                     )}
