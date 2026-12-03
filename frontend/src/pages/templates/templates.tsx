@@ -89,7 +89,7 @@ function Templates() {
 
         try {
             await updateTemplate(editingTemplateId, { text: template.text, title: newTitle });
-            toast.success('Template renamed successfully');
+            toast.success('模板重命名成功');
             setEditingTemplateId(null);
         } catch {
             // Error already handled in provider with toast
@@ -245,7 +245,7 @@ function Templates() {
                 onClick={() => handleDeleteDialogOpen(template)}
             >
                 <Trash />
-                {deletingIds.has(template.id) ? 'Deleting...' : 'Delete'}
+                {deletingIds.has(template.id) ? '正在删除…' : '删除'}
             </ContextMenuItem>
         </>
     );
@@ -331,8 +331,8 @@ function Templates() {
                 <DataTable
                     columns={columns}
                     data={templates}
-                    empty={{ entityName: 'templates' }}
-                    filterPlaceholder="Filter templates..."
+                    empty={{ entityName: '模板' }}
+                    filterPlaceholder="搜索模板…"
                     filterValue={filter}
                     label="模板"
                     onFilterChange={setFilter}
