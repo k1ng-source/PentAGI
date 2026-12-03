@@ -15,7 +15,6 @@ import {
     type FileManagerAction,
     type FileManagerBulkAction,
     type FileNode,
-    pluralizeItems,
 } from '@/components/shared/file-manager';
 import { Button } from '@/components/ui/button';
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
@@ -66,12 +65,12 @@ function FlowFiles() {
         const wasCopied = await copyToClipboard(file.path);
 
         if (wasCopied) {
-            toast.success('Path copied to clipboard');
+            toast.success('路径已复制到剪贴板');
 
             return;
         }
 
-        toast.error('Failed to copy path');
+        toast.error('复制路径失败');
     }, []);
 
     /**
@@ -86,12 +85,12 @@ function FlowFiles() {
         const wasCopied = await copyToClipboard(paths.join('\n'));
 
         if (wasCopied) {
-            toast.success(`${paths.length} ${pluralizeItems(paths.length)} copied to clipboard`);
+            toast.success(`已将 ${paths.length} 个路径复制到剪贴板`);
 
             return;
         }
 
-        toast.error('Failed to copy paths');
+        toast.error('复制路径失败');
     }, []);
 
     // `flowId` may be missing (no flow selected yet) — return '' so FileManager
@@ -180,7 +179,7 @@ function FlowFiles() {
                 </EmptyMedia>
                 <EmptyTitle>无匹配结果</EmptyTitle>
                 <EmptyDescription>
-                    No files match <code>{search.debouncedQuery.trim()}</code>. Try a different query.
+                    没有找到与 <code>{search.debouncedQuery.trim()}</code> 匹配的文件，请尝试其他搜索词。
                 </EmptyDescription>
             </EmptyHeader>
         </Empty>
@@ -363,7 +362,7 @@ function FlowFiles() {
                 isOpen={!!deletion.fileToDelete}
                 itemName={deletion.fileToDelete?.name}
                 itemType={deletion.fileToDelete?.isDir ? 'directory' : 'file'}
-                title={deletion.fileToDelete?.isDir ? 'Delete Directory' : 'Delete File'}
+                title={deletion.fileToDelete?.isDir ? '删除目录' : '删除文件'}
             />
         </div>
     );
