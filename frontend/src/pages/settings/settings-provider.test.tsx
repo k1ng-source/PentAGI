@@ -894,7 +894,7 @@ describe('SettingsProvider reasoning on the ollama catalogue', () => {
         renderWith('deepseek-r1:8b', 'off');
         await pick('gpt-oss:120b');
 
-        expect(await screen.findByRole('status')).toHaveTextContent(/gpt-oss:120b cannot disable/);
+        expect(await screen.findByRole('status')).toHaveTextContent(/gpt-oss:120b 不支持关闭推理/);
 
         await pick('deepseek-r1:8b');
 
