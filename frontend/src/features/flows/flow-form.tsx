@@ -79,7 +79,7 @@ export function FlowForm({
     isSubmitting,
     onCancel,
     onSubmit,
-    placeholder = 'Describe what you would like PentAGI to test...',
+    placeholder = '描述希望 PentAGI 测试的目标和内容…',
     type,
 }: FlowFormProps) {
     const { providers, setSelectedProvider } = useProviders();
@@ -512,7 +512,7 @@ export function FlowForm({
                                                         {resource.name}
                                                     </span>
                                                     <Button
-                                                        aria-label={`Remove ${resource.name}`}
+                                                        aria-label={`移除${resource.name}`}
                                                         className="text-muted-foreground hover:text-destructive -my-[5px] -mr-1.5 -ml-1 size-[26px] shrink-0 [&_svg]:size-3.5"
                                                         disabled={isFormDisabled}
                                                         onClick={() => handleRemoveAttachment(resourceId)}
@@ -763,7 +763,7 @@ export function FlowForm({
 
                                     {!isLoading || isSubmitting ? (
                                         <InputGroupButton
-                                            aria-label={isSubmitting ? 'Submitting…' : 'Submit'}
+                                            aria-label={isSubmitting ? '正在提交…' : '提交'}
                                             className="shrink-0"
                                             disabled={isSubmitting || !isValid || upload.isUploading}
                                             size="icon-xs"
@@ -774,7 +774,7 @@ export function FlowForm({
                                         </InputGroupButton>
                                     ) : (
                                         <InputGroupButton
-                                            aria-label={isCanceling ? 'Stopping…' : 'Stop'}
+                                            aria-label={isCanceling ? '正在停止…' : '停止'}
                                             className="shrink-0"
                                             disabled={isCanceling || !onCancel}
                                             onClick={() => onCancel?.()}
