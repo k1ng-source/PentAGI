@@ -61,7 +61,7 @@ export function DetailNavigationButtons<T extends { id: string }>({
             <Tooltip>
                 <TooltipTrigger asChild>
                     <Button
-                        aria-label={`Open ${lowerTitle} list (${controller.positionLabel})`}
+                        aria-label={`打开${lowerTitle}列表（${controller.positionLabel}）`}
                         className={cn(
                             middleHeight,
                             'min-w-12 rounded-none border-x px-2 font-mono text-xs tabular-nums',
@@ -74,7 +74,7 @@ export function DetailNavigationButtons<T extends { id: string }>({
                         <span style={{ minWidth: `${labelWidth}ch` }}>{controller.positionLabel}</span>
                     </Button>
                 </TooltipTrigger>
-                <TooltipContent>Show all matching {lowerTitle}</TooltipContent>
+                <TooltipContent>显示全部匹配的{lowerTitle}</TooltipContent>
             </Tooltip>
             <Tooltip>
                 <TooltipTrigger asChild>
