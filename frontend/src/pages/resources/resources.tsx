@@ -30,7 +30,6 @@ import {
     type FileNode,
     formatModifiedAbsolute,
     formatModifiedRelative,
-    pluralizeItems,
 } from '@/components/shared/file-manager';
 import { OverwriteDialog, useOverwrite } from '@/components/shared/overwrite';
 import { Button } from '@/components/ui/button';
@@ -204,7 +203,7 @@ function Resources() {
         const wasCopied = await copyToClipboard(paths.join('\n'));
 
         if (wasCopied) {
-            toast.success(`${paths.length} ${pluralizeItems(paths.length)} copied to clipboard`);
+            toast.success(`已将 ${paths.length} 个项目复制到剪贴板`);
 
             return;
         }
@@ -373,7 +372,7 @@ function Resources() {
         <FileDropZone
             actionLabel="上传文件"
             description="上传文档供智能体在流程中参考，也可将文件拖放至此。"
-            hint="Up to 300 MB per file · 2 GB per upload"
+            hint="单个文件最大 300 MB，每次上传最大 2 GB"
             isDragging={isDragging}
             isUploading={upload.isUploading}
             onBrowse={upload.openFilePicker}
@@ -389,7 +388,7 @@ function Resources() {
                 </EmptyMedia>
                 <EmptyTitle>无匹配结果</EmptyTitle>
                 <EmptyDescription>
-                    No resources match <code>{search.debouncedQuery.trim()}</code>. Try a different query.
+                    没有找到与 <code>{search.debouncedQuery.trim()}</code> 匹配的资源，请尝试其他搜索词。
                 </EmptyDescription>
             </EmptyHeader>
         </Empty>
