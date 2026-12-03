@@ -165,7 +165,7 @@ describe('SettingsProvider create-form type guards', () => {
         queryResult.error = new Error('e2e induced refetch failure');
         render(<SettingsProvider />);
 
-        expect(screen.queryByText('Error loading provider data')).not.toBeInTheDocument();
+        expect(screen.queryByText('加载供应商数据失败')).not.toBeInTheDocument();
         expect(navigate).not.toHaveBeenCalled();
     });
 
@@ -176,17 +176,17 @@ describe('SettingsProvider create-form type guards', () => {
         queryResult.loading = true;
         render(<SettingsProvider />);
 
-        expect(screen.queryByText('Loading provider data...')).not.toBeInTheDocument();
+        expect(screen.queryByText('正在加载供应商…')).not.toBeInTheDocument();
         expect(navigate).not.toHaveBeenCalled();
     });
 
     const expandAgent = () => {
-        if (!screen.queryByLabelText('Temperature')) {
-            fireEvent.click(screen.getByRole('button', { name: /Simple/ }));
+        if (!screen.queryByLabelText('温度')) {
+            fireEvent.click(screen.getByRole('button', { name: /通用智能体/ }));
         }
     };
 
-    const temperatureInput = () => screen.getByLabelText('Temperature') as HTMLInputElement;
+    const temperatureInput = () => screen.getByLabelText('温度') as HTMLInputElement;
 
     it('preserves an in-flight agent edit on the create form across a background refetch', () => {
         setSearch('type=openai');
@@ -225,7 +225,7 @@ describe('SettingsProvider create-form type guards', () => {
         state.providerId = 'edit-1';
         const { rerender } = render(<SettingsProvider />);
 
-        const nameInput = screen.getByPlaceholderText('Enter provider name') as HTMLInputElement;
+        const nameInput = screen.getByPlaceholderText('输入供应商名称') as HTMLInputElement;
 
         expect(nameInput.value).toBe('Persisted Name');
 
@@ -234,24 +234,24 @@ describe('SettingsProvider create-form type guards', () => {
         queryResult.data = { settingsProviders };
         rerender(<SettingsProvider />);
 
-        expect((screen.getByPlaceholderText('Enter provider name') as HTMLInputElement).value).toBe('My Unsaved Edit');
+        expect((screen.getByPlaceholderText('输入供应商名称') as HTMLInputElement).value).toBe('My Unsaved Edit');
     });
 });
 
 describe('SettingsProvider save feedback', () => {
-    const toggleAgent = () => fireEvent.click(screen.getByRole('button', { name: /Simple/ }));
+    const toggleAgent = () => fireEvent.click(screen.getByRole('button', { name: /通用智能体/ }));
 
-    const saveButton = () => screen.getByRole('button', { name: 'Create' });
+    const saveButton = () => screen.getByRole('button', { name: '创建' });
 
     const renderCreateForm = () => {
         setSearch('type=openai');
         render(<SettingsProvider />);
-        fireEvent.change(screen.getByPlaceholderText('Enter provider name'), { target: { value: 'My Provider' } });
+        fireEvent.change(screen.getByPlaceholderText('输入供应商名称'), { target: { value: 'My Provider' } });
     };
 
     const typeInvalidExtraBody = () => {
         toggleAgent();
-        fireEvent.change(screen.getByLabelText('Extra Body (JSON)'), { target: { value: '{ nope' } });
+        fireEvent.change(screen.getByLabelText('额外请求体（JSON）'), { target: { value: '{ nope' } });
         toggleAgent();
     };
 
@@ -259,12 +259,12 @@ describe('SettingsProvider save feedback', () => {
         renderCreateForm();
         typeInvalidExtraBody();
 
-        expect(screen.queryByLabelText('Extra Body (JSON)')).not.toBeInTheDocument();
+        expect(screen.queryByLabelText('额外请求体（JSON）')).not.toBeInTheDocument();
 
         fireEvent.click(saveButton());
 
         await waitFor(() => expect(toast.error).toHaveBeenCalledTimes(1));
-        expect(toast.error).toHaveBeenCalledWith(expect.stringContaining('Must be a valid JSON object'));
+        expect(toast.error).toHaveBeenCalledWith(expect.stringContaining('必须是有效的 JSON 对象'));
         expect(mutate).not.toHaveBeenCalled();
     });
 
@@ -296,14 +296,14 @@ describe('SettingsProvider test feedback', () => {
     };
 
     const testControls = () => {
-        const controls = screen.getAllByRole('button', { name: 'Test' });
+        const controls = screen.getAllByRole('button', { name: '测试' });
 
         expect(controls).toHaveLength(2);
 
         return controls;
     };
 
-    const blankName = '\u2022 Name: Provider name is required';
+    const blankName = '\u2022 名称: 供应商名称不能为空';
 
     it('names the offending field the first time Test is pressed', async () => {
         renderCreateForm();
@@ -354,7 +354,7 @@ describe('SettingsProvider test feedback', () => {
         const fromTest = vi.mocked(toast.error).mock.calls[0]?.[0];
 
         vi.mocked(toast.error).mockClear();
-        fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+        fireEvent.click(screen.getByRole('button', { name: '创建' }));
         await waitFor(() => expect(toast.error).toHaveBeenCalledTimes(1));
 
         expect(vi.mocked(toast.error).mock.calls[0]?.[0]).toBe(fromTest);
@@ -362,7 +362,7 @@ describe('SettingsProvider test feedback', () => {
 
     it("sends the form's Simple agent with an agent's own Test", async () => {
         renderCreateForm();
-        fireEvent.change(screen.getByPlaceholderText('Enter provider name'), { target: { value: 'My Provider' } });
+        fireEvent.change(screen.getByPlaceholderText('输入供应商名称'), { target: { value: 'My Provider' } });
 
         const [, agentTest] = testControls();
 
@@ -381,8 +381,8 @@ describe('SettingsProvider name validation', () => {
     const submitWithName = (name: string) => {
         setSearch('type=openai');
         render(<SettingsProvider />);
-        fireEvent.change(screen.getByPlaceholderText('Enter provider name'), { target: { value: name } });
-        fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+        fireEvent.change(screen.getByPlaceholderText('输入供应商名称'), { target: { value: name } });
+        fireEvent.click(screen.getByRole('button', { name: '创建' }));
     };
 
     const expectRefused = async (message: string) => {
@@ -399,19 +399,19 @@ describe('SettingsProvider name validation', () => {
     it('refuses a blank name', async () => {
         submitWithName('');
 
-        await expectRefused('Provider name is required');
+        await expectRefused('供应商名称不能为空');
     });
 
     it('refuses a name that is only whitespace', async () => {
         submitWithName('   ');
 
-        await expectRefused('Provider name is required');
+        await expectRefused('供应商名称不能为空');
     });
 
     it('refuses a name one character over the 50-character cap', async () => {
         submitWithName('a'.repeat(51));
 
-        await expectRefused('Maximum 50 characters allowed');
+        await expectRefused('最多允许输入 50 个字符');
     });
 
     it('saves a name at the 50-character boundary', async () => {
@@ -429,7 +429,7 @@ describe('SettingsProvider name validation', () => {
     it('refuses an astral name one character over the cap', async () => {
         submitWithName('\u{1f512}'.repeat(51));
 
-        await expectRefused('Maximum 50 characters allowed');
+        await expectRefused('最多允许输入 50 个字符');
     });
 });
 
@@ -499,8 +499,8 @@ describe('SettingsProvider model catalogue', () => {
     };
 
     const openModelList = () => {
-        if (!screen.queryByLabelText('Temperature')) {
-            fireEvent.click(screen.getByRole('button', { name: /Simple/ }));
+        if (!screen.queryByLabelText('温度')) {
+            fireEvent.click(screen.getByRole('button', { name: /通用智能体/ }));
         }
 
         fireEvent.click(screen.getByRole('button', { name: /open model list/i }));
@@ -551,8 +551,8 @@ describe('SettingsProvider model catalogue', () => {
         searchModels('  openai/gpt-new  ');
 
         fireEvent.click(await screen.findByRole('button', { name: /as custom model/i }));
-        fireEvent.change(screen.getByPlaceholderText('Enter provider name'), { target: { value: 'My Provider' } });
-        fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+        fireEvent.change(screen.getByPlaceholderText('输入供应商名称'), { target: { value: 'My Provider' } });
+        fireEvent.click(screen.getByRole('button', { name: '创建' }));
 
         await waitFor(() => expect(mutate).toHaveBeenCalledTimes(1));
 
@@ -567,7 +567,7 @@ describe('SettingsProvider model catalogue', () => {
 });
 
 describe('SettingsProvider reasoning effort levels', () => {
-    const openSimpleAgent = () => fireEvent.click(screen.getByRole('button', { name: /Simple/ }));
+    const openSimpleAgent = () => fireEvent.click(screen.getByRole('button', { name: /通用智能体/ }));
 
     it('offers no effort control for a model whose catalogue declares none', () => {
         setSearch(`?type=${ProviderType.Anthropic}`);
@@ -608,11 +608,11 @@ describe('SettingsProvider minimal effort', () => {
         setSearch(`?type=${ProviderType.Openai}`);
         queryResult.data = { settingsProviders: catalogue };
         render(<SettingsProvider />);
-        fireEvent.change(screen.getByPlaceholderText('Enter provider name'), { target: { value: 'My Provider' } });
+        fireEvent.change(screen.getByPlaceholderText('输入供应商名称'), { target: { value: 'My Provider' } });
     });
 
     it('carries the level the vendor documents through to the payload', async () => {
-        fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+        fireEvent.click(screen.getByRole('button', { name: '创建' }));
 
         await waitFor(() => expect(mutate).toHaveBeenCalledTimes(1));
 
@@ -624,12 +624,12 @@ describe('SettingsProvider minimal effort', () => {
 
 describe('SettingsProvider reasoning mode against extra body', () => {
     const typeExtraBody = (value: string) =>
-        fireEvent.change(screen.getByLabelText('Extra Body (JSON)'), { target: { value } });
+        fireEvent.change(screen.getByLabelText('额外请求体（JSON）'), { target: { value } });
 
     beforeEach(() => {
         setSearch(`?type=${ProviderType.Openai}`);
         render(<SettingsProvider />);
-        fireEvent.click(screen.getByRole('button', { name: /Simple/ }));
+        fireEvent.click(screen.getByRole('button', { name: /通用智能体/ }));
     });
 
     it('explains the mode is overwritten when extra body pins thinking', () => {
@@ -685,7 +685,7 @@ describe('SettingsProvider effort across a model change', () => {
     };
 
     const pickModel = async (name: string) => {
-        fireEvent.click(screen.getByRole('button', { name: /Simple/ }));
+        fireEvent.click(screen.getByRole('button', { name: /通用智能体/ }));
         fireEvent.click(screen.getByRole('button', { name: /open model list/i }));
 
         await waitFor(() => expect(screen.getAllByRole('option').length).toBeGreaterThan(0));
@@ -694,7 +694,7 @@ describe('SettingsProvider effort across a model change', () => {
     };
 
     const savedEffort = async () => {
-        fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+        fireEvent.click(screen.getByRole('button', { name: '创建' }));
 
         await waitFor(() => expect(mutate).toHaveBeenCalledTimes(1));
 
@@ -707,7 +707,7 @@ describe('SettingsProvider effort across a model change', () => {
         setSearch('type=openai');
         queryResult.data = { settingsProviders: catalogue };
         render(<SettingsProvider />);
-        fireEvent.change(screen.getByPlaceholderText('Enter provider name'), { target: { value: 'My Provider' } });
+        fireEvent.change(screen.getByPlaceholderText('输入供应商名称'), { target: { value: 'My Provider' } });
     });
 
     it('keeps the level when the new model declares it', async () => {
@@ -746,7 +746,7 @@ describe('SettingsProvider output ceiling across a model change', () => {
     };
 
     const pickModel = async (name: string) => {
-        fireEvent.click(screen.getByRole('button', { name: /Simple/ }));
+        fireEvent.click(screen.getByRole('button', { name: /通用智能体/ }));
         fireEvent.click(screen.getByRole('button', { name: /open model list/i }));
 
         await waitFor(() => expect(screen.getAllByRole('option').length).toBeGreaterThan(0));
@@ -755,7 +755,7 @@ describe('SettingsProvider output ceiling across a model change', () => {
     };
 
     const savedMaxTokens = async () => {
-        fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+        fireEvent.click(screen.getByRole('button', { name: '创建' }));
 
         await waitFor(() => expect(mutate).toHaveBeenCalledTimes(1));
 
@@ -768,7 +768,7 @@ describe('SettingsProvider output ceiling across a model change', () => {
         setSearch('type=openai');
         queryResult.data = { settingsProviders: catalogue };
         render(<SettingsProvider />);
-        fireEvent.change(screen.getByPlaceholderText('Enter provider name'), { target: { value: 'My Provider' } });
+        fireEvent.change(screen.getByPlaceholderText('输入供应商名称'), { target: { value: 'My Provider' } });
     });
 
     it('lowers a value the new model cannot accept', async () => {
@@ -814,12 +814,12 @@ describe('SettingsProvider reasoning on the ollama catalogue', () => {
         setSearch(`?type=${ProviderType.Ollama}`);
         queryResult.data = { settingsProviders: ollamaCatalogue(model, mode) };
         render(<SettingsProvider />);
-        fireEvent.change(screen.getByPlaceholderText('Enter provider name'), { target: { value: 'My Ollama' } });
-        fireEvent.click(screen.getByRole('button', { name: /Simple/ }));
+        fireEvent.change(screen.getByPlaceholderText('输入供应商名称'), { target: { value: 'My Ollama' } });
+        fireEvent.click(screen.getByRole('button', { name: /通用智能体/ }));
     };
 
     const savedMode = async () => {
-        fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+        fireEvent.click(screen.getByRole('button', { name: '创建' }));
 
         await waitFor(() => expect(mutate).toHaveBeenCalledTimes(1));
 
@@ -858,14 +858,14 @@ describe('SettingsProvider reasoning on the ollama catalogue', () => {
     });
 
     it.each([
-        ['Create', () => screen.getByRole('button', { name: 'Create' })],
-        ['Test', () => screen.getAllByRole('button', { name: 'Test' })[0]],
-        ['the agent Test', () => screen.getAllByRole('button', { name: 'Test' })[1]],
+        ['Create', () => screen.getByRole('button', { name: '创建' })],
+        ['Test', () => screen.getAllByRole('button', { name: '测试' })[0]],
+        ['the agent Test', () => screen.getAllByRole('button', { name: '测试' })[1]],
     ])('%s sends no Off the model cannot honour for an agent left collapsed', async (_, button) => {
         setSearch(`?type=${ProviderType.Ollama}`);
         queryResult.data = { settingsProviders: ollamaCatalogue('gpt-oss:120b', 'off') };
         render(<SettingsProvider />);
-        fireEvent.change(screen.getByPlaceholderText('Enter provider name'), { target: { value: 'My Ollama' } });
+        fireEvent.change(screen.getByPlaceholderText('输入供应商名称'), { target: { value: 'My Ollama' } });
         fireEvent.click(button() as HTMLElement);
 
         await waitFor(() => expect(mutate).toHaveBeenCalledTimes(1));
@@ -880,7 +880,7 @@ describe('SettingsProvider reasoning on the ollama catalogue', () => {
         setSearch(`?type=${ProviderType.Ollama}`);
         queryResult.data = { settingsProviders: ollamaCatalogue('deepseek-r1:8b', 'off') };
         render(<SettingsProvider />);
-        fireEvent.change(screen.getByPlaceholderText('Enter provider name'), { target: { value: 'My Ollama' } });
+        fireEvent.change(screen.getByPlaceholderText('输入供应商名称'), { target: { value: 'My Ollama' } });
 
         expect(await savedMode()).toBe('off');
     });
@@ -942,7 +942,7 @@ describe('SettingsProvider level refused alongside tools', () => {
         setSearch(`?type=${ProviderType.Openai}`);
         queryResult.data = { settingsProviders: catalogue(agents) };
         render(<SettingsProvider />);
-        fireEvent.change(screen.getByPlaceholderText('Enter provider name'), { target: { value: 'My OpenAI' } });
+        fireEvent.change(screen.getByPlaceholderText('输入供应商名称'), { target: { value: 'My OpenAI' } });
 
         if (agentButton) {
             fireEvent.click(screen.getByRole('button', { name: agentButton }));
@@ -950,7 +950,7 @@ describe('SettingsProvider level refused alongside tools', () => {
     };
 
     const savedReasoning = async (agent: string) => {
-        fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+        fireEvent.click(screen.getByRole('button', { name: '创建' }));
 
         await waitFor(() => expect(mutate).toHaveBeenCalledTimes(1));
 
@@ -966,7 +966,7 @@ describe('SettingsProvider level refused alongside tools', () => {
     };
 
     it('offers neither an effort nor a budget to an agent that calls with tools', async () => {
-        renderWith({ simple: agent('gpt-5.6-sol') }, /Simple/);
+        renderWith({ simple: agent('gpt-5.6-sol') }, /通用智能体/);
 
         expect(screen.queryByText('Reasoning Effort')).toBeNull();
         expect(screen.queryByLabelText('Reasoning Max Tokens')).toBeNull();
@@ -975,7 +975,7 @@ describe('SettingsProvider level refused alongside tools', () => {
     });
 
     it('resets a saved effort the model refuses and says so', async () => {
-        renderWith({ simple: agent('gpt-5.6-sol', { effort: 'medium' }) }, /Simple/);
+        renderWith({ simple: agent('gpt-5.6-sol', { effort: 'medium' }) }, /通用智能体/);
 
         expect(await screen.findByRole('status')).toHaveTextContent(
             'Reasoning Effort was Medium, which gpt-5.6-sol refuses on requests with function tools',
@@ -986,18 +986,18 @@ describe('SettingsProvider level refused alongside tools', () => {
     it.each([{ maxTokens: 2048 }, { maxTokens: 2048, mode: 'budget' }])(
         'resets a saved budget %o the model refuses and says so',
         async (reasoning) => {
-            renderWith({ simple: agent('gpt-5.6-sol', reasoning) }, /Simple/);
+            renderWith({ simple: agent('gpt-5.6-sol', reasoning) }, /通用智能体/);
 
             expect(await screen.findByRole('status')).toHaveTextContent('Reasoning Max Tokens was 2048');
             expect(await savedReasoning('simple')).toEqual({ effort: null, maxTokens: null, mode: null });
         },
     );
 
-    const testButtons = () => screen.getAllByRole('button', { name: 'Test' });
+    const testButtons = () => screen.getAllByRole('button', { name: '测试' });
 
     it.each([
-        ['Create', { effort: 'medium' }, () => screen.getByRole('button', { name: 'Create' })],
-        ['Create', { maxTokens: 2048, mode: 'budget' }, () => screen.getByRole('button', { name: 'Create' })],
+        ['Create', { effort: 'medium' }, () => screen.getByRole('button', { name: '创建' })],
+        ['Create', { maxTokens: 2048, mode: 'budget' }, () => screen.getByRole('button', { name: '创建' })],
         ['Test', { effort: 'medium' }, () => testButtons()[0]],
         ['the agent Test', { effort: 'medium' }, () => testButtons()[1]],
     ])('%s sends no refused level %o for an agent left collapsed', async (_, reasoning, button) => {
@@ -1013,7 +1013,7 @@ describe('SettingsProvider level refused alongside tools', () => {
     });
 
     it('shows a saved effort on a model the catalogue does not list, so it can be cleared', async () => {
-        renderWith({ simple: agent('gpt-5.5-2026-04-23', { effort: 'high' }) }, /Simple/);
+        renderWith({ simple: agent('gpt-5.5-2026-04-23', { effort: 'high' }) }, /通用智能体/);
 
         const effort = screen.getByRole('combobox', { name: 'Reasoning Effort' });
 
@@ -1026,14 +1026,14 @@ describe('SettingsProvider level refused alongside tools', () => {
     });
 
     it('keeps an Off the model can honour', async () => {
-        renderWith({ simple: agent('gpt-5.6-sol', { mode: 'off' }) }, /Simple/);
+        renderWith({ simple: agent('gpt-5.6-sol', { mode: 'off' }) }, /通用智能体/);
 
         expect(screen.queryByRole('status')).toBeNull();
         expect((await savedReasoning('simple')).mode).toBe('off');
     });
 
     it('drops the level when the model picked refuses it', async () => {
-        renderWith({ simple: agent('gpt-e2e', { effort: 'high' }) }, /Simple/);
+        renderWith({ simple: agent('gpt-e2e', { effort: 'high' }) }, /通用智能体/);
         fireEvent.click(screen.getByRole('button', { name: /open model list/i }));
         fireEvent.click(await screen.findByRole('option', { name: /gpt-5.6-sol/ }));
 
@@ -1090,7 +1090,7 @@ describe('SettingsProvider reasoning on a model that does not reason', () => {
         setSearch(`?type=${ProviderType.Ollama}`);
         queryResult.data = { settingsProviders: catalogue };
         render(<SettingsProvider />);
-        fireEvent.click(screen.getByRole('button', { name: /Simple/ }));
+        fireEvent.click(screen.getByRole('button', { name: /通用智能体/ }));
     });
 
     it('offers no reasoning budget and says why', () => {
@@ -1125,7 +1125,7 @@ describe('SettingsProvider saved effort on a model that does not reason', () => 
         setSearch(`?type=${ProviderType.Ollama}`);
         queryResult.data = { settingsProviders: catalogue };
         render(<SettingsProvider />);
-        fireEvent.click(screen.getByRole('button', { name: /Simple/ }));
+        fireEvent.click(screen.getByRole('button', { name: /通用智能体/ }));
 
         expect(screen.getByText('llama3.1:8b does not reason, so it has no reasoning settings.')).toBeInTheDocument();
         expect(screen.queryByText('Reasoning Effort')).toBeNull();
@@ -1167,8 +1167,8 @@ describe('SettingsProvider saved level on a listed model that does not reason', 
         setSearch(`?type=${ProviderType.Deepseek}`);
         queryResult.data = { settingsProviders: catalogue };
         render(<SettingsProvider />);
-        fireEvent.change(screen.getByPlaceholderText('Enter provider name'), { target: { value: 'My DeepSeek' } });
-        fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+        fireEvent.change(screen.getByPlaceholderText('输入供应商名称'), { target: { value: 'My DeepSeek' } });
+        fireEvent.click(screen.getByRole('button', { name: '创建' }));
 
         await waitFor(() => expect(mutate).toHaveBeenCalledTimes(1));
 
@@ -1213,7 +1213,7 @@ describe('SettingsProvider Off reset on a model that does not reason', () => {
         setSearch(`?type=${ProviderType.Ollama}`);
         queryResult.data = { settingsProviders: catalogue };
         render(<SettingsProvider />);
-        fireEvent.click(screen.getByRole('button', { name: /Simple/ }));
+        fireEvent.click(screen.getByRole('button', { name: /通用智能体/ }));
     });
 
     it('gives the model not reasoning as the reason', async () => {
@@ -1264,8 +1264,8 @@ describe('SettingsProvider reasoning budget follows the mode', () => {
         setSearch(`?type=${ProviderType.Ollama}`);
         queryResult.data = { settingsProviders: catalogue(reasoning) };
         render(<SettingsProvider />);
-        fireEvent.change(screen.getByPlaceholderText('Enter provider name'), { target: { value: 'My Ollama' } });
-        fireEvent.click(screen.getByRole('button', { name: /Simple/ }));
+        fireEvent.change(screen.getByPlaceholderText('输入供应商名称'), { target: { value: 'My Ollama' } });
+        fireEvent.click(screen.getByRole('button', { name: /通用智能体/ }));
     };
 
     const openModes = async () => {
@@ -1280,7 +1280,7 @@ describe('SettingsProvider reasoning budget follows the mode', () => {
     };
 
     const savedReasoning = async () => {
-        fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+        fireEvent.click(screen.getByRole('button', { name: '创建' }));
 
         await waitFor(() => expect(mutate).toHaveBeenCalledTimes(1));
 
@@ -1350,8 +1350,8 @@ describe('SettingsProvider budget saved without a mode', () => {
         setSearch(`?type=${ProviderType.Bedrock}`);
         queryResult.data = { settingsProviders: catalogue(reasoning) };
         render(<SettingsProvider />);
-        fireEvent.change(screen.getByPlaceholderText('Enter provider name'), { target: { value: 'My Bedrock' } });
-        fireEvent.click(screen.getByRole('button', { name: /Simple/ }));
+        fireEvent.change(screen.getByPlaceholderText('输入供应商名称'), { target: { value: 'My Bedrock' } });
+        fireEvent.click(screen.getByRole('button', { name: /通用智能体/ }));
     };
 
     const modeSelect = () => screen.getByRole('combobox', { name: 'Reasoning Mode' });
@@ -1375,7 +1375,7 @@ describe('SettingsProvider budget saved without a mode', () => {
         expect(modeSelect()).toHaveTextContent('Budget');
 
         fireEvent.change(field(), { target: { value: '4096' } });
-        fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+        fireEvent.click(screen.getByRole('button', { name: '创建' }));
 
         await waitFor(() => expect(mutate).toHaveBeenCalledTimes(1));
 
@@ -1396,7 +1396,7 @@ describe('SettingsProvider budget saved without a mode', () => {
     };
 
     const created = async () => {
-        fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+        fireEvent.click(screen.getByRole('button', { name: '创建' }));
 
         await waitFor(() => expect(mutate).toHaveBeenCalledTimes(1));
 
@@ -1435,7 +1435,7 @@ describe('SettingsProvider budget saved without a mode', () => {
         renderWith({ maxTokens: 2048 });
         fireEvent.keyDown(modeSelect(), { key: 'Enter' });
         fireEvent.click(await screen.findByRole('option', { name: 'Not selected' }));
-        fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+        fireEvent.click(screen.getByRole('button', { name: '创建' }));
 
         await waitFor(() => expect(mutate).toHaveBeenCalledTimes(1));
 
@@ -1477,8 +1477,8 @@ describe('SettingsProvider reasoning on an adaptive-only model', () => {
         setSearch(`?type=${ProviderType.Anthropic}`);
         queryResult.data = { settingsProviders: catalogue(cannotDisable, reasoning) };
         render(<SettingsProvider />);
-        fireEvent.change(screen.getByPlaceholderText('Enter provider name'), { target: { value: 'My Anthropic' } });
-        fireEvent.click(screen.getByRole('button', { name: /Simple/ }));
+        fireEvent.change(screen.getByPlaceholderText('输入供应商名称'), { target: { value: 'My Anthropic' } });
+        fireEvent.click(screen.getByRole('button', { name: /通用智能体/ }));
     };
 
     it('offers no Budget and no budget field where Off works', async () => {
@@ -1507,7 +1507,7 @@ describe('SettingsProvider reasoning on an adaptive-only model', () => {
 
         expect(screen.getByRole('combobox', { name: 'Reasoning Mode' })).toHaveTextContent('Adaptive');
 
-        fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+        fireEvent.click(screen.getByRole('button', { name: '创建' }));
 
         await waitFor(() => expect(mutate).toHaveBeenCalledTimes(1));
 
@@ -1549,8 +1549,8 @@ describe('SettingsProvider effort beside a saved Budget left collapsed', () => {
         setSearch(`?type=${ProviderType.Bedrock}`);
         queryResult.data = { settingsProviders: catalogue };
         render(<SettingsProvider />);
-        fireEvent.change(screen.getByPlaceholderText('Enter provider name'), { target: { value: 'My Bedrock' } });
-        fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+        fireEvent.change(screen.getByPlaceholderText('输入供应商名称'), { target: { value: 'My Bedrock' } });
+        fireEvent.click(screen.getByRole('button', { name: '创建' }));
 
         await waitFor(() => expect(mutate).toHaveBeenCalledTimes(1));
 
@@ -1592,15 +1592,15 @@ describe('SettingsProvider budget on a model that takes none', () => {
         setSearch(`?type=${ProviderType.Glm}`);
         queryResult.data = { settingsProviders: catalogue(reasoning) };
         render(<SettingsProvider />);
-        fireEvent.change(screen.getByPlaceholderText('Enter provider name'), { target: { value: 'My GLM' } });
+        fireEvent.change(screen.getByPlaceholderText('输入供应商名称'), { target: { value: 'My GLM' } });
 
         if (isOpened) {
-            fireEvent.click(screen.getByRole('button', { name: /Simple/ }));
+            fireEvent.click(screen.getByRole('button', { name: /通用智能体/ }));
         }
     };
 
     const created = async () => {
-        fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+        fireEvent.click(screen.getByRole('button', { name: '创建' }));
 
         await waitFor(() => expect(mutate).toHaveBeenCalledTimes(1));
 
