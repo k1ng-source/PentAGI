@@ -877,7 +877,7 @@ function DataTable<TData, TValue = unknown>({
                             显示 {rangeStart}–{rangeEnd} 条，共 {totalRows} 条
                         </>
                     ) : empty?.entityName ? (
-                        `暂无${empty.entityName}`
+                        '共 0 条'
                     ) : (
                         '暂无结果'
                     )}
