@@ -70,7 +70,7 @@ export function useResourcesDelete({ onAfterDelete }: UseResourcesDeleteParams =
 
                 onAfterDelete?.();
             } catch (error) {
-                const description = getApiErrorMessage(error, 'Failed to delete resource');
+                const description = getApiErrorMessage(error, '删除资源失败');
 
                 toast.error('删除失败', { description });
             }
