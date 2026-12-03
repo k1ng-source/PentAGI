@@ -780,7 +780,7 @@ function SettingsPromptEditor({ promptId }: { promptId?: string }) {
                                 <AlertCircle className="text-destructive size-12" />
                             </EmptyMedia>
                             <EmptyTitle>未找到提示词</EmptyTitle>
-                            <EmptyDescription>{`The prompt "${promptId}" could not be found or is not supported for editing.`}</EmptyDescription>
+                            <EmptyDescription>{`未找到提示词“${promptId}”，该提示词可能不存在或暂不支持编辑。`}</EmptyDescription>
                         </EmptyHeader>
                     </Empty>
                 </div>
@@ -797,8 +797,8 @@ function SettingsPromptEditor({ promptId }: { promptId?: string }) {
                 <h2 className="text-2xl font-semibold">编辑提示词</h2>
                 <p className="text-muted-foreground">
                     {promptInfo.type === 'agent'
-                        ? 'Customize the templates this agent uses'
-                        : 'Customize the template this tool uses'}
+                        ? '自定义此智能体使用的提示词模板'
+                        : '自定义此工具使用的提示词模板'}
                 </p>
             </div>
 
@@ -813,8 +813,8 @@ function SettingsPromptEditor({ promptId }: { promptId?: string }) {
                 </h3>
                 <p className="text-muted-foreground text-sm">
                     {promptInfo.type === 'agent'
-                        ? 'Configure prompts for this AI agent'
-                        : 'Configure the prompt for this tool'}
+                        ? '配置此智能体的提示词'
+                        : '配置此工具的提示词'}
                 </p>
             </div>
 
@@ -934,8 +934,8 @@ function SettingsPromptEditor({ promptId }: { promptId?: string }) {
                 handleConfirm={handleConfirmReset}
                 handleOpenChange={setResetDialogOpen}
                 isOpen={resetDialogOpen}
-                itemName={`${activeTab} prompt`}
-                itemType="template"
+                itemName={activeTab === 'system' ? '系统提示词' : '用户提示词'}
+                itemType="提示词模板"
                 title="重置提示词"
             />
 
@@ -960,7 +960,7 @@ function SettingsPromptEditor({ promptId }: { promptId?: string }) {
                             校验结果
                         </DialogTitle>
                         <DialogDescription>
-                            The validation result for the {activeTab} prompt template.
+                            {`以下为${activeTab === 'system' ? '系统' : '用户'}提示词模板的校验结果。`}
                         </DialogDescription>
                     </DialogHeader>
 
