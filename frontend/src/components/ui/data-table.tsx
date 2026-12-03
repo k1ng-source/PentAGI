@@ -162,8 +162,27 @@ const VIRTUALIZATION_THRESHOLD = 50;
 const ROW_HEIGHT_ESTIMATE = 53;
 const estimateRowSize = () => ROW_HEIGHT_ESTIMATE;
 
+const COLUMN_LABELS: Record<string, string> = {
+    actions: '操作',
+    createdAt: '创建时间',
+    docType: '文档类型',
+    expiresAt: '到期时间',
+    flags: '标记',
+    id: 'ID',
+    name: '名称',
+    provider: '模型供应商',
+    question: '问题',
+    status: '状态',
+    terminals: '终端',
+    text: '文本',
+    title: '标题',
+    tokenId: '令牌 ID',
+    type: '类型',
+    updatedAt: '更新时间',
+};
+
 const columnPickerLabel = <TData,>(column: Column<TData, unknown>): string =>
-    column.columnDef.meta?.columnMenuLabel ?? column.id;
+    column.columnDef.meta?.columnMenuLabel ?? COLUMN_LABELS[column.id] ?? column.id;
 
 /**
  * Resolve a `ColumnDef`'s id the way TanStack does internally: explicit `id`
