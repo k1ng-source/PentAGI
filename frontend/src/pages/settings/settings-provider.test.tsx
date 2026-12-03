@@ -969,16 +969,16 @@ describe('SettingsProvider level refused alongside tools', () => {
         renderWith({ simple: agent('gpt-5.6-sol') }, /通用智能体/);
 
         expect(screen.queryByText('推理强度')).toBeNull();
-        expect(screen.queryByLabelText('Reasoning Max Tokens')).toBeNull();
-        expect(screen.getByText(/gpt-5.6-sol refuses a reasoning effort or budget/)).toBeInTheDocument();
-        expect(await modeOptions()).toEqual(['Not selected', '关闭（不启用思考）']);
+        expect(screen.queryByLabelText('推理最大 Token 数')).toBeNull();
+        expect(screen.getByText(/gpt-5.6-sol 在启用函数工具的请求中不支持推理强度或预算设置/)).toBeInTheDocument();
+        expect(await modeOptions()).toEqual(['未选择', '关闭（不启用思考）']);
     });
 
     it('resets a saved effort the model refuses and says so', async () => {
         renderWith({ simple: agent('gpt-5.6-sol', { effort: 'medium' }) }, /通用智能体/);
 
         expect(await screen.findByRole('status')).toHaveTextContent(
-            'Reasoning Effort was Medium, which gpt-5.6-sol refuses on requests with function tools',
+            '已保存的推理强度：中。gpt-5.6-sol 在启用函数工具的请求中不支持此设置，因此已重置。保存后将保留此更改。',
         );
         expect(await savedReasoning('simple')).toEqual({ effort: null, maxTokens: null, mode: null });
     });
@@ -988,7 +988,7 @@ describe('SettingsProvider level refused alongside tools', () => {
         async (reasoning) => {
             renderWith({ simple: agent('gpt-5.6-sol', reasoning) }, /通用智能体/);
 
-            expect(await screen.findByRole('status')).toHaveTextContent('Reasoning Max Tokens was 2048');
+            expect(await screen.findByRole('status')).toHaveTextContent('推理最大 Token 数原为 2048，但 gpt-5.6-sol 不支持该设置，因此已重置。保存后将保留此更改。');
             expect(await savedReasoning('simple')).toEqual({ effort: null, maxTokens: null, mode: null });
         },
     );
@@ -1017,10 +1017,10 @@ describe('SettingsProvider level refused alongside tools', () => {
 
         const effort = screen.getByRole('combobox', { name: '推理强度' });
 
-        expect(effort).toHaveTextContent('High');
+        expect(effort).toHaveTextContent('高');
 
         fireEvent.keyDown(effort, { key: 'Enter' });
-        fireEvent.click(await screen.findByRole('option', { name: 'Not selected' }));
+        fireEvent.click(await screen.findByRole('option', { name: '未选择' }));
 
         expect((await savedReasoning('simple')).effort).toBeNull();
     });
@@ -1055,7 +1055,7 @@ describe('SettingsProvider level refused alongside tools', () => {
 
         expect(screen.queryByText('推理强度')).toBeNull();
         expect(await screen.findByRole('status')).toHaveTextContent(
-            'Reasoning Effort was Medium, which gpt-5.6-sol refuses on requests with function tools',
+            '已保存的推理强度：中。gpt-5.6-sol 在启用函数工具的请求中不支持此设置，因此已重置。保存后将保留此更改。',
         );
         expect(await savedReasoning(key)).toEqual({ effort: null, maxTokens: null, mode: null });
     });
@@ -1094,7 +1094,7 @@ describe('SettingsProvider reasoning on a model that does not reason', () => {
     });
 
     it('offers no reasoning budget and says why', () => {
-        expect(screen.queryByLabelText('Reasoning Max Tokens')).toBeNull();
+        expect(screen.queryByLabelText('推理最大 Token 数')).toBeNull();
         expect(screen.getByText('llama3.1:8b does not reason, so it has no reasoning settings.')).toBeInTheDocument();
     });
 
@@ -1102,7 +1102,7 @@ describe('SettingsProvider reasoning on a model that does not reason', () => {
         fireEvent.click(screen.getByRole('button', { name: /打开模型列表/ }));
         fireEvent.click(await screen.findByRole('option', { name: /qwen3:8b/ }));
 
-        expect(await screen.findByLabelText('Reasoning Max Tokens')).toBeInTheDocument();
+        expect(await screen.findByLabelText('推理最大 Token 数')).toBeInTheDocument();
         expect(screen.queryByText(/does not reason/)).toBeNull();
     });
 });
@@ -1219,15 +1219,15 @@ describe('SettingsProvider Off reset on a model that does not reason', () => {
     it('gives the model not reasoning as the reason', async () => {
         const notice = await screen.findByRole('status');
 
-        expect(notice).toHaveTextContent('Reasoning Mode was Off, but llama3.1:8b does not reason, so it was reset.');
-        expect(notice).not.toHaveTextContent('cannot disable');
+        expect(notice).toHaveTextContent('llama3.1:8b 不支持推理，原有的“关闭推理”设置已重置。保存后将保留此更改。');
+        expect(notice).not.toHaveTextContent('不支持关闭推理');
     });
 
     it('keeps saying the model cannot disable where it thinks', async () => {
         fireEvent.click(screen.getByRole('button', { name: /打开模型列表/ }));
         fireEvent.click(await screen.findByRole('option', { name: /gpt-oss:120b/ }));
 
-        expect(await screen.findByRole('status')).toHaveTextContent('gpt-oss:120b cannot disable, so it was reset');
+        expect(await screen.findByRole('status')).toHaveTextContent('gpt-oss:120b 不支持关闭推理，原有设置已重置。保存后将保留此更改。');
     });
 });
 
@@ -1291,9 +1291,9 @@ describe('SettingsProvider reasoning budget follows the mode', () => {
 
     it('drops the budget when the mode goes back to Not selected', async () => {
         renderWith({ maxTokens: 2048, mode: 'budget' });
-        await pickMode('Not selected');
+        await pickMode('未选择');
 
-        expect(screen.getByLabelText('Reasoning Max Tokens')).toHaveValue(null);
+        expect(screen.getByLabelText('推理最大 Token 数')).toHaveValue(null);
         expect(await savedReasoning()).toEqual({ effort: null, maxTokens: null, mode: null });
     });
 
@@ -1307,11 +1307,11 @@ describe('SettingsProvider reasoning budget follows the mode', () => {
     it('takes a budget only in Budget mode', async () => {
         renderWith();
 
-        expect(screen.getByLabelText('Reasoning Max Tokens')).toBeDisabled();
+        expect(screen.getByLabelText('推理最大 Token 数')).toBeDisabled();
 
         await pickMode('Budget');
 
-        expect(screen.getByLabelText('Reasoning Max Tokens')).toBeEnabled();
+        expect(screen.getByLabelText('推理最大 Token 数')).toBeEnabled();
     });
 
     it('offers Budget where the model thinks but cannot be switched off', async () => {
@@ -1319,7 +1319,7 @@ describe('SettingsProvider reasoning budget follows the mode', () => {
         fireEvent.click(screen.getByRole('button', { name: /打开模型列表/ }));
         fireEvent.click(await screen.findByRole('option', { name: /gpt-oss:120b/ }));
 
-        expect((await openModes()).map((option) => option.textContent)).toEqual(['Not selected', 'Budget']);
+        expect((await openModes()).map((option) => option.textContent)).toEqual(['未选择', 'Budget']);
     });
 });
 
@@ -1360,14 +1360,14 @@ describe('SettingsProvider budget saved without a mode', () => {
         renderWith({ maxTokens: 2048 });
 
         expect(modeSelect()).toHaveTextContent('Budget');
-        expect(screen.getByLabelText('Reasoning Max Tokens')).toBeEnabled();
-        expect(screen.getByLabelText('Reasoning Max Tokens')).toHaveValue(2048);
+        expect(screen.getByLabelText('推理最大 Token 数')).toBeEnabled();
+        expect(screen.getByLabelText('推理最大 Token 数')).toHaveValue(2048);
     });
 
     it('keeps the budget field open while its value is replaced', async () => {
         renderWith({ maxTokens: 2048 });
 
-        const field = () => screen.getByLabelText('Reasoning Max Tokens');
+        const field = () => screen.getByLabelText('推理最大 Token 数');
 
         fireEvent.change(field(), { target: { value: '' } });
 
@@ -1387,7 +1387,7 @@ describe('SettingsProvider budget saved without a mode', () => {
     it('opens as Not selected when an effort rides along, since the effort wins', () => {
         renderWith({ effort: 'low', maxTokens: 2048 });
 
-        expect(modeSelect()).toHaveTextContent('Not selected');
+        expect(modeSelect()).toHaveTextContent('未选择');
     });
 
     const pick = async (combobox: string, option: string) => {
@@ -1407,18 +1407,18 @@ describe('SettingsProvider budget saved without a mode', () => {
 
     it('leaves Budget for the effort picked, since the server runs the effort then', async () => {
         renderWith({ maxTokens: 2048 });
-        await pick('推理强度', 'High');
+        await pick('推理强度', '高');
 
-        expect(modeSelect()).toHaveTextContent('Not selected');
+        expect(modeSelect()).toHaveTextContent('未选择');
         expect(await created()).toEqual({ effort: 'high', maxTokens: null, mode: null });
     });
 
     it('drops the effort when Budget is picked, since the server ignores it there', async () => {
         renderWith({ effort: 'low' });
         await pick('推理模式', 'Budget');
-        fireEvent.change(screen.getByLabelText('Reasoning Max Tokens'), { target: { value: '4096' } });
+        fireEvent.change(screen.getByLabelText('推理最大 Token 数'), { target: { value: '4096' } });
 
-        expect(screen.getByRole('combobox', { name: '推理强度' })).toHaveTextContent('Not selected');
+        expect(screen.getByRole('combobox', { name: '推理强度' })).toHaveTextContent('未选择');
         expect(await created()).toEqual({ effort: null, maxTokens: 4096, mode: 'budget' });
     });
 
@@ -1427,14 +1427,14 @@ describe('SettingsProvider budget saved without a mode', () => {
 
         expect(modeSelect()).toHaveTextContent('Budget');
         await waitFor(() =>
-            expect(screen.getByRole('combobox', { name: '推理强度' })).toHaveTextContent('Not selected'),
+            expect(screen.getByRole('combobox', { name: '推理强度' })).toHaveTextContent('未选择'),
         );
     });
 
     it('goes to the wire without a budget once switched to Not selected', async () => {
         renderWith({ maxTokens: 2048 });
         fireEvent.keyDown(modeSelect(), { key: 'Enter' });
-        fireEvent.click(await screen.findByRole('option', { name: 'Not selected' }));
+        fireEvent.click(await screen.findByRole('option', { name: '未选择' }));
         fireEvent.click(screen.getByRole('button', { name: '创建' }));
 
         await waitFor(() => expect(mutate).toHaveBeenCalledTimes(1));
@@ -1484,7 +1484,7 @@ describe('SettingsProvider reasoning on an adaptive-only model', () => {
     it('offers no Budget and no budget field where Off works', async () => {
         renderWith(false);
 
-        expect(screen.queryByLabelText('Reasoning Max Tokens')).toBeNull();
+        expect(screen.queryByLabelText('推理最大 Token 数')).toBeNull();
 
         fireEvent.keyDown(screen.getByRole('combobox', { name: '推理模式' }), { key: 'Enter' });
 
@@ -1497,7 +1497,7 @@ describe('SettingsProvider reasoning on an adaptive-only model', () => {
     it('offers no budget field and locks the mode where thinking cannot be disabled', () => {
         renderWith(true);
 
-        expect(screen.queryByLabelText('Reasoning Max Tokens')).toBeNull();
+        expect(screen.queryByLabelText('推理最大 Token 数')).toBeNull();
         expect(screen.getByRole('combobox', { name: '推理模式' })).toBeDisabled();
         expect(screen.getByRole('combobox', { name: '推理模式' })).toHaveTextContent('Adaptive');
     });
@@ -1612,12 +1612,12 @@ describe('SettingsProvider budget on a model that takes none', () => {
     it('offers neither Budget nor a budget field', async () => {
         renderWith();
 
-        expect(screen.queryByLabelText('Reasoning Max Tokens')).toBeNull();
+        expect(screen.queryByLabelText('推理最大 Token 数')).toBeNull();
 
         fireEvent.keyDown(screen.getByRole('combobox', { name: '推理模式' }), { key: 'Enter' });
 
         expect((await screen.findAllByRole('option')).map((option) => option.textContent)).toEqual([
-            'Not selected',
+            '未选择',
             '关闭（不启用思考）',
         ]);
     });
