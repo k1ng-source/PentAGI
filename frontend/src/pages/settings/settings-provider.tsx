@@ -100,7 +100,6 @@ const FIELD_LABELS: Record<string, string> = {
     researcher: '研究智能体',
     searcher: '搜索智能体',
     simple: '通用智能体',
-    simple: '通用智能体',
     simpleJson: 'JSON 输出智能体',
     vectorStore: '向量存储',
     apiKey: 'API 密钥',
