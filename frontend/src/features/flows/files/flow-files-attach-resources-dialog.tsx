@@ -198,7 +198,7 @@ function FlowFilesAttachResourcesDialogBody({
                 </EmptyMedia>
                 <EmptyTitle>无匹配结果</EmptyTitle>
                 <EmptyDescription>
-                    No resources match <code>{searchQuery.trim()}</code>.
+                    没有找到与 <code>{searchQuery.trim()}</code> 匹配的资源。
                 </EmptyDescription>
             </EmptyHeader>
         </Empty>
@@ -213,9 +213,7 @@ function FlowFilesAttachResourcesDialogBody({
                         附加资源
                     </DialogTitle>
                     <DialogDescription>
-                        Pick files and/or folders from your global library — they will be copied into{' '}
-                        <code>resources/</code> of this flow and made available at <code>/work/resources</code> inside
-                        the container.
+                        从全局资源库中选择文件或文件夹，它们将复制到此流程的 <code>resources/</code> 目录，并在容器内的 <code>/work/resources</code> 路径下使用。
                     </DialogDescription>
                 </DialogHeader>
 
@@ -265,7 +263,7 @@ function FlowFilesAttachResourcesDialogBody({
                 <DialogFooter className="flex-wrap gap-4 sm:items-center">
                     <span className="text-muted-foreground order-last mr-auto text-xs sm:order-first">
                         {selectedCount > 0
-                            ? `${selectedCount} selected`
+                            ? `已选择 ${selectedCount} 项`
                             : hasResources
                               ? '选择一个或多个项目'
                               : ''}
