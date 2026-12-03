@@ -352,7 +352,7 @@ describe('DetailNavigationSheet — search input', () => {
         renderSheet({ currentId: 'a', defaultSearchQuery: 'zzzzz' });
 
         await waitFor(() => {
-            expect(screen.getByText(/No items match "zzzzz"\./)).toBeInTheDocument();
+            expect(screen.getByText(/没有与“zzzzz”匹配的项目/)).toBeInTheDocument();
         });
         expect(screen.queryByRole('listbox', { name: 'Items' })).not.toBeInTheDocument();
     });
