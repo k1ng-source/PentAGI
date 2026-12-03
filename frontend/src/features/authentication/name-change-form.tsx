@@ -19,8 +19,8 @@ const nameChangeFormSchema = z.object({
 });
 
 const ERROR_BY_CODE: Record<string, string> = {
-    'Users.ChangeNameCurrentUser.InvalidName': 'New name does not meet requirements',
-    'Users.NotFound': 'User not found',
+    'Users.ChangeNameCurrentUser.InvalidName': '新名称不符合要求',
+    'Users.NotFound': '未找到用户',
 };
 
 interface NameChangeFormProps {
@@ -47,7 +47,7 @@ export function NameChangeForm({ onCancel, onSuccess }: NameChangeFormProps) {
         try {
             await api.put('/user/name', { name: values.name });
 
-            toast.success('Name successfully updated');
+            toast.success('显示名称更新成功');
 
             patchUser({ name: values.name });
             await refreshAuthInfo();
