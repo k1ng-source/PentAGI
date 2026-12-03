@@ -847,7 +847,7 @@ function SettingsPromptEditor({ promptId }: { promptId?: string }) {
     );
 
     const systemPlaceholder =
-        promptInfo.type === 'tool' ? 'Enter the tool template...' : 'Enter the system prompt template...';
+        promptInfo.type === 'tool' ? '请输入工具提示词模板…' : '请输入系统提示词模板…';
 
     const promptEditor = (
         <>
@@ -973,7 +973,7 @@ function SettingsPromptEditor({ promptId }: { promptId?: string }) {
                                     <XCircle className="size-4 text-red-500!" />
                                 )}
                                 <AlertTitle>
-                                    {validationResult.result === 'success' ? 'Valid Template' : 'Validation Error'}
+                                    {validationResult.result === 'success' ? '模板有效' : '模板校验失败'}
                                 </AlertTitle>
                                 <AlertDescription>
                                     <div className="whitespace-pre-line">
