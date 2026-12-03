@@ -141,7 +141,7 @@ describe('VersionPanel', () => {
         await user.hover(trigger());
 
         expect(await screen.findByRole('tooltip')).toHaveTextContent(
-            'New version v2.4.0 is available. Run the installer tool to update.',
+            '发现新版本 v2.4.0，请运行安装程序完成更新。',
         );
     });
 
@@ -163,19 +163,19 @@ describe('VersionPanel', () => {
         const dialog = await screen.findByRole('menu');
 
         expect(dialog).toHaveTextContent('PentAGI v2.1.0');
-        expect(dialog).toHaveTextContent('build b1d7c0de');
-        expect(dialog).toHaveTextContent('stable');
-        expect(dialog).toHaveTextContent('New version v2.4.0 is available');
-        expect(dialog).toHaveTextContent('Run the installer tool on the host where PentAGI is deployed');
-        expect(dialog).toHaveTextContent('Installed');
-        expect(dialog).toHaveTextContent('Available');
-        expect(dialog).toHaveTextContent('Checked');
-        expect(dialog).toHaveTextContent('10 minutes ago');
+        expect(dialog).toHaveTextContent('构建版本：b1d7c0de');
+        expect(dialog).toHaveTextContent('稳定');
+        expect(dialog).toHaveTextContent('发现新版本 v2.4.0');
+        expect(dialog).toHaveTextContent('请在部署 PentAGI 的主机上运行安装程序');
+        expect(dialog).toHaveTextContent('已安装');
+        expect(dialog).toHaveTextContent('可用版本');
+        expect(dialog).toHaveTextContent('检查时间');
+        expect(dialog).toHaveTextContent('10 分钟前');
         expect(screen.getByRole('menuitem', { name: /Release notes for v2\.4\.0/ })).toHaveAttribute(
             'href',
             'https://github.com/vxcontrol/pentagi/releases/tag/v2.4.0',
         );
-        expect(screen.getByRole('menuitem', { name: /All releases/ })).toHaveAttribute(
+        expect(screen.getByRole('menuitem', { name: /所有版本/ })).toHaveAttribute(
             'href',
             'https://github.com/vxcontrol/pentagi/releases',
         );
@@ -193,9 +193,9 @@ describe('VersionPanel', () => {
 
         const dialog = await screen.findByRole('menu');
 
-        expect(dialog).toHaveTextContent('Update status unknown');
-        expect(dialog).toHaveTextContent('The newest published version is v2.4.0.');
-        expect(dialog).not.toHaveTextContent('Available');
+        expect(dialog).toHaveTextContent('更新状态未知');
+        expect(dialog).toHaveTextContent('最新发布版本为 v2.4.0。');
+        expect(dialog).not.toHaveTextContent('可用版本');
         expect(screen.queryByRole('menuitem', { name: /Release notes/ })).not.toBeInTheDocument();
     });
 
@@ -206,11 +206,11 @@ describe('VersionPanel', () => {
 
         await user.click(trigger());
 
-        const badge = await screen.findByLabelText('Update channel: stable');
+        const badge = await screen.findByLabelText('更新通道：稳定');
 
         await user.hover(badge);
 
-        expect(await screen.findByRole('tooltip')).toHaveTextContent('Updates are offered from the stable channel');
+        expect(await screen.findByRole('tooltip')).toHaveTextContent('更新将从“稳定”通道提供');
     });
 
     it('names the base version of a build cut from a branch beside its build', async () => {
@@ -223,7 +223,7 @@ describe('VersionPanel', () => {
 
         await user.click(screen.getByRole('button', { name: /PentAGI v2\.1\.0-ce/ }));
 
-        expect(await screen.findByRole('menu')).toHaveTextContent('build b1d7c0de');
+        expect(await screen.findByRole('menu')).toHaveTextContent('构建版本：b1d7c0de');
     });
 
     it('shows the build of an edition that carries no version number', async () => {
@@ -233,7 +233,7 @@ describe('VersionPanel', () => {
 
         await user.click(screen.getByRole('button', { name: /PentAGI ce/ }));
 
-        expect(await screen.findByRole('menu')).toHaveTextContent('build b1d7c0de');
+        expect(await screen.findByRole('menu')).toHaveTextContent('构建版本：b1d7c0de');
     });
 
     it('offers no release notes link when there is no release to point at', async () => {
@@ -243,9 +243,9 @@ describe('VersionPanel', () => {
 
         await user.click(trigger());
 
-        expect(await screen.findByRole('menu')).toHaveTextContent('Update status unknown');
+        expect(await screen.findByRole('menu')).toHaveTextContent('更新状态未知');
         expect(screen.queryByRole('menuitem', { name: /Release notes/ })).not.toBeInTheDocument();
-        expect(screen.getByRole('menuitem', { name: /All releases/ })).toBeInTheDocument();
+        expect(screen.getByRole('menuitem', { name: /所有版本/ })).toBeInTheDocument();
     });
 });
 
@@ -320,8 +320,8 @@ describe('describeVersion', () => {
         expect(presentation.indicator).toBe('update');
         expect(presentation.label).toBe('v2.1.0');
         expect(presentation.latest).toBe('v2.4.0');
-        expect(presentation.headline).toBe('New version v2.4.0 is available');
-        expect(presentation.tooltip).toBe('New version v2.4.0 is available. Run the installer tool to update.');
+        expect(presentation.headline).toBe('发现新版本 v2.4.0');
+        expect(presentation.tooltip).toBe('发现新版本 v2.4.0，请运行安装程序完成更新。');
         expect(presentation.action).toBe(UPDATE_INSTRUCTION);
     });
 
@@ -329,19 +329,19 @@ describe('describeVersion', () => {
         const presentation = describeVersion(info());
 
         expect(presentation.indicator).toBe('none');
-        expect(presentation.tooltip).toBe('PentAGI v2.1.0 is up to date.');
-        expect(presentation.detail).toContain('preview channel');
+        expect(presentation.tooltip).toBe('PentAGI v2.1.0 已是最新版本。');
+        expect(presentation.detail).toContain('“预览”通道');
         expect(presentation.action).toBeNull();
     });
 
     it.each([
-        [UpdateState.Pending, 'Checking for updates…'],
-        [UpdateState.Unreachable, 'Update status unknown: the update service could not be reached.'],
+        [UpdateState.Pending, '正在检查更新…'],
+        [UpdateState.Unreachable, '更新状态未知: the update service could not be reached.'],
         [
             UpdateState.Unknown,
-            'Update status unknown: the update service could not tell whether a newer version exists.',
+            '更新状态未知: the update service could not tell whether a newer version exists.',
         ],
-        [UpdateState.Disabled, 'Update checks are disabled in the server configuration.'],
+        [UpdateState.Disabled, '服务器配置已关闭自动更新检查。'],
     ])('shows the yellow question mark for %s', (state, tooltip) => {
         const presentation = describeVersion(info({ state }));
 
@@ -353,7 +353,7 @@ describe('describeVersion', () => {
         const presentation = describeVersion(info({ latest: '2.4.0', state: UpdateState.Unknown }));
 
         expect(presentation.indicator).toBe('question');
-        expect(presentation.detail).toContain('The newest published version is v2.4.0.');
+        expect(presentation.detail).toContain('最新发布版本为 v2.4.0。');
     });
 
     it('treats an update that names no version as unknown rather than pointing an arrow at nothing', () => {
