@@ -16,7 +16,7 @@ import {
     UsageStatsByProviderDocument,
     UsageStatsTotalDocument,
 } from '@/graphql/types';
-import { formatCost, formatDuration, formatNumber, formatTokenCount } from '@/lib/utils/format';
+import { formatCost, formatDuration, formatName, formatNumber, formatTokenCount } from '@/lib/utils/format';
 
 export function DashboardOverview() {
     const {
@@ -71,7 +71,7 @@ export function DashboardOverview() {
         stats: item.stats,
     }));
     const agentTypeRows = (usageByAgentTypeData?.usageStatsByAgentType ?? []).map((item) => ({
-        label: item.agentType,
+        label: formatName(item.agentType),
         stats: item.stats,
     }));
 
