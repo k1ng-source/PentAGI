@@ -246,7 +246,7 @@ function FormComboboxItem<T extends FieldValues = FieldValues>({
                             <CommandList>
                                 <CommandEmpty>
                                     <div className="py-2 text-center">
-                                        <p className="text-muted-foreground text-sm">No {label.toLowerCase()} found.</p>
+                                        <p className="text-muted-foreground text-sm">未找到{label}。</p>
                                         {search.trim() && allowCustom && (
                                             <Button
                                                 className="mt-2"
@@ -490,7 +490,7 @@ function FormModelComboboxItem<T extends FieldValues = FieldValues>({
                             <CommandList>
                                 <CommandEmpty>
                                     <div className="py-2 text-center">
-                                        <p className="text-muted-foreground text-sm">No {label.toLowerCase()} found.</p>
+                                        <p className="text-muted-foreground text-sm">未找到{label}。</p>
                                         {search.trim() && allowCustom && (
                                             <Button
                                                 className="mt-2"
@@ -623,8 +623,8 @@ export const agentConfigSchema = z
         maxTokens: optionalNumber,
         minLength: optionalNumber,
         minP: optionalNumber,
-        model: requiredString('Model is required').pipe(
-            z.string().refine((value) => value.trim().length > 0, 'Model is required'),
+        model: requiredString('模型不能为空').pipe(
+            z.string().refine((value) => value.trim().length > 0, '模型不能为空'),
         ),
         n: optionalNumber,
         presencePenalty: optionalNumber,
@@ -656,7 +656,7 @@ export const agentConfigSchema = z
         path: ['minLength'],
     })
     .refine((data) => data.reasoning?.maxTokens == null || data.reasoning.maxTokens <= MAX_REASONING_TOKENS, {
-        message: `Maximum ${MAX_REASONING_TOKENS} tokens`,
+        message: `Token 数不能超过 ${MAX_REASONING_TOKENS}`,
         path: ['reasoning', 'maxTokens'],
     })
     .refine(
@@ -672,13 +672,13 @@ export const agentConfigSchema = z
 
 const formSchema = z.object({
     agents: z.record(z.string(), agentConfigSchema).optional(),
-    name: requiredString('Provider name is required').pipe(
+    name: requiredString('供应商名称不能为空').pipe(
         z
             .string()
-            .refine((value) => value.trim().length > 0, 'Provider name is required')
-            .refine((value) => [...value.trim()].length <= 50, 'Maximum 50 characters allowed'),
+            .refine((value) => value.trim().length > 0, '供应商名称不能为空')
+            .refine((value) => [...value.trim()].length <= 50, '最多允许输入 50 个字符'),
     ),
-    type: requiredString('Provider type is required'),
+    type: requiredString('供应商类型不能为空'),
 });
 
 type FormAgents = FormInput['agents'];
@@ -755,12 +755,12 @@ const refusesLevel = (agentKey: string, capability: ModelOption['reasoning'] | u
     capability?.rejectsEffortWithTools === true && !agentsCallingWithoutTools.has(agentKey);
 
 const reasoningEffortLabel: Record<ReasoningEffort, string> = {
-    [ReasoningEffort.High]: 'High',
-    [ReasoningEffort.Low]: 'Low',
-    [ReasoningEffort.Max]: 'Max',
-    [ReasoningEffort.Medium]: 'Medium',
-    [ReasoningEffort.Minimal]: 'Minimal',
-    [ReasoningEffort.Xhigh]: 'Extra High',
+    [ReasoningEffort.High]: '高',
+    [ReasoningEffort.Low]: '低',
+    [ReasoningEffort.Max]: '最高',
+    [ReasoningEffort.Medium]: '中',
+    [ReasoningEffort.Minimal]: '最低',
+    [ReasoningEffort.Xhigh]: '极高',
 };
 
 const isJsonObject = (value: unknown): value is Record<string, unknown> =>
