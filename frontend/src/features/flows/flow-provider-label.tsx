@@ -27,19 +27,19 @@ export function FlowProviderLabel({ isOwnFlow, provider, providers }: FlowProvid
                 className="truncate text-sm"
                 title={provider?.name}
             >
-                {provider?.name || 'N/A'}
+                {provider?.name || '未配置'}
             </span>
             {isMissing && (
                 <Tooltip>
                     <TooltipTrigger asChild>
                         <AlertCircle
-                            aria-label="Unavailable"
+                            aria-label="不可用"
                             className="text-destructive size-4 shrink-0 cursor-pointer"
                             role="img"
                             tabIndex={0}
                         />
                     </TooltipTrigger>
-                    <TooltipContent>Unavailable</TooltipContent>
+                    <TooltipContent>不可用</TooltipContent>
                 </Tooltip>
             )}
         </div>
