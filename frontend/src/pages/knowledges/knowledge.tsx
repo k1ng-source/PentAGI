@@ -99,7 +99,7 @@ function Knowledge() {
                     <ErrorState
                         message={loadError.message}
                         onRetry={() => refetch()}
-                        title="Error loading knowledge document"
+                        title="加载知识文档失败"
                     />
                 </div>
             </KnowledgeLayout>
