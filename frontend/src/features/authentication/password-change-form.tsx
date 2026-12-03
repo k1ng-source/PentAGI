@@ -39,7 +39,7 @@ const passwordChangeFormSchema = z
                 },
                 {
                     message:
-                        'Password must be either longer than 15 characters, or at least 8 characters with a number, lowercase, uppercase, and special character (!@#$&*)',
+                        '密码长度超过 15 个字符，或至少 8 个字符且同时包含数字、小写字母、大写字母和特殊字符（!@#$&*）',
                 },
             ),
     })
@@ -53,10 +53,10 @@ const passwordChangeFormSchema = z
     });
 
 const ERROR_BY_CODE: Record<string, string> = {
-    'Users.ChangePasswordCurrentUser.InvalidCurrentPassword': 'Current password is incorrect',
-    'Users.ChangePasswordCurrentUser.InvalidNewPassword': 'New password does not meet requirements',
-    'Users.ChangePasswordCurrentUser.InvalidPassword': 'Password validation failed',
-    'Users.NotFound': 'User not found',
+    'Users.ChangePasswordCurrentUser.InvalidCurrentPassword': '当前密码不正确',
+    'Users.ChangePasswordCurrentUser.InvalidNewPassword': '新密码不符合要求',
+    'Users.ChangePasswordCurrentUser.InvalidPassword': '密码验证失败',
+    'Users.NotFound': '未找到用户',
 };
 
 interface PasswordChangeFormProps {
@@ -98,7 +98,7 @@ export function PasswordChangeForm({
             });
 
             form.reset();
-            toast.success('Password successfully changed');
+            toast.success('密码修改成功');
 
             onSuccess?.();
         } catch (err: unknown) {
