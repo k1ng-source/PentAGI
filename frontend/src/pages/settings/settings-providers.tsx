@@ -528,7 +528,7 @@ function SettingsProviders() {
                     handleOpenChange={setIsDeleteDialogOpen}
                     isOpen={isDeleteDialogOpen}
                     itemName={deletingProvider?.name}
-                    itemType="provider"
+                    itemType="模型供应商"
                 />
             </div>
         </>
