@@ -51,10 +51,10 @@ function ConfirmationDialog({
 }: ConfirmationDialogProps) {
     const [isProcessing, setIsProcessing] = useState(false);
 
-    // `verb !== '确认'` treats the default confirmText as "no custom verb": a bare
-    // Confirm gets the generic "Confirm Action" title instead of "Confirm <itemType>".
+    // Both localized and legacy default confirm labels use the generic title:
+    // Other labels retain the action-specific title.
     const verb = confirmText.trim();
-    const resolvedTitle = title ?? (verb && verb !== '确认' ? `${verb} ${itemType}` : '确认操作');
+    const resolvedTitle = title ?? (verb && verb !== '确认' && verb !== 'Confirm' ? `${verb} ${itemType}` : '确认操作');
 
     const defaultDescription = description || (
         <>
