@@ -489,7 +489,7 @@ function Knowledges() {
                     handleOpenChange={setIsDeleteDialogOpen}
                     isOpen={isDeleteDialogOpen}
                     itemName={deletingKnowledge?.question}
-                    itemType="knowledge document"
+                    itemType="知识文档"
                 />
             </div>
         </>
