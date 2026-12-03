@@ -213,7 +213,7 @@ function Knowledges() {
                 />
             ),
             maxSize: 180,
-            meta: { columnMenuLabel: 'Type', searchable: true },
+            meta: { columnMenuLabel: '类型', searchable: true },
             minSize: 110,
             size: 130,
         },
@@ -255,7 +255,7 @@ function Knowledges() {
                     title="问题"
                 />
             ),
-            meta: { columnMenuLabel: 'Question', searchable: true },
+            meta: { columnMenuLabel: '问题', searchable: true },
             minSize: 180,
             size: 280,
         },
@@ -290,7 +290,7 @@ function Knowledges() {
             ),
             id: 'flags',
             maxSize: 200,
-            meta: { columnMenuLabel: 'Flags' },
+            meta: { columnMenuLabel: '标记' },
             minSize: 110,
             size: 150,
         },
