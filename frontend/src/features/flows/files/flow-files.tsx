@@ -166,8 +166,7 @@ function FlowFiles() {
                 </EmptyMedia>
                 <EmptyTitle>缓存中暂无文件</EmptyTitle>
                 <EmptyDescription>
-                    上传文件后可在 <code>/work/uploads</code> 访问，或使用获取功能同步来自
-                    the running container. You can also drag &amp; drop files here.
+                    上传文件后可在 <code>/work/uploads</code> 访问，也可从运行中的容器同步文件。支持拖放上传。
                 </EmptyDescription>
             </EmptyHeader>
         </Empty>
@@ -289,8 +288,7 @@ function FlowFiles() {
                             <TooltipContent className="max-w-64 text-center text-xs">
                                 <p className="font-medium">附加资源</p>
                                 <p className="mt-1">
-                                    从资源库复制到 <code>/work/resources</code>，可立即访问
-                                    inside the container.
+                                    从资源库复制到 <code>/work/resources</code>，容器内可立即访问。
                                 </p>
                             </TooltipContent>
                         </Tooltip>
