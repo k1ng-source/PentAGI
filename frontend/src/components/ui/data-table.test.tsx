@@ -651,7 +651,7 @@ describe('DataTable — controlled pageIndex reconciliation', () => {
         // Open the rows-per-page select and pick "All".
         const trigger = screen.getByRole('combobox');
         await user.click(trigger);
-        const option = await screen.findByRole('option', { name: 'All' });
+        const option = await screen.findByRole('option', { name: '全部' });
         await user.click(option);
 
         // "All" collapses the dataset to a single page; the parent has to
@@ -732,8 +732,8 @@ describe('DataTable — empty results', () => {
             { wrapper: Wrapper },
         );
 
-        expect(screen.queryByText(/Page 1 of 0/)).not.toBeInTheDocument();
-        expect(screen.getByText('No results')).toBeInTheDocument();
+        expect(screen.queryByText(/第 1 页，共 0 页/)).not.toBeInTheDocument();
+        expect(screen.getByText('无结果。')).toBeInTheDocument();
     });
 
     it('renders the bare "No results." cell when `empty.entityName` is omitted (legacy fallback)', () => {
@@ -746,9 +746,9 @@ describe('DataTable — empty results', () => {
             { wrapper: Wrapper },
         );
 
-        expect(screen.getByText('No results.')).toBeInTheDocument();
+        expect(screen.getByText('无结果。')).toBeInTheDocument();
         // The shadcn Empty title is NOT rendered without `entityName`.
-        expect(screen.queryByText('No matches')).not.toBeInTheDocument();
+        expect(screen.queryByText('无匹配结果')).not.toBeInTheDocument();
     });
 
     it('renders a data-empty Empty block ("No <entity> yet") when `entityName` is set and no filter is active', () => {
@@ -756,17 +756,17 @@ describe('DataTable — empty results', () => {
             <DataTable<Row>
                 columns={COLUMNS}
                 data={[]}
-                empty={{ entityName: 'flows' }}
+                empty={{ entityName: '流程' }}
                 label="Rows"
             />,
             { wrapper: Wrapper },
         );
 
-        expect(screen.getByText('No flows yet')).toBeInTheDocument();
+        expect(screen.getByText('暂无流程')).toBeInTheDocument();
         // No filter ⇒ no "match" description.
-        expect(screen.queryByText(/Try a different query/)).not.toBeInTheDocument();
+        expect(screen.queryByText(/请尝试其他搜索词/)).not.toBeInTheDocument();
         // Pagination footer also uses the entity copy.
-        expect(screen.getByText('No flows')).toBeInTheDocument();
+        expect(screen.getByText('共 0 条')).toBeInTheDocument();
     });
 
     it('renders a filter-empty Empty block ("No <entity> match …") when `entityName` is set and a filter is active', async () => {
@@ -775,7 +775,7 @@ describe('DataTable — empty results', () => {
             <DataTable<Row>
                 columns={COLUMNS}
                 data={ROWS}
-                empty={{ entityName: 'flows' }}
+                empty={{ entityName: '流程' }}
                 filterColumn="name"
                 filterPlaceholder="Filter..."
                 label="Rows"
@@ -787,11 +787,11 @@ describe('DataTable — empty results', () => {
         // No row in ROWS has the substring "ZZZZZZ" — guarantees an empty subset.
         await user.type(input, 'ZZZZZZ');
 
-        expect(await screen.findByText('No matches')).toBeInTheDocument();
+        expect(await screen.findByText('无匹配结果')).toBeInTheDocument();
         // Description cites the query and offers the next-step hint.
-        const description = await screen.findByText(/Try a different query/);
+        const description = await screen.findByText(/请尝试其他搜索词/);
         expect(description).toHaveTextContent('ZZZZZZ');
-        expect(description.textContent).toMatch(/^No flows match/);
+        expect(description.textContent).toMatch(/^没有找到与/);
     });
 
     it('assigns a non-empty unique id and matching name to the filter field', () => {
@@ -944,9 +944,9 @@ describe('DataTable — multi-column search', () => {
             { wrapper: Wrapper },
         );
 
-        await user.click(screen.getByRole('button', { name: /Search in/ }));
+        await user.click(screen.getByRole('button', { name: /搜索范围/ }));
         // Uncheck the `Role` column so "reader" can no longer match Charlie.
-        await user.click(await screen.findByRole('menuitemcheckbox', { name: /role/i }));
+        await user.click(await screen.findByRole('menuitemcheckbox', { name: /角色/ }));
 
         // Close the dropdown so it doesn't intercept subsequent input focus
         // events. Pressing Escape is the user-facing way out.
@@ -955,7 +955,7 @@ describe('DataTable — multi-column search', () => {
         const input = screen.getByPlaceholderText('Filter...');
         await user.type(input, 'reader');
 
-        expect(await screen.findByText('No results.')).toBeInTheDocument();
+        expect(await screen.findByText('无结果。')).toBeInTheDocument();
     });
 
     it('persists the narrowed search column set to the unified storage slot', async () => {
@@ -969,8 +969,8 @@ describe('DataTable — multi-column search', () => {
             { wrapper: Wrapper },
         );
 
-        await user.click(screen.getByRole('button', { name: /Search in/ }));
-        await user.click(await screen.findByRole('menuitemcheckbox', { name: /role/i }));
+        await user.click(screen.getByRole('button', { name: /搜索范围/ }));
+        await user.click(await screen.findByRole('menuitemcheckbox', { name: /角色/ }));
 
         const stored = JSON.parse(localStorage.getItem('table_4_/flows') ?? '{}');
         expect(stored.searchColumns).toEqual(['name']);
@@ -998,8 +998,8 @@ describe('DataTable — multi-column search', () => {
         // TanStack short-circuited the filter pipeline. The composite-value
         // implementation produces a new `globalFilter` object reference, so
         // the pipeline re-runs and Alpha must disappear without retyping.
-        await user.click(screen.getByRole('button', { name: /Search in/ }));
-        await user.click(await screen.findByRole('menuitemcheckbox', { name: /role/i }));
+        await user.click(screen.getByRole('button', { name: /搜索范围/ }));
+        await user.click(await screen.findByRole('menuitemcheckbox', { name: /角色/ }));
 
         await waitFor(() => {
             expect(screen.queryByText('Alpha')).not.toBeInTheDocument();
@@ -1045,7 +1045,7 @@ describe('DataTable — multi-column search', () => {
         );
 
         // Picker is visible — confirms multi-mode activation via the array prop.
-        expect(screen.getByRole('button', { name: /Search in/ })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: /搜索范围/ })).toBeInTheDocument();
 
         const input = screen.getByPlaceholderText('Filter...');
         await user.type(input, 'user');
@@ -1077,7 +1077,7 @@ describe('DataTable — multi-column search', () => {
         );
 
         expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
-        expect(screen.queryByRole('button', { name: /Search in/ })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /搜索范围/ })).not.toBeInTheDocument();
     });
 
     it('does not render the picker in legacy single-column mode', () => {
@@ -1092,9 +1092,9 @@ describe('DataTable — multi-column search', () => {
         );
 
         expect(screen.getByRole('textbox')).toBeInTheDocument();
-        expect(screen.queryByRole('button', { name: /Search in/ })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /搜索范围/ })).not.toBeInTheDocument();
         // The "Columns" trigger still renders.
-        expect(screen.getByRole('button', { name: /Columns/ })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: /列设置/ })).toBeInTheDocument();
     });
 });
 
