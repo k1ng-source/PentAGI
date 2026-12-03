@@ -102,7 +102,7 @@ export function PasswordChangeForm({
 
             onSuccess?.();
         } catch (err: unknown) {
-            setError(resolveApiErrorMessage(err, ERROR_BY_CODE, 'Failed to change password'));
+            setError(resolveApiErrorMessage(err, ERROR_BY_CODE, '修改密码失败'));
         }
     };
 
