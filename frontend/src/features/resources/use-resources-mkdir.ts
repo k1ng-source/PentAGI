@@ -40,7 +40,7 @@ export function useResourcesMkdir(): UseResourcesMkdirResult {
 
             return true;
         } catch (error) {
-            const description = getApiErrorMessage(error, 'Failed to create directory');
+            const description = getApiErrorMessage(error, '创建目录失败');
 
             toast.error('创建目录失败', { description });
 
