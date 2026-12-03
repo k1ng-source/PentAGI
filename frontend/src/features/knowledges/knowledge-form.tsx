@@ -55,7 +55,7 @@ export const formSchema = z
         // limit counts all of it, as the endpoint does.
         content: z
             .string()
-            .refine((value) => value.trim() !== '', { message: 'Content is required' })
+            .refine((value) => value.trim() !== '', { message: '请输入内容' })
             .refine(withinLimit(KNOWLEDGE_LIMITS.content), {
                 message: `Content must be ${KNOWLEDGE_LIMITS.content} characters or fewer`,
             }),
@@ -65,7 +65,7 @@ export const formSchema = z
         question: z
             .string()
             .trim()
-            .min(1, { message: 'Question is required' })
+            .min(1, { message: '请输入问题' })
             .refine(withinLimit(KNOWLEDGE_LIMITS.question), {
                 message: `Question must be ${KNOWLEDGE_LIMITS.question} characters or fewer`,
             }),
@@ -73,9 +73,9 @@ export const formSchema = z
     .superRefine((value, ctx) => {
         const requiredByDocType: Partial<Record<KnowledgeDocType, { field: FieldPath<FormValues>; message: string }>> =
             {
-                [KnowledgeDocType.Answer]: { field: 'answerType', message: 'Answer type is required' },
-                [KnowledgeDocType.Code]: { field: 'codeLang', message: 'Code language is required' },
-                [KnowledgeDocType.Guide]: { field: 'guideType', message: 'Guide type is required' },
+                [KnowledgeDocType.Answer]: { field: 'answerType', message: '请选择答案类型' },
+                [KnowledgeDocType.Code]: { field: 'codeLang', message: '请选择编程语言' },
+                [KnowledgeDocType.Guide]: { field: 'guideType', message: '请选择指南类型' },
             };
 
         const rule = requiredByDocType[value.docType];
