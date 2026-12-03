@@ -196,7 +196,7 @@ describe('VersionPanel', () => {
         expect(dialog).toHaveTextContent('更新状态未知');
         expect(dialog).toHaveTextContent('最新发布版本为 v2.4.0。');
         expect(dialog).not.toHaveTextContent('可用版本');
-        expect(screen.queryByRole('menuitem', { name: /Release notes/ })).not.toBeInTheDocument();
+        expect(screen.queryByRole('menuitem', { name: /发行说明/ })).not.toBeInTheDocument();
     });
 
     it('says what the channel badge means, in its name and on hover', async () => {
@@ -244,7 +244,7 @@ describe('VersionPanel', () => {
         await user.click(trigger());
 
         expect(await screen.findByRole('menu')).toHaveTextContent('更新状态未知');
-        expect(screen.queryByRole('menuitem', { name: /Release notes/ })).not.toBeInTheDocument();
+        expect(screen.queryByRole('menuitem', { name: /发行说明/ })).not.toBeInTheDocument();
         expect(screen.getByRole('menuitem', { name: /所有版本/ })).toBeInTheDocument();
     });
 });
@@ -336,10 +336,10 @@ describe('describeVersion', () => {
 
     it.each([
         [UpdateState.Pending, '正在检查更新…'],
-        [UpdateState.Unreachable, '更新状态未知: the update service could not be reached.'],
+        [UpdateState.Unreachable, '更新状态未知：无法连接更新服务。'],
         [
             UpdateState.Unknown,
-            '更新状态未知: the update service could not tell whether a newer version exists.',
+            '更新状态未知：更新服务无法确认是否存在新版本。',
         ],
         [UpdateState.Disabled, '服务器配置已关闭自动更新检查。'],
     ])('shows the yellow question mark for %s', (state, tooltip) => {
@@ -380,7 +380,7 @@ describe('describeVersion', () => {
     it('names no newest version when the service answered with a tag', () => {
         const presentation = describeVersion(info({ latest: 'latest', state: UpdateState.Unknown }));
 
-        expect(presentation.detail).not.toContain('newest published version');
+        expect(presentation.detail).not.toContain('最新发布版本');
     });
 });
 
@@ -395,8 +395,8 @@ describe('describeTiming', () => {
         expect(
             describeTiming(info({ checkedAt: '2026-09-02T09:00:00Z', failedAt: '2026-09-02T11:55:00Z' }), now),
         ).toEqual([
-            { label: 'Checked', value: 'about 3 hours ago' },
-            { label: 'Last check failed', value: '5 minutes ago' },
+            { label: '检查时间', value: expect.stringContaining('3 小时前') },
+            { label: '上次检查失败', value: expect.stringContaining('5 分钟前') },
         ]);
     });
 });
