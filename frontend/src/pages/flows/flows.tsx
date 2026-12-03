@@ -660,7 +660,7 @@ function Flows() {
                 <DataTable<Flow>
                     columns={columns}
                     data={flows}
-                    empty={{ entityName: 'flows' }}
+                    empty={{ entityName: '流程' }}
                     filterPlaceholder="搜索流程…"
                     filterValue={filter}
                     isVirtualized
