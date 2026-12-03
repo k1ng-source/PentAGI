@@ -207,7 +207,7 @@ export function KnowledgeHeader({
                         <AppHeaderAction
                             disabled={isAnonymizeDisabled}
                             icon={isAnonymizing ? <Spinner variant="circle" /> : <HatGlasses aria-hidden="true" />}
-                            label="匿名化"
+                            label="脱敏"
                             onClick={onAnonymize}
                             type="button"
                             variant="outline"
