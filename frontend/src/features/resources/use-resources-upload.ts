@@ -64,14 +64,14 @@ interface UseResourcesUploadResult {
 const UPLOAD_OVERWRITE_HINT = '资源已存在，请重命名或删除现有项目';
 
 const buildUploadSuccessMessage = (uploadedCount: number, dir?: string) => {
-    const target = dir ? `to /${dir}` : 'to your library';
+    const target = dir ? `至 /${dir}` : '至资源库';
 
     if (uploadedCount === 1) {
-        return { description: `已上传 ${target}`, title: '文件已上传' };
+        return { description: `文件已上传${target}`, title: '文件已上传' };
     }
 
     return {
-        description: `已上传 ${uploadedCount} 个文件 ${target}`,
+        description: `已上传 ${uploadedCount} 个文件${target}`,
         title: `已上传 ${uploadedCount} 项`,
     };
 };
@@ -168,7 +168,7 @@ export function useResourcesUpload({ defaultDir, onSuccess }: UseResourcesUpload
 
                 return data;
             } catch (error) {
-                const description = getApiErrorMessage(error, 'Failed to upload files', {
+                const description = getApiErrorMessage(error, '上传文件失败', {
                     409: UPLOAD_OVERWRITE_HINT,
                 });
 
