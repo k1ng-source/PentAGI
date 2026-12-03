@@ -1101,8 +1101,8 @@ function VariablesContent({ currentTemplate, onVariableClick, variables }: Varia
                 const count = counts[variable] ?? 0;
                 const isUsed = count > 0;
                 const action = isUsed
-                    ? `Go to next {{.${variable}}} in the template${count > 1 ? ` (${count} uses)` : ''}`
-                    : `Insert {{.${variable}}} at the cursor`;
+                    ? `在模板中跳转到下一个 {{.${variable}}}${count > 1 ? `（共使用 ${count} 次）` : ''}`
+                    : `在光标处插入 {{.${variable}}}`;
 
                 return (
                     // className stays on Badge: Slot only concatenates, so `font-normal` would race
