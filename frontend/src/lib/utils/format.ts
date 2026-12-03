@@ -71,7 +71,6 @@ const NAME_LABELS: Record<string, string> = {
     stdout: '标准输出',
     success: '成功',
     syntax_error: '语法错误',
-    terminal: '终端',
     unauthorized_variable: '未授权变量',
     unknown_type: '未知类型',
     variable_type_mismatch: '变量类型不匹配',
