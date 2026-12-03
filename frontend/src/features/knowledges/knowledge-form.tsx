@@ -50,7 +50,7 @@ const optionalTrimmed = (max: number, label: string) =>
 export const formSchema = z
     .object({
         answerType: z.nativeEnum(KnowledgeAnswerType).optional(),
-        codeLang: optionalTrimmed(KNOWLEDGE_LIMITS.codeLang, 'Code language'),
+        codeLang: optionalTrimmed(KNOWLEDGE_LIMITS.codeLang, '编程语言'),
         // The body is a document: it is sent as it was written, the line break it ends with included, and the
         // limit counts all of it, as the endpoint does.
         content: z
@@ -59,7 +59,7 @@ export const formSchema = z
             .refine(withinLimit(KNOWLEDGE_LIMITS.content), {
                 message: `Content must be ${KNOWLEDGE_LIMITS.content} characters or fewer`,
             }),
-        description: optionalTrimmed(KNOWLEDGE_LIMITS.description, 'Description'),
+        description: optionalTrimmed(KNOWLEDGE_LIMITS.description, '描述'),
         docType: z.nativeEnum(KnowledgeDocType),
         guideType: z.nativeEnum(KnowledgeGuideType).optional(),
         question: z
@@ -323,7 +323,7 @@ export function KnowledgeForm({ initialValues, isNew, knowledge, onSubmit }: Kno
         <AppHeaderAction
             disabled={!canSubmit}
             icon={<Save aria-hidden="true" />}
-            label={isNew ? 'Create' : 'Save'}
+            label={isNew ? '创建' : '保存'}
             loading={isSaving}
             type="submit"
         />
@@ -343,22 +343,22 @@ export function KnowledgeForm({ initialValues, isNew, knowledge, onSubmit }: Kno
             const anonymizedContent = data?.anonymizeText;
 
             if (anonymizedContent == null) {
-                toast.error('Anonymizer returned no result');
+                toast.error('脱敏工具未返回结果');
 
                 return;
             }
 
             if (anonymizedContent === currentContent) {
-                toast.info('No sensitive data detected');
+                toast.info('未检测到敏感信息');
 
                 return;
             }
 
             form.setValue('content', anonymizedContent, { shouldDirty: true });
-            toast.success('Content anonymized');
+            toast.success('内容已完成脱敏');
         } catch (error) {
-            Log.error('Failed to anonymize content', error);
-            toast.error(error instanceof Error ? error.message : 'Failed to anonymize content');
+            Log.error('内容脱敏失败', error);
+            toast.error(error instanceof Error ? error.message : '内容脱敏失败');
         } finally {
             setIsAnonymizing(false);
         }
