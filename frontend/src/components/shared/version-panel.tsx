@@ -84,6 +84,7 @@ const UPDATE_CHANNEL_LABELS: Record<string, string> = {
     edge: '开发',
     latest: '最新',
     nightly: '每日构建',
+    preview: '预览',
     stable: '稳定',
 };
 
