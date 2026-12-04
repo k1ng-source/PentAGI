@@ -11,11 +11,7 @@ import { api, resolveApiErrorMessage } from '@/lib/axios';
 import { useUser } from '@/providers/user-provider';
 
 const nameChangeFormSchema = z.object({
-    name: z
-        .string()
-        .trim()
-        .min(1, { message: '请输入名称' })
-        .max(70, { message: '名称长度不得超过 70 个字符' }),
+    name: z.string().trim().min(1, { message: '请输入名称' }).max(70, { message: '名称长度不得超过 70 个字符' }),
 });
 
 const ERROR_BY_CODE: Record<string, string> = {

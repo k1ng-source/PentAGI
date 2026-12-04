@@ -25,8 +25,7 @@ import { useVersionInfo } from '@/providers/version-info-provider';
 
 export const PENTAGI_RELEASES_URL = 'https://github.com/vxcontrol/pentagi/releases';
 
-export const UPDATE_INSTRUCTION =
-    '请在部署 PentAGI 的主机上运行安装程序，选择“维护 → 更新 PentAGI”。';
+export const UPDATE_INSTRUCTION = '请在部署 PentAGI 的主机上运行安装程序，选择“维护 → 更新 PentAGI”。';
 
 export interface VersionFact {
     isAccented?: boolean;
@@ -66,7 +65,10 @@ export function describeTiming(info: VersionInfoFragmentFragment, now: Date = ne
     const facts: VersionFact[] = [];
 
     if (info.checkedAt) {
-        facts.push({ label: '检查时间', value: formatDistance(new Date(info.checkedAt), now, { addSuffix: true, locale: zhCN }) });
+        facts.push({
+            label: '检查时间',
+            value: formatDistance(new Date(info.checkedAt), now, { addSuffix: true, locale: zhCN }),
+        });
     }
 
     if (info.failedAt) {
@@ -88,8 +90,7 @@ const UPDATE_CHANNEL_LABELS: Record<string, string> = {
     stable: '稳定',
 };
 
-const formatUpdateChannel = (channel: string): string =>
-    UPDATE_CHANNEL_LABELS[channel.toLowerCase()] ?? channel;
+const formatUpdateChannel = (channel: string): string => UPDATE_CHANNEL_LABELS[channel.toLowerCase()] ?? channel;
 
 export function describeVersion(info: VersionInfoFragmentFragment): VersionPresentation {
     const { version } = splitVersion(info.current);
@@ -335,7 +336,9 @@ function VersionDetails({
                                 </Badge>
                             </TooltipTrigger>
                             <TooltipContent className="max-w-64">
-                                更新将从“{formatUpdateChannel(versionInfo.strategy)}”通道提供，安装程序也会从同一通道拉取镜像。主机上的 UPDATE_STRATEGY 配置项用于指定更新通道。
+                                更新将从“{formatUpdateChannel(versionInfo.strategy)}
+                                ”通道提供，安装程序也会从同一通道拉取镜像。主机上的 UPDATE_STRATEGY
+                                配置项用于指定更新通道。
                             </TooltipContent>
                         </Tooltip>
                     )}

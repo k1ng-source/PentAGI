@@ -988,7 +988,9 @@ describe('SettingsProvider level refused alongside tools', () => {
         async (reasoning) => {
             renderWith({ simple: agent('gpt-5.6-sol', reasoning) }, /通用智能体/);
 
-            expect(await screen.findByRole('status')).toHaveTextContent('已保存的推理最大 Token 数：2048。gpt-5.6-sol 在启用函数工具的请求中不支持此设置，因此已重置。保存后将保留此更改。');
+            expect(await screen.findByRole('status')).toHaveTextContent(
+                '已保存的推理最大 Token 数：2048。gpt-5.6-sol 在启用函数工具的请求中不支持此设置，因此已重置。保存后将保留此更改。',
+            );
             expect(await savedReasoning('simple')).toEqual({ effort: null, maxTokens: null, mode: null });
         },
     );
@@ -1227,7 +1229,9 @@ describe('SettingsProvider Off reset on a model that does not reason', () => {
         fireEvent.click(screen.getByRole('button', { name: /打开模型列表/ }));
         fireEvent.click(await screen.findByRole('option', { name: /gpt-oss:120b/ }));
 
-        expect(await screen.findByRole('status')).toHaveTextContent('gpt-oss:120b 不支持关闭推理，原有设置已重置。保存后将保留此更改。');
+        expect(await screen.findByRole('status')).toHaveTextContent(
+            'gpt-oss:120b 不支持关闭推理，原有设置已重置。保存后将保留此更改。',
+        );
     });
 });
 
@@ -1426,9 +1430,7 @@ describe('SettingsProvider budget saved without a mode', () => {
         renderWith({ effort: 'high', maxTokens: 2048, mode: 'budget' });
 
         expect(modeSelect()).toHaveTextContent('预算');
-        await waitFor(() =>
-            expect(screen.getByRole('combobox', { name: '推理强度' })).toHaveTextContent('未选择'),
-        );
+        await waitFor(() => expect(screen.getByRole('combobox', { name: '推理强度' })).toHaveTextContent('未选择'));
     });
 
     it('goes to the wire without a budget once switched to Not selected', async () => {

@@ -215,9 +215,7 @@ describe('formSchema', () => {
         const result = formSchema.safeParse({ ...valid, description: 'x'.repeat(1001) });
 
         expect(result.success).toBe(false);
-        expect(result.error?.issues.find((i) => i.path[0] === 'description')?.message).toBe(
-            '描述不能超过 1000 个字符',
-        );
+        expect(result.error?.issues.find((i) => i.path[0] === 'description')?.message).toBe('描述不能超过 1000 个字符');
     });
 
     it.each<[KnowledgeDocType, keyof FormValues, string]>([

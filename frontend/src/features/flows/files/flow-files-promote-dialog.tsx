@@ -195,9 +195,7 @@ function FlowFilesPromoteDialogForm({ files, flowId, onClose }: FlowFilesPromote
                     </DialogTitle>
                     <DialogDescription>
                         {isMulti ? (
-                            <>
-                                将当前流程中选中的所有项目保存到全局资源库，以便在其他流程中复用。
-                            </>
+                            <>将当前流程中选中的所有项目保存到全局资源库，以便在其他流程中复用。</>
                         ) : (
                             <>
                                 将当前流程中的 <code>{files[0].path}</code> 保存到全局资源库，以便在其他流程中复用。
@@ -224,18 +222,12 @@ function FlowFilesPromoteDialogForm({ files, flowId, onClose }: FlowFilesPromote
                                             autoComplete="off"
                                             autoFocus
                                             disabled={isPromoting}
-                                            placeholder={
-                                                isMulti
-                                                    ? '留空则保存到资源库根目录'
-                                                    : 'results/scan.txt'
-                                            }
+                                            placeholder={isMulti ? '留空则保存到资源库根目录' : 'results/scan.txt'}
                                         />
                                     </FormControl>
                                     <FormDescription>
                                         {isMulti ? (
-                                            <>
-                                                资源库中的相对目录。留空表示资源库根目录。每个项目保留当前文件名。
-                                            </>
+                                            <>资源库中的相对目录。留空表示资源库根目录。每个项目保留当前文件名。</>
                                         ) : (
                                             <>
                                                 资源库中的相对路径。使用 <code>/</code> 可创建子目录。

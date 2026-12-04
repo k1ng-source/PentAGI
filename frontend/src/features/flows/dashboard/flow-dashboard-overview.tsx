@@ -153,9 +153,7 @@ export function FlowDashboardOverview({ flowId }: { flowId: string }) {
                 <Card>
                     <CardHeader>
                         <CardTitle>按模型及供应商统计用量</CardTitle>
-                        <CardDescription>
-                            按模型及供应商统计 Token 用量和费用，并显示智能体类型
-                        </CardDescription>
+                        <CardDescription>按模型及供应商统计 Token 用量和费用，并显示智能体类型</CardDescription>
                     </CardHeader>
                     <CardContent>
                         <Table aria-label="按模型及供应商统计用量">

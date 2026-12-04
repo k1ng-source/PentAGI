@@ -99,9 +99,7 @@ function FlowReport() {
                         </h1>
                         <div className="mx-auto size-8 animate-spin rounded-full border-b-2 border-blue-600" />
                         <p className="max-w-md text-gray-600 dark:text-gray-400">
-                            {state === 'loading'
-                                ? '正在生成渗透测试报告，请稍候。'
-                                : '正在生成 PDF 文档，请稍候。'}
+                            {state === 'loading' ? '正在生成渗透测试报告，请稍候。' : '正在生成 PDF 文档，请稍候。'}
                         </p>
                     </div>
                 </div>

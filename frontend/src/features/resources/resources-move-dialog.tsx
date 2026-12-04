@@ -148,11 +148,7 @@ function ResourcesMoveDialogForm({ files, onClose }: ResourcesMoveDialogFormProp
     // Convention: stay enabled until the first submit, then reflect validity (so an invalid submit surfaces
     // errors instead of a silently-dead button). Mirrors FormSubmitButton's requireValid gate.
     const isSubmitDisabled = form.formState.isSubmitted && !form.formState.isValid;
-    const titleText = isMulti
-        ? `移动 ${files.length} 个项目`
-        : files[0].isDir
-          ? '移动目录'
-          : '重命名或移动资源';
+    const titleText = isMulti ? `移动 ${files.length} 个项目` : files[0].isDir ? '移动目录' : '重命名或移动资源';
     const overwriteCtaLabel = isMulti ? `覆盖移动 ${files.length} 个项目` : '覆盖移动';
 
     return (
@@ -192,16 +188,12 @@ function ResourcesMoveDialogForm({ files, onClose }: ResourcesMoveDialogFormProp
                                             autoComplete="off"
                                             autoFocus
                                             disabled={isMoving}
-                                            placeholder={
-                                                isMulti ? '留空表示移动到资源库根目录' : undefined
-                                            }
+                                            placeholder={isMulti ? '留空表示移动到资源库根目录' : undefined}
                                         />
                                     </FormControl>
                                     <FormDescription>
                                         {isMulti ? (
-                                            <>
-                                                资源库中的相对目录。留空表示根目录。每个项目保留当前文件名。
-                                            </>
+                                            <>资源库中的相对目录。留空表示根目录。每个项目保留当前文件名。</>
                                         ) : (
                                             <>
                                                 资源库中的相对路径。以 <code>/</code> 结尾表示将项目放入该目录。

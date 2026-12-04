@@ -140,9 +140,7 @@ describe('VersionPanel', () => {
         renderPanel({ isOpen: false });
         await user.hover(trigger());
 
-        expect(await screen.findByRole('tooltip')).toHaveTextContent(
-            '发现新版本 v2.4.0，请运行安装程序完成更新。',
-        );
+        expect(await screen.findByRole('tooltip')).toHaveTextContent('发现新版本 v2.4.0，请运行安装程序完成更新。');
     });
 
     it('opens the details with the build, the channel, the instruction and the release links', async () => {
@@ -337,10 +335,7 @@ describe('describeVersion', () => {
     it.each([
         [UpdateState.Pending, '正在检查更新…'],
         [UpdateState.Unreachable, '更新状态未知：无法连接更新服务。'],
-        [
-            UpdateState.Unknown,
-            '更新状态未知：更新服务无法确认是否存在新版本。',
-        ],
+        [UpdateState.Unknown, '更新状态未知：更新服务无法确认是否存在新版本。'],
         [UpdateState.Disabled, '服务器配置已关闭自动更新检查。'],
     ])('shows the yellow question mark for %s', (state, tooltip) => {
         const presentation = describeVersion(info({ state }));

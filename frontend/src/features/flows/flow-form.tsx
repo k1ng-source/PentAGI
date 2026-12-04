@@ -604,9 +604,7 @@ export function FlowForm({
                                                                     className="min-h-16 justify-center"
                                                                     disabled
                                                                 >
-                                                                    {providerSearch
-                                                                        ? '未找到匹配项'
-                                                                        : '暂无可用供应商'}
+                                                                    {providerSearch ? '未找到匹配项' : '暂无可用供应商'}
                                                                 </DropdownMenuItem>
                                                             ) : (
                                                                 filteredProviders.map((provider) => (
@@ -672,9 +670,7 @@ export function FlowForm({
                                                             </FormItem>
                                                         </TooltipTrigger>
                                                         <TooltipContent>
-                                                            <p className="max-w-48">
-                                                                为复杂任务启用多智能体协作
-                                                            </p>
+                                                            <p className="max-w-48">为复杂任务启用多智能体协作</p>
                                                         </TooltipContent>
                                                     </Tooltip>
                                                 </TooltipProvider>

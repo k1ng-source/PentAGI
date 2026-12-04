@@ -74,9 +74,7 @@ function ResourcesMkdirDialogForm({ defaultParentPath, onClose }: ResourcesMkdir
                     <FolderPlus className="size-4" />
                     创建目录
                 </DialogTitle>
-                <DialogDescription>
-                    在资源库中创建虚拟目录。若上级目录已存在，将直接使用。
-                </DialogDescription>
+                <DialogDescription>在资源库中创建虚拟目录。若上级目录已存在，将直接使用。</DialogDescription>
             </DialogHeader>
 
             <Form {...form}>

@@ -887,9 +887,7 @@ function SettingsAPITokens() {
                                 <Key />
                             </EmptyMedia>
                             <EmptyTitle>尚未配置 API 令牌</EmptyTitle>
-                            <EmptyDescription>
-                                创建第一个 API 令牌，通过程序访问 PentAGI
-                            </EmptyDescription>
+                            <EmptyDescription>创建第一个 API 令牌，通过程序访问 PentAGI</EmptyDescription>
                         </EmptyHeader>
                         <EmptyContent>
                             <Button
@@ -934,9 +932,7 @@ function SettingsAPITokens() {
                 <DialogContent>
                     <DialogHeader>
                         <DialogTitle>API 令牌已创建</DialogTitle>
-                        <DialogDescription>
-                            请立即复制此令牌。出于安全考虑，之后将无法再次查看。
-                        </DialogDescription>
+                        <DialogDescription>请立即复制此令牌。出于安全考虑，之后将无法再次查看。</DialogDescription>
                     </DialogHeader>
                     <div className="bg-muted rounded p-4">
                         <code className="text-sm break-all">{tokenSecret}</code>

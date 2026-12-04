@@ -11,7 +11,7 @@ test.describe('smoke', { tag: '@smoke' }, () => {
             await page.goto('/flows');
 
             await expect(page).toHaveURL(/\/login\?returnUrl=%2Fflows/);
-            await expect(page.getByRole('button', { name: '登录', exact: true })).toBeVisible();
+            await expect(page.getByRole('button', { exact: true, name: '登录' })).toBeVisible();
             // The guest /info carries OAuth providers, so the login page renders its OAuth buttons.
             await expect(page.getByRole('button', { name: '使用 Google 登录' })).toBeVisible();
             expectCleanPage(pageErrorLog);
@@ -21,7 +21,7 @@ test.describe('smoke', { tag: '@smoke' }, () => {
             await page.goto('/flows');
             await page.getByLabel('账号').fill(SEEDED_USER.mail);
             await page.getByRole('textbox', { name: '密码' }).fill('e2e-password');
-            await page.getByRole('button', { name: '登录', exact: true }).click();
+            await page.getByRole('button', { exact: true, name: '登录' }).click();
 
             await expect(page).toHaveURL(/\/flows$/);
             await expect(page.getByText(SEEDED_USER.mail)).toBeVisible();
@@ -36,17 +36,17 @@ test.describe('smoke', { tag: '@smoke' }, () => {
             await page.goto('/login');
             await page.getByLabel('账号').fill(SEEDED_USER.mail);
             await page.getByRole('textbox', { name: '密码' }).fill('wrong-password');
-            await page.getByRole('button', { name: '登录', exact: true }).click();
+            await page.getByRole('button', { exact: true, name: '登录' }).click();
 
             await expect(page.getByText('登录失败，请重试。').first()).toBeVisible();
             await expect(page).toHaveURL(/\/login/);
             // Disabled by FormSubmitButton's `requireValid` gate (`isSubmitted && !isValid`), not by
             // the 401: the typed values are still schema-valid, and only a change recomputes validity.
-            await expect(page.getByRole('button', { name: '登录', exact: true })).toBeDisabled();
+            await expect(page.getByRole('button', { exact: true, name: '登录' })).toBeDisabled();
 
             await page.getByRole('textbox', { name: '密码' }).fill('another-password');
 
-            await expect(page.getByRole('button', { name: '登录', exact: true })).toBeEnabled();
+            await expect(page.getByRole('button', { exact: true, name: '登录' })).toBeEnabled();
             // The 401 logs an expected browser console error, but the path must raise no
             // uncaught JS exception / unhandled rejection.
             expect(pageErrorLog.pageErrors).toEqual([]);

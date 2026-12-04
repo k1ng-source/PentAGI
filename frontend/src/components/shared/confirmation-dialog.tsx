@@ -60,8 +60,7 @@ function ConfirmationDialog({
 
     const defaultDescription = description || (
         <>
-            确定要{actionText}{' '}
-            <strong className="text-foreground font-semibold">{itemName}</strong> {itemType}？
+            确定要{actionText} <strong className="text-foreground font-semibold">{itemName}</strong> {itemType}？
         </>
     );
 

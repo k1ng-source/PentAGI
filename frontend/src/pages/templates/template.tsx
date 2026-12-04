@@ -677,9 +677,7 @@ function TemplateForm({ templateId }: { templateId?: string }) {
                         {PRESET_TEMPLATES.length}
                     </Badge>
                 </h4>
-                <p className="text-muted-foreground mt-1 text-xs">
-                    点击预设填充表单，或展开预览内容。
-                </p>
+                <p className="text-muted-foreground mt-1 text-xs">点击预设填充表单，或展开预览内容。</p>
             </div>
             {presetsList()}
         </div>

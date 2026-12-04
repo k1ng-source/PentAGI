@@ -192,16 +192,12 @@ function ResourcesCopyDialogForm({ files, onClose }: ResourcesCopyDialogFormProp
                                             autoComplete="off"
                                             autoFocus
                                             disabled={isCopying}
-                                            placeholder={
-                                                isMulti ? '留空表示复制到资源库根目录' : undefined
-                                            }
+                                            placeholder={isMulti ? '留空表示复制到资源库根目录' : undefined}
                                         />
                                     </FormControl>
                                     <FormDescription>
                                         {isMulti ? (
-                                            <>
-                                                资源库中的相对目录。留空表示根目录。每个项目保留当前文件名。
-                                            </>
+                                            <>资源库中的相对目录。留空表示根目录。每个项目保留当前文件名。</>
                                         ) : (
                                             <>资源库中的相对路径。</>
                                         )}

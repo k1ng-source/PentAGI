@@ -392,9 +392,7 @@ export function DashboardAnalytics({ period }: { period: UsageStatsPeriod }) {
                     ) : executionStatsError && !executionStatsData ? (
                         <DashboardError className="py-8" />
                     ) : !deferredExecutionStats.length ? (
-                        <p className="text-muted-foreground py-8 text-center text-sm">
-                            此时段暂无流程执行记录
-                        </p>
+                        <p className="text-muted-foreground py-8 text-center text-sm">此时段暂无流程执行记录</p>
                     ) : (
                         <div
                             className={cn(
@@ -448,8 +446,7 @@ const FlowExecutionItem = memo(function FlowExecutionItem({
                     <div className="text-muted-foreground mt-0.5 text-xs">
                         任务 {taskCount}
                         {subtaskCount > 0 && ` · 子任务 ${subtaskCount}`}
-                        {flow.totalAssistantsCount > 0 &&
-                            ` · 助手 ${flow.totalAssistantsCount}`}
+                        {flow.totalAssistantsCount > 0 && ` · 助手 ${flow.totalAssistantsCount}`}
                     </div>
                 </div>
                 <div className="text-muted-foreground flex shrink-0 items-center gap-4 pt-1 text-sm">

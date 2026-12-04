@@ -73,9 +73,7 @@ export const bulkDeleteAction = (
     return {
         confirm: {
             confirmText: options.confirmText ?? label,
-            description:
-                options.confirmDescription ??
-                ((countLabel) => `将删除 ${countLabel}。此操作无法撤销。`),
+            description: options.confirmDescription ?? ((countLabel) => `将删除 ${countLabel}。此操作无法撤销。`),
             title: options.confirmTitle ?? ((countLabel) => `删除 ${countLabel}`),
         },
         icon: Trash2,

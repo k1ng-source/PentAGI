@@ -213,7 +213,8 @@ function FlowFilesAttachResourcesDialogBody({
                         附加资源
                     </DialogTitle>
                     <DialogDescription>
-                        从全局资源库中选择文件或文件夹，它们将复制到此流程的 <code>resources/</code> 目录，并在容器内的 <code>/work/resources</code> 路径下使用。
+                        从全局资源库中选择文件或文件夹，它们将复制到此流程的 <code>resources/</code> 目录，并在容器内的{' '}
+                        <code>/work/resources</code> 路径下使用。
                     </DialogDescription>
                 </DialogHeader>
 
@@ -262,11 +263,7 @@ function FlowFilesAttachResourcesDialogBody({
 
                 <DialogFooter className="flex-wrap gap-4 sm:items-center">
                     <span className="text-muted-foreground order-last mr-auto text-xs sm:order-first">
-                        {selectedCount > 0
-                            ? `已选择 ${selectedCount} 项`
-                            : hasResources
-                              ? '选择一个或多个项目'
-                              : ''}
+                        {selectedCount > 0 ? `已选择 ${selectedCount} 项` : hasResources ? '选择一个或多个项目' : ''}
                     </span>
                     <div className="flex flex-col-reverse gap-2 sm:ml-auto sm:flex-row sm:justify-end">
                         <Button

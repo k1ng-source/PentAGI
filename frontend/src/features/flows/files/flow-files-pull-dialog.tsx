@@ -380,7 +380,8 @@ function FlowFilesPullDialogForm({ cachedFiles, flowId, onClose, onSuccess }: Fl
                         从容器获取
                     </DialogTitle>
                     <DialogDescription>
-                        浏览正在运行的容器，选择要同步到本地缓存 <code>container/</code> 目录的文件或文件夹。点击文件夹行上的箭头或双击该行可进入目录。
+                        浏览正在运行的容器，选择要同步到本地缓存 <code>container/</code>{' '}
+                        目录的文件或文件夹。点击文件夹行上的箭头或双击该行可进入目录。
                     </DialogDescription>
                 </DialogHeader>
 
@@ -454,9 +455,7 @@ function FlowFilesPullDialogForm({ cachedFiles, flowId, onClose, onSuccess }: Fl
                     {listingFailures.length > 0 && flatFiles.length > 0 && (
                         <Alert>
                             <TriangleAlert />
-                            <AlertTitle>
-                                {listingFailures.length} 个条目无法读取
-                            </AlertTitle>
+                            <AlertTitle>{listingFailures.length} 个条目无法读取</AlertTitle>
                             <AlertDescription>
                                 以下为可读取的条目。已跳过：{' '}
                                 {listingFailures

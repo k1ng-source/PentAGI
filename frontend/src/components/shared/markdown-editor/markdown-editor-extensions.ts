@@ -997,8 +997,7 @@ export const createMarkdownExtensions = (placeholder?: string) => [
     ),
     TaskItem.configure({
         a11y: {
-            checkboxLabel: (node) =>
-                `任务复选框：${node.firstChild?.textContent.trim() || '空任务项'}`,
+            checkboxLabel: (node) => `任务复选框：${node.firstChild?.textContent.trim() || '空任务项'}`,
         },
         nested: true,
     }),

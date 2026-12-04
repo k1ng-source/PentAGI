@@ -1,10 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { formatTableDate } from '@/lib/utils/format';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ProviderType } from '@/graphql/types';
+import { formatTableDate } from '@/lib/utils/format';
 
 const ALL_TYPES = [
     'anthropic',

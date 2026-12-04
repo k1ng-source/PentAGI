@@ -44,7 +44,7 @@ const passwordChangeFormSchema = z
             ),
     })
     .refine((data) => data.newPassword === data.confirmPassword, {
-        message: "两次密码输入不一致",
+        message: '两次密码输入不一致',
         path: ['confirmPassword'],
     })
     .refine((data) => data.currentPassword !== data.newPassword, {
@@ -176,7 +176,8 @@ export function PasswordChangeForm({
                                 />
                             </FormControl>
                             <FormDescription className="text-xs">
-                                密码至少需要 16 个字符；若同时包含数字、小写字母、大写字母和特殊字符（!@#$&*），则至少需要 8 个字符。
+                                密码至少需要 16
+                                个字符；若同时包含数字、小写字母、大写字母和特殊字符（!@#$&*），则至少需要 8 个字符。
                             </FormDescription>
                             <FormMessage />
                         </FormItem>

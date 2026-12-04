@@ -207,9 +207,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
                 return { success: true };
             } catch (error) {
                 const errorMessage =
-                    getApiErrorCode(error) === 'Auth.TooManyAttempts'
-                        ? LOGIN_LOCKED_MESSAGE
-                        : '登录失败，请重试。';
+                    getApiErrorCode(error) === 'Auth.TooManyAttempts' ? LOGIN_LOCKED_MESSAGE : '登录失败，请重试。';
                 toast.error(errorMessage);
 
                 return { error: errorMessage, success: false };

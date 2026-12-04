@@ -6,11 +6,7 @@ function FlowDashboard() {
     const { flowId } = useFlow();
 
     if (!flowId) {
-        return (
-            <div className="text-muted-foreground flex items-center justify-center py-12">
-                选择流程以查看仪表盘
-            </div>
-        );
+        return <div className="text-muted-foreground flex items-center justify-center py-12">选择流程以查看仪表盘</div>;
     }
 
     return (

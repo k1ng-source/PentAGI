@@ -84,13 +84,9 @@ function KnowledgeIntroBlock({ isNew, knowledge }: KnowledgeIntroBlockProps) {
     return (
         <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-2 text-center">
-                <h2 className="text-2xl font-semibold">
-                    {isNew ? '新建知识文档' : '编辑知识文档'}
-                </h2>
+                <h2 className="text-2xl font-semibold">{isNew ? '新建知识文档' : '编辑知识文档'}</h2>
                 <p className="text-muted-foreground">
-                    {isNew
-                        ? '向向量知识库添加条目'
-                        : '修改内容或元数据后将重新生成向量'}
+                    {isNew ? '向向量知识库添加条目' : '修改内容或元数据后将重新生成向量'}
                 </p>
             </div>
 

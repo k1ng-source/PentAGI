@@ -35,8 +35,8 @@ import { Spinner } from '@/components/ui/spinner';
 import { KnowledgeDocType } from '@/graphql/types';
 import { useTableState } from '@/hooks/use-table-state';
 import { routes } from '@/lib/routes';
-import { formatName } from '@/lib/utils/format';
 import { mergeHrefWithSearchParams, URL_PARAMS } from '@/lib/url-params';
+import { formatName } from '@/lib/utils/format';
 import { type Knowledge, useKnowledges } from '@/providers/knowledges-provider';
 
 const docTypeBadgeVariant: Record<KnowledgeDocType, BadgeVariant> = {
@@ -444,9 +444,7 @@ function Knowledges() {
                                 <LibraryBig />
                             </EmptyMedia>
                             <EmptyTitle>暂无知识文档</EmptyTitle>
-                            <EmptyDescription>
-                                创建第一个知识文档，丰富向量存储
-                            </EmptyDescription>
+                            <EmptyDescription>创建第一个知识文档，丰富向量存储</EmptyDescription>
                         </EmptyHeader>
                         <EmptyContent>
                             <Button

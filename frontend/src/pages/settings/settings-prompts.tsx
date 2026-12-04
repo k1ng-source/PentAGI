@@ -49,11 +49,11 @@ type AgentPromptTableData = {
     displayName: string;
     hasHuman: boolean;
     hasSystem: boolean;
-    humanStatus: '自定义' | '默认' | '不适用';
+    humanStatus: '不适用' | '自定义' | '默认';
     humanTemplate?: string;
     humanType?: PromptType;
     name: string;
-    systemStatus: '自定义' | '默认' | '不适用';
+    systemStatus: '不适用' | '自定义' | '默认';
     systemTemplate: string;
     systemType?: PromptType;
 };
@@ -62,7 +62,7 @@ type ToolPromptTableData = {
     displayName: string;
     name: string;
     promptType?: PromptType;
-    status: '自定义' | '默认' | '不适用';
+    status: '不适用' | '自定义' | '默认';
     template: string;
 };
 
@@ -703,7 +703,7 @@ function SettingsPrompts() {
                         resetOperation?.promptName === agent.name &&
                         resetOperation?.type === 'system'
                             ? '正在重置…'
-                             : '重置系统提示词'}
+                            : '重置系统提示词'}
                     </ContextMenuItem>
                 )}
                 {agent.hasHuman && canResetPrompt(agent.name, 'human') && (
@@ -720,7 +720,7 @@ function SettingsPrompts() {
                         resetOperation?.promptName === agent.name &&
                         resetOperation?.type === 'human'
                             ? '正在重置…'
-                             : '重置用户提示词'}
+                            : '重置用户提示词'}
                     </ContextMenuItem>
                 )}
                 {canResetPrompt(agent.name, 'all') && (
@@ -735,7 +735,7 @@ function SettingsPrompts() {
                         <Trash2 className="size-3" />
                         {isDeleteLoading && resetOperation?.promptName === agent.name && resetOperation?.type === 'all'
                             ? '正在重置…'
-                             : '全部重置'}
+                            : '全部重置'}
                     </ContextMenuItem>
                 )}
             </>
@@ -762,7 +762,7 @@ function SettingsPrompts() {
                         <RotateCcw />
                         {isDeleteLoading && resetOperation?.promptName === tool.name && resetOperation?.type === 'tool'
                             ? '正在重置…'
-                             : '重置'}
+                            : '重置'}
                     </ContextMenuItem>
                 </>
             )}

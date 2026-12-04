@@ -796,9 +796,7 @@ function SettingsPromptEditor({ promptId }: { promptId?: string }) {
             <div className="flex flex-col gap-2 text-center">
                 <h2 className="text-2xl font-semibold">编辑提示词</h2>
                 <p className="text-muted-foreground">
-                    {promptInfo.type === 'agent'
-                        ? '自定义此智能体使用的提示词模板'
-                        : '自定义此工具使用的提示词模板'}
+                    {promptInfo.type === 'agent' ? '自定义此智能体使用的提示词模板' : '自定义此工具使用的提示词模板'}
                 </p>
             </div>
 
@@ -812,9 +810,7 @@ function SettingsPromptEditor({ promptId }: { promptId?: string }) {
                     {promptInfo.displayName}
                 </h3>
                 <p className="text-muted-foreground text-sm">
-                    {promptInfo.type === 'agent'
-                        ? '配置此智能体的提示词'
-                        : '配置此工具的提示词'}
+                    {promptInfo.type === 'agent' ? '配置此智能体的提示词' : '配置此工具的提示词'}
                 </p>
             </div>
 
@@ -846,8 +842,7 @@ function SettingsPromptEditor({ promptId }: { promptId?: string }) {
         </>
     );
 
-    const systemPlaceholder =
-        promptInfo.type === 'tool' ? '请输入工具提示词模板…' : '请输入系统提示词模板…';
+    const systemPlaceholder = promptInfo.type === 'tool' ? '请输入工具提示词模板…' : '请输入系统提示词模板…';
 
     const promptEditor = (
         <>
@@ -1053,9 +1048,7 @@ function Variables({ currentTemplate, onVariableClick, variables }: VariablesPro
                             {variables.length}
                         </Badge>
                     </h4>
-                    <p className="text-muted-foreground mt-1 text-xs">
-                        点击在光标处插入，或循环定位已有引用。
-                    </p>
+                    <p className="text-muted-foreground mt-1 text-xs">点击在光标处插入，或循环定位已有引用。</p>
                 </div>
                 <div className="bg-background">{content}</div>
             </div>

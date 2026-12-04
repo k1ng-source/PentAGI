@@ -520,8 +520,7 @@ export function FlowProvider({ children }: FlowProviderProps) {
 
                 return true;
             } catch (error) {
-                const description =
-                    error instanceof Error ? error.message : '提交消息时出错';
+                const description = error instanceof Error ? error.message : '提交消息时出错';
                 toast.error('提交消息失败', {
                     description,
                 });
@@ -585,8 +584,7 @@ export function FlowProvider({ children }: FlowProviderProps) {
 
                 return true;
             } catch (error) {
-                const description =
-                    error instanceof Error ? error.message : '创建助手时出错';
+                const description = error instanceof Error ? error.message : '创建助手时出错';
                 toast.error('创建助手失败', {
                     description,
                 });
@@ -621,8 +619,7 @@ export function FlowProvider({ children }: FlowProviderProps) {
 
                 return true;
             } catch (error) {
-                const description =
-                    error instanceof Error ? error.message : '调用助手时出错';
+                const description = error instanceof Error ? error.message : '调用助手时出错';
                 toast.error('调用助手失败', {
                     description,
                 });
@@ -648,8 +645,7 @@ export function FlowProvider({ children }: FlowProviderProps) {
                     },
                 });
             } catch (error) {
-                const description =
-                    error instanceof Error ? error.message : '停止助手时出错';
+                const description = error instanceof Error ? error.message : '停止助手时出错';
                 toast.error('停止助手失败', {
                     description,
                 });
@@ -682,8 +678,7 @@ export function FlowProvider({ children }: FlowProviderProps) {
                     selectAssistant(null);
                 }
             } catch (error) {
-                const description =
-                    error instanceof Error ? error.message : '删除助手时出错';
+                const description = error instanceof Error ? error.message : '删除助手时出错';
                 toast.error('删除助手失败', {
                     description,
                 });

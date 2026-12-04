@@ -248,9 +248,7 @@ function FlowTools() {
                             <Wrench />
                         </EmptyMedia>
                         <EmptyTitle>暂无搜索日志</EmptyTitle>
-                        <EmptyDescription>
-                            智能体执行搜索时，日志将在此显示
-                        </EmptyDescription>
+                        <EmptyDescription>智能体执行搜索时，日志将在此显示</EmptyDescription>
                     </EmptyHeader>
                 </Empty>
             )}
