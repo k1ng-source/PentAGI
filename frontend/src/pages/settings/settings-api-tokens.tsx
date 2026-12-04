@@ -594,7 +594,7 @@ function SettingsAPITokens() {
                                             >
                                                 <CalendarIcon className="mr-2 size-4" />
                                                 {field.value ? (
-                                                    format(field.value, 'd MMM yyyy', { locale: zhCN })
+                                                    format(field.value, 'yyyy年M月d日', { locale: zhCN })
                                                 ) : (
                                                     <span>选择日期</span>
                                                 )}

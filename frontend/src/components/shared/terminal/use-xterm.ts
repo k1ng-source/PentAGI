@@ -345,7 +345,7 @@ function showLinkTooltip(container: HTMLElement, event: MouseEvent, uri: string,
 
     const hint = document.createElement('div');
     hint.style.cssText = 'opacity:0.6;font-size:11px;margin-top:2px';
-    hint.textContent = `${mac ? 'Cmd' : 'Ctrl'}+Click to open`;
+    hint.textContent = `按住 ${mac ? 'Cmd' : 'Ctrl'} 并单击以打开`;
     tooltip.appendChild(hint);
 
     container.style.position = 'relative';

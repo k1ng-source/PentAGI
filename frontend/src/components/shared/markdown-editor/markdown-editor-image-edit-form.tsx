@@ -130,7 +130,7 @@ export function ImageEditForm({
                     id={errorId}
                     role="alert"
                 >
-                    Only http(s) or base64 raster image URLs are allowed.
+                    仅支持 HTTP(S) 图片地址或 Base64 编码的位图地址。
                 </p>
             ) : null}
         </div>

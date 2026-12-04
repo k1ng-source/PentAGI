@@ -988,7 +988,7 @@ describe('SettingsProvider level refused alongside tools', () => {
         async (reasoning) => {
             renderWith({ simple: agent('gpt-5.6-sol', reasoning) }, /通用智能体/);
 
-            expect(await screen.findByRole('status')).toHaveTextContent('推理最大 Token 数原为 2048，但 gpt-5.6-sol 不支持该设置，因此已重置。保存后将保留此更改。');
+            expect(await screen.findByRole('status')).toHaveTextContent('已保存的推理最大 Token 数：2048。gpt-5.6-sol 在启用函数工具的请求中不支持此设置，因此已重置。保存后将保留此更改。');
             expect(await savedReasoning('simple')).toEqual({ effort: null, maxTokens: null, mode: null });
         },
     );
@@ -1041,15 +1041,15 @@ describe('SettingsProvider level refused alongside tools', () => {
     });
 
     it.each([
-        ['primaryAgent', /Primary Agent/],
-        ['assistant', /Assistant/],
-        ['generator', /Generator/],
-        ['refiner', /Refiner/],
-        ['searcher', /Searcher/],
-        ['enricher', /Enricher/],
-        ['coder', /Coder/],
-        ['installer', /Installer/],
-        ['pentester', /Pentester/],
+        ['primaryAgent', /主控智能体/],
+        ['assistant', /助手/],
+        ['generator', /生成智能体/],
+        ['refiner', /优化智能体/],
+        ['searcher', /搜索智能体/],
+        ['enricher', /信息增强智能体/],
+        ['coder', /编码智能体/],
+        ['installer', /安装智能体/],
+        ['pentester', /渗透测试智能体/],
     ])('refuses the effort to %s, whose calls carry tools', async (key, button) => {
         renderWith({ [key]: agent('gpt-5.6-sol', { effort: 'medium' }), simple: agent('gpt-e2e') }, button);
 
@@ -1061,9 +1061,9 @@ describe('SettingsProvider level refused alongside tools', () => {
     });
 
     it.each([
-        ['simpleJson', /Simple Json/],
-        ['adviser', /Adviser/],
-        ['reflector', /Reflector/],
+        ['simpleJson', /JSON 输出智能体/],
+        ['adviser', /顾问智能体/],
+        ['reflector', /反思智能体/],
     ])('leaves the effort to %s, whose calls carry no tools', async (key, button) => {
         renderWith({ [key]: agent('gpt-5.6-sol', { effort: 'medium' }), simple: agent('gpt-e2e') }, button);
 
@@ -1095,7 +1095,7 @@ describe('SettingsProvider reasoning on a model that does not reason', () => {
 
     it('offers no reasoning budget and says why', () => {
         expect(screen.queryByLabelText('推理最大 Token 数')).toBeNull();
-        expect(screen.getByText('llama3.1:8b does not reason, so it has no reasoning settings.')).toBeInTheDocument();
+        expect(screen.getByText('llama3.1:8b 不支持推理，因此没有推理配置项。')).toBeInTheDocument();
     });
 
     it('keeps the budget for a model whose catalogue entry says nothing about reasoning', async () => {
@@ -1103,7 +1103,7 @@ describe('SettingsProvider reasoning on a model that does not reason', () => {
         fireEvent.click(await screen.findByRole('option', { name: /qwen3:8b/ }));
 
         expect(await screen.findByLabelText('推理最大 Token 数')).toBeInTheDocument();
-        expect(screen.queryByText(/does not reason/)).toBeNull();
+        expect(screen.queryByText(/不支持推理/)).toBeNull();
     });
 });
 
@@ -1127,7 +1127,7 @@ describe('SettingsProvider saved effort on a model that does not reason', () => 
         render(<SettingsProvider />);
         fireEvent.click(screen.getByRole('button', { name: /通用智能体/ }));
 
-        expect(screen.getByText('llama3.1:8b does not reason, so it has no reasoning settings.')).toBeInTheDocument();
+        expect(screen.getByText('llama3.1:8b 不支持推理，因此没有推理配置项。')).toBeInTheDocument();
         expect(screen.queryByText('推理强度')).toBeNull();
     });
 });
@@ -1309,7 +1309,7 @@ describe('SettingsProvider reasoning budget follows the mode', () => {
 
         expect(screen.getByLabelText('推理最大 Token 数')).toBeDisabled();
 
-        await pickMode('Budget');
+        await pickMode('预算');
 
         expect(screen.getByLabelText('推理最大 Token 数')).toBeEnabled();
     });
@@ -1319,7 +1319,7 @@ describe('SettingsProvider reasoning budget follows the mode', () => {
         fireEvent.click(screen.getByRole('button', { name: /打开模型列表/ }));
         fireEvent.click(await screen.findByRole('option', { name: /gpt-oss:120b/ }));
 
-        expect((await openModes()).map((option) => option.textContent)).toEqual(['未选择', 'Budget']);
+        expect((await openModes()).map((option) => option.textContent)).toEqual(['未选择', '预算']);
     });
 });
 
@@ -1359,7 +1359,7 @@ describe('SettingsProvider budget saved without a mode', () => {
     it('opens as Budget, the mode the server runs it in', () => {
         renderWith({ maxTokens: 2048 });
 
-        expect(modeSelect()).toHaveTextContent('Budget');
+        expect(modeSelect()).toHaveTextContent('预算');
         expect(screen.getByLabelText('推理最大 Token 数')).toBeEnabled();
         expect(screen.getByLabelText('推理最大 Token 数')).toHaveValue(2048);
     });
@@ -1372,7 +1372,7 @@ describe('SettingsProvider budget saved without a mode', () => {
         fireEvent.change(field(), { target: { value: '' } });
 
         expect(field()).toBeEnabled();
-        expect(modeSelect()).toHaveTextContent('Budget');
+        expect(modeSelect()).toHaveTextContent('预算');
 
         fireEvent.change(field(), { target: { value: '4096' } });
         fireEvent.click(screen.getByRole('button', { name: '创建' }));
@@ -1415,7 +1415,7 @@ describe('SettingsProvider budget saved without a mode', () => {
 
     it('drops the effort when Budget is picked, since the server ignores it there', async () => {
         renderWith({ effort: 'low' });
-        await pick('推理模式', 'Budget');
+        await pick('推理模式', '预算');
         fireEvent.change(screen.getByLabelText('推理最大 Token 数'), { target: { value: '4096' } });
 
         expect(screen.getByRole('combobox', { name: '推理强度' })).toHaveTextContent('未选择');
@@ -1425,7 +1425,7 @@ describe('SettingsProvider budget saved without a mode', () => {
     it('shows no effort beside a saved Budget', async () => {
         renderWith({ effort: 'high', maxTokens: 2048, mode: 'budget' });
 
-        expect(modeSelect()).toHaveTextContent('Budget');
+        expect(modeSelect()).toHaveTextContent('预算');
         await waitFor(() =>
             expect(screen.getByRole('combobox', { name: '推理强度' })).toHaveTextContent('未选择'),
         );
@@ -1489,7 +1489,7 @@ describe('SettingsProvider reasoning on an adaptive-only model', () => {
         fireEvent.keyDown(screen.getByRole('combobox', { name: '推理模式' }), { key: 'Enter' });
 
         expect((await screen.findAllByRole('option')).map((option) => option.textContent)).toEqual([
-            'Adaptive',
+            '自适应',
             '关闭（不启用思考）',
         ]);
     });
@@ -1499,13 +1499,13 @@ describe('SettingsProvider reasoning on an adaptive-only model', () => {
 
         expect(screen.queryByLabelText('推理最大 Token 数')).toBeNull();
         expect(screen.getByRole('combobox', { name: '推理模式' })).toBeDisabled();
-        expect(screen.getByRole('combobox', { name: '推理模式' })).toHaveTextContent('Adaptive');
+        expect(screen.getByRole('combobox', { name: '推理模式' })).toHaveTextContent('自适应');
     });
 
     it('does not turn a saved budget into Budget mode', async () => {
         renderWith(false, { maxTokens: 2048 });
 
-        expect(screen.getByRole('combobox', { name: '推理模式' })).toHaveTextContent('Adaptive');
+        expect(screen.getByRole('combobox', { name: '推理模式' })).toHaveTextContent('自适应');
 
         fireEvent.click(screen.getByRole('button', { name: '创建' }));
 
@@ -1628,7 +1628,7 @@ describe('SettingsProvider budget on a model that takes none', () => {
             renderWith(reasoning);
 
             expect(await screen.findByRole('status')).toHaveTextContent(
-                'Reasoning Max Tokens was 2048, which glm-5-turbo does not take, so it was reset',
+                '推理最大 Token 数原为 2048，但 glm-5-turbo 不支持该设置，因此已重置',
             );
             expect(await created()).toEqual({ effort: null, maxTokens: null, mode: null });
         },

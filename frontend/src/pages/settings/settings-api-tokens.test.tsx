@@ -180,7 +180,7 @@ describe('the create row date picker', () => {
         expect(screen.getByRole('button', { name: '选择日期' })).toBeInTheDocument();
 
         fireEvent.click(dayButton(lastAllowed));
-        expect(screen.getByRole('button', { name: format(lastAllowed, 'yyyy年M月d日 EEEE', { locale: zhCN }) })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: format(lastAllowed, 'yyyy年M月d日', { locale: zhCN }) })).toBeInTheDocument();
         await waitFor(() => expect(submitButton()).toBeEnabled());
     }, 30_000);
 });

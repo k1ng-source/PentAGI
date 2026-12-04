@@ -145,7 +145,7 @@ function Flow() {
                     handleFlowRenameCancel();
                 }
             } catch (error) {
-                const errorMessage = error instanceof Error ? error.message : 'Failed to rename flow';
+                const errorMessage = error instanceof Error ? error.message : '重命名流程失败';
                 toast.error(errorMessage);
             }
         });

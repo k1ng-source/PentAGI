@@ -78,7 +78,7 @@ vi.mock('./knowledge-header', () => ({
                 disabled={isAnonymizeDisabled}
                 type="button"
             >
-                Anonymize
+                脱敏
             </button>
         </div>
     ),

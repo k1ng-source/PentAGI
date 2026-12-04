@@ -176,8 +176,7 @@ export function PasswordChangeForm({
                                 />
                             </FormControl>
                             <FormDescription className="text-xs">
-                                Must be 16+ characters, or 8+ with number, lowercase, uppercase, and special character
-                                (!@#$&*)
+                                密码至少需要 16 个字符；若同时包含数字、小写字母、大写字母和特殊字符（!@#$&*），则至少需要 8 个字符。
                             </FormDescription>
                             <FormMessage />
                         </FormItem>

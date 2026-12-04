@@ -246,12 +246,12 @@ export function KnowledgeHeader({
                                     {isAnonymizing ? (
                                         <>
                                             <Spinner variant="circle" />
-                                            正在匿名化…
+                                            正在脱敏…
                                         </>
                                     ) : (
                                         <>
                                             <HatGlasses />
-                                            匿名化
+                                            脱敏
                                         </>
                                     )}
                                 </DropdownMenuItem>

@@ -364,7 +364,7 @@ export function FlowForm({
                         className="min-h-16 justify-center"
                         disabled
                     >
-                        {templateSearch ? 'No results found' : 'No available templates'}
+                        {templateSearch ? '未找到匹配项' : '暂无可用模板'}
                     </DropdownMenuItem>
                 ) : (
                     filteredTemplates.map((template) => (
@@ -419,7 +419,7 @@ export function FlowForm({
                         className="min-h-16 justify-center"
                         disabled
                     >
-                        {resourceSearch ? 'No results found' : 'No available resources'}
+                        {resourceSearch ? '未找到匹配项' : '暂无可用资源'}
                     </DropdownMenuItem>
                 ) : (
                     filteredResources.map((resource) => {
@@ -475,7 +475,7 @@ export function FlowForm({
                 }}
             >
                 {upload.isUploading ? <Spinner variant="circle" /> : <Plus />}
-                {upload.isUploading ? 'Uploading…' : 'Upload files'}
+                {upload.isUploading ? '正在上传…' : '上传文件'}
             </DropdownMenuItem>
         </>
     );
@@ -562,7 +562,7 @@ export function FlowForm({
                                                             <span className="max-w-40 truncate">
                                                                 {currentProvider
                                                                     ? getProviderDisplayName(currentProvider)
-                                                                    : 'Select Provider'}
+                                                                    : '选择供应商'}
                                                             </span>
                                                             <ChevronDown />
                                                         </InputGroupButton>
@@ -605,8 +605,8 @@ export function FlowForm({
                                                                     disabled
                                                                 >
                                                                     {providerSearch
-                                                                        ? 'No results found'
-                                                                        : 'No available providers'}
+                                                                        ? '未找到匹配项'
+                                                                        : '暂无可用供应商'}
                                                                 </DropdownMenuItem>
                                                             ) : (
                                                                 filteredProviders.map((provider) => (

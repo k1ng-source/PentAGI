@@ -245,7 +245,7 @@ export function KnowledgeForm({ initialValues, isNew, knowledge, onSubmit }: Kno
 
                 return result;
             } catch (error) {
-                Log.error('Failed to save knowledge document', error);
+                Log.error('保存知识文档失败', error);
 
                 return null;
             }

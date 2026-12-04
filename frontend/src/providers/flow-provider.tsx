@@ -494,7 +494,7 @@ export function FlowProvider({ children }: FlowProviderProps) {
         }
 
         if (isNotFoundError(flowError)) {
-            toast.error('Flow not found', { id: 'flow-load-error' });
+            toast.error('未找到流程', { id: 'flow-load-error' });
         }
 
         Log.error('Error loading flow:', flowError);
@@ -521,8 +521,8 @@ export function FlowProvider({ children }: FlowProviderProps) {
                 return true;
             } catch (error) {
                 const description =
-                    error instanceof Error ? error.message : 'An error occurred while submitting message';
-                toast.error('Failed to submit message', {
+                    error instanceof Error ? error.message : '提交消息时出错';
+                toast.error('提交消息失败', {
                     description,
                 });
                 Log.error('Error submitting message:', error);
@@ -545,8 +545,8 @@ export function FlowProvider({ children }: FlowProviderProps) {
                 },
             });
         } catch (error) {
-            const description = error instanceof Error ? error.message : 'An error occurred while stopping flow';
-            toast.error('Failed to stop flow', {
+            const description = error instanceof Error ? error.message : '停止流程时出错';
+            toast.error('停止流程失败', {
                 description,
             });
             Log.error('Error stopping flow:', error);
@@ -586,8 +586,8 @@ export function FlowProvider({ children }: FlowProviderProps) {
                 return true;
             } catch (error) {
                 const description =
-                    error instanceof Error ? error.message : 'An error occurred while creating assistant';
-                toast.error('Failed to create assistant', {
+                    error instanceof Error ? error.message : '创建助手时出错';
+                toast.error('创建助手失败', {
                     description,
                 });
                 Log.error('Error creating assistant:', error);
@@ -622,8 +622,8 @@ export function FlowProvider({ children }: FlowProviderProps) {
                 return true;
             } catch (error) {
                 const description =
-                    error instanceof Error ? error.message : 'An error occurred while calling assistant';
-                toast.error('Failed to call assistant', {
+                    error instanceof Error ? error.message : '调用助手时出错';
+                toast.error('调用助手失败', {
                     description,
                 });
                 Log.error('Error calling assistant:', error);
@@ -649,8 +649,8 @@ export function FlowProvider({ children }: FlowProviderProps) {
                 });
             } catch (error) {
                 const description =
-                    error instanceof Error ? error.message : 'An error occurred while stopping assistant';
-                toast.error('Failed to stop assistant', {
+                    error instanceof Error ? error.message : '停止助手时出错';
+                toast.error('停止助手失败', {
                     description,
                 });
                 Log.error('Error stopping assistant:', error);
@@ -683,8 +683,8 @@ export function FlowProvider({ children }: FlowProviderProps) {
                 }
             } catch (error) {
                 const description =
-                    error instanceof Error ? error.message : 'An error occurred while deleting assistant';
-                toast.error('Failed to delete assistant', {
+                    error instanceof Error ? error.message : '删除助手时出错';
+                toast.error('删除助手失败', {
                     description,
                 });
                 Log.error('Error deleting assistant:', error);

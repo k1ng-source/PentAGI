@@ -226,7 +226,7 @@ function Autocomplete({
             >
                 <Command
                     filter={filter ?? substringFilter}
-                    label="Suggestions"
+                    label="建议选项"
                     shouldFilter={shouldFilter}
                 >
                     {children}

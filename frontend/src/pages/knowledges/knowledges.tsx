@@ -271,7 +271,7 @@ function Knowledges() {
                                 className="shrink-0 whitespace-nowrap"
                                 variant="outline"
                             >
-                                flow #{k.flowId}
+                                流程 #{k.flowId}
                             </Badge>
                         ) : null}
                         <Badge
