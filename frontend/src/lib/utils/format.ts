@@ -140,10 +140,13 @@ const NAME_LABELS: Record<string, string> = {
 export const formatName = (name?: string): string => {
     const normalized = (name || '').toLowerCase();
 
-    return NAME_LABELS[normalized] ?? normalized
-        .split('_')
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(' ');
+    return (
+        (Object.hasOwn(NAME_LABELS, normalized) ? NAME_LABELS[normalized] : undefined) ??
+        (name || '')
+            .split('_')
+            .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(' ')
+    );
 };
 
 export const formatDate = (date: Date) => {
