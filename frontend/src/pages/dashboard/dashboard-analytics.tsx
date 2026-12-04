@@ -1,5 +1,6 @@
 import { useQuery } from '@apollo/client/react';
 import { format } from 'date-fns';
+import { zhCN } from 'date-fns/locale';
 import { ChevronRight, Clock, Wrench } from 'lucide-react';
 import { memo, useDeferredValue, useMemo, useRef, useState } from 'react';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Tooltip, XAxis, YAxis } from 'recharts';
@@ -33,7 +34,7 @@ const CHART_COLORS = {
 
 const formatDateLabel = (dateString: string): string => {
     try {
-        return format(new Date(dateString), 'MMM d');
+        return format(new Date(dateString), 'MMM d', { locale: zhCN });
     } catch {
         return dateString;
     }
@@ -154,12 +155,12 @@ export function DashboardAnalytics({ period }: { period: UsageStatsPeriod }) {
     return (
         <div className="flex flex-col gap-6">
             <ChartCard
-                description="Flows, tasks, and subtasks created per day"
+                description="每日创建的流程、任务和子任务"
                 empty={isSeriesEmpty(flowsChartData)}
                 error={!!flowsByPeriodError && !flowsByPeriodData}
                 height={320}
                 loading={flowsByPeriodLoading && !flowsByPeriodData}
-                title="Flows Activity Over Time"
+                title="流程活动趋势"
             >
                 <BarChart
                     data={flowsChartData}
@@ -194,19 +195,19 @@ export function DashboardAnalytics({ period }: { period: UsageStatsPeriod }) {
                     <Bar
                         dataKey="flows"
                         fill={CHART_COLORS.area1}
-                        name="Flows"
+                        name="流程"
                         radius={[4, 4, 0, 0]}
                     />
                     <Bar
                         dataKey="tasks"
                         fill={CHART_COLORS.area2}
-                        name="Tasks"
+                        name="任务"
                         radius={[4, 4, 0, 0]}
                     />
                     <Bar
                         dataKey="subtasks"
                         fill={CHART_COLORS.area3}
-                        name="Subtasks"
+                        name="子任务"
                         radius={[4, 4, 0, 0]}
                     />
                 </BarChart>
@@ -214,11 +215,11 @@ export function DashboardAnalytics({ period }: { period: UsageStatsPeriod }) {
 
             <div className="grid gap-6 lg:grid-cols-2">
                 <ChartCard
-                    description="Number of tool executions per day"
+                    description="每日工具执行次数"
                     empty={isSeriesEmpty(toolcallsChartData)}
                     error={!!toolcallsByPeriodError && !toolcallsByPeriodData}
                     loading={toolcallsByPeriodLoading && !toolcallsByPeriodData}
-                    title="Tool Calls Over Time"
+                    title="工具调用趋势"
                 >
                     <BarChart
                         data={toolcallsChartData}
@@ -253,18 +254,18 @@ export function DashboardAnalytics({ period }: { period: UsageStatsPeriod }) {
                         <Bar
                             dataKey="count"
                             fill={CHART_COLORS.bar1}
-                            name="Tool Calls"
+                            name="工具调用"
                             radius={[4, 4, 0, 0]}
                         />
                     </BarChart>
                 </ChartCard>
 
                 <ChartCard
-                    description="Input and output tokens processed daily"
+                    description="每日处理的输入及输出 Token"
                     empty={isSeriesEmpty(usageChartData)}
                     error={!!usageByPeriodError && !usageByPeriodData}
                     loading={usageByPeriodLoading && !usageByPeriodData}
-                    title="Token Usage Over Time"
+                    title="Token 用量趋势"
                 >
                     <AreaChart
                         data={usageChartData}
@@ -301,7 +302,7 @@ export function DashboardAnalytics({ period }: { period: UsageStatsPeriod }) {
                             dataKey="tokensIn"
                             fill={CHART_COLORS.area1}
                             fillOpacity={0.3}
-                            name="Tokens In"
+                            name="输入 Token"
                             stroke={CHART_COLORS.area1}
                             type="monotone"
                         />
@@ -309,7 +310,7 @@ export function DashboardAnalytics({ period }: { period: UsageStatsPeriod }) {
                             dataKey="tokensOut"
                             fill={CHART_COLORS.area2}
                             fillOpacity={0.3}
-                            name="Tokens Out"
+                            name="输出 Token"
                             stroke={CHART_COLORS.area2}
                             type="monotone"
                         />
@@ -318,12 +319,12 @@ export function DashboardAnalytics({ period }: { period: UsageStatsPeriod }) {
             </div>
 
             <ChartCard
-                description="LLM spending per day. May stay near zero when using local engines — this is expected."
+                description="每日模型费用。使用本地推理引擎时费用可能接近零，属于正常情况。"
                 empty={isSeriesEmpty(usageChartData)}
                 error={!!usageByPeriodError && !usageByPeriodData}
                 height={240}
                 loading={usageByPeriodLoading && !usageByPeriodData}
-                title="Cost Over Time"
+                title="费用趋势"
             >
                 <AreaChart
                     data={usageChartData}
@@ -360,7 +361,7 @@ export function DashboardAnalytics({ period }: { period: UsageStatsPeriod }) {
                         dataKey="costIn"
                         fill={CHART_COLORS.area1}
                         fillOpacity={0.3}
-                        name="Cost In"
+                        name="输入费用"
                         stroke={CHART_COLORS.area1}
                         type="monotone"
                     />
@@ -368,7 +369,7 @@ export function DashboardAnalytics({ period }: { period: UsageStatsPeriod }) {
                         dataKey="costOut"
                         fill={CHART_COLORS.area3}
                         fillOpacity={0.3}
-                        name="Cost Out"
+                        name="输出费用"
                         stroke={CHART_COLORS.area3}
                         type="monotone"
                     />
@@ -377,8 +378,8 @@ export function DashboardAnalytics({ period }: { period: UsageStatsPeriod }) {
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Flow Execution Details</CardTitle>
-                    <CardDescription>Execution time and tool calls breakdown per flow</CardDescription>
+                    <CardTitle>流程执行详情</CardTitle>
+                    <CardDescription>各流程执行时间和工具调用统计</CardDescription>
                 </CardHeader>
                 <CardContent>
                     {executionStatsLoading && !executionStatsData ? (
@@ -391,9 +392,7 @@ export function DashboardAnalytics({ period }: { period: UsageStatsPeriod }) {
                     ) : executionStatsError && !executionStatsData ? (
                         <DashboardError className="py-8" />
                     ) : !deferredExecutionStats.length ? (
-                        <p className="text-muted-foreground py-8 text-center text-sm">
-                            No flow executions in this period
-                        </p>
+                        <p className="text-muted-foreground py-8 text-center text-sm">此时段暂无流程执行记录</p>
                     ) : (
                         <div
                             className={cn(
@@ -440,15 +439,14 @@ const FlowExecutionItem = memo(function FlowExecutionItem({
                 <ChevronRight className={`mt-1 size-4 shrink-0 transition-transform ${isOpen ? 'rotate-90' : ''}`} />
                 <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                        <span className="truncate font-medium">{flow.flowTitle || `Flow #${flow.flowId}`}</span>
+                        <span className="truncate font-medium">{flow.flowTitle || `流程 #${flow.flowId}`}</span>
                         {flowMeta?.status && <FlowStatusBadge status={flowMeta.status} />}
                         {flowMeta?.provider?.name && <Badge variant="secondary">{flowMeta.provider.name}</Badge>}
                     </div>
                     <div className="text-muted-foreground mt-0.5 text-xs">
-                        {taskCount} {taskCount === 1 ? 'task' : 'tasks'}
-                        {subtaskCount > 0 && ` · ${subtaskCount} ${subtaskCount === 1 ? 'subtask' : 'subtasks'}`}
-                        {flow.totalAssistantsCount > 0 &&
-                            ` · ${flow.totalAssistantsCount} ${flow.totalAssistantsCount === 1 ? 'assistant' : 'assistants'}`}
+                        任务 {taskCount}
+                        {subtaskCount > 0 && ` · 子任务 ${subtaskCount}`}
+                        {flow.totalAssistantsCount > 0 && ` · 助手 ${flow.totalAssistantsCount}`}
                     </div>
                 </div>
                 <div className="text-muted-foreground flex shrink-0 items-center gap-4 pt-1 text-sm">
@@ -494,7 +492,7 @@ const TaskExecutionItem = memo(function TaskExecutionItem({ task }: { task: Flow
                 ) : (
                     <span className="size-3 shrink-0" />
                 )}
-                <div className="text-muted-foreground flex-1 truncate">{task.taskTitle || `Task #${task.taskId}`}</div>
+                <div className="text-muted-foreground flex-1 truncate">{task.taskTitle || `任务 #${task.taskId}`}</div>
                 <div className="text-muted-foreground flex items-center gap-4 text-xs">
                     <span className="flex items-center gap-1">
                         <Clock className="size-3" />
@@ -515,7 +513,7 @@ const TaskExecutionItem = memo(function TaskExecutionItem({ task }: { task: Flow
                                 key={subtask.subtaskId}
                             >
                                 <div className="flex-1 truncate">
-                                    {subtask.subtaskTitle || `Subtask #${subtask.subtaskId}`}
+                                    {subtask.subtaskTitle || `子任务 #${subtask.subtaskId}`}
                                 </div>
                                 <div className="flex items-center gap-4">
                                     <span className="flex items-center gap-1">

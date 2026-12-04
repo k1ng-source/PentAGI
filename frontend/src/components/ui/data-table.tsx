@@ -162,8 +162,30 @@ const VIRTUALIZATION_THRESHOLD = 50;
 const ROW_HEIGHT_ESTIMATE = 53;
 const estimateRowSize = () => ROW_HEIGHT_ESTIMATE;
 
+const COLUMN_LABELS: Record<string, string> = {
+    actions: '操作',
+    agent: '智能体',
+    createdAt: '创建时间',
+    docType: '文档类型',
+    expiresAt: '到期时间',
+    flags: '标记',
+    id: 'ID',
+    name: '名称',
+    provider: '模型供应商',
+    question: '问题',
+    role: '角色',
+    status: '状态',
+    terminals: '终端',
+    text: '文本',
+    title: '标题',
+    tokenId: '令牌 ID',
+    tool: '工具',
+    type: '类型',
+    updatedAt: '更新时间',
+};
+
 const columnPickerLabel = <TData,>(column: Column<TData, unknown>): string =>
-    column.columnDef.meta?.columnMenuLabel ?? column.id;
+    column.columnDef.meta?.columnMenuLabel ?? COLUMN_LABELS[column.id] ?? column.id;
 
 /**
  * Resolve a `ColumnDef`'s id the way TanStack does internally: explicit `id`
@@ -196,7 +218,7 @@ interface DataTableFilterProps {
 
 function DataTableEmptyState({ entityName, filterValue }: DataTableEmptyStateProps) {
     if (!entityName) {
-        return <>No results.</>;
+        return <>无结果。</>;
     }
 
     const hasFilter = filterValue.length > 0;
@@ -208,10 +230,10 @@ function DataTableEmptyState({ entityName, filterValue }: DataTableEmptyStatePro
                 <EmptyMedia variant="icon">
                     <Icon />
                 </EmptyMedia>
-                <EmptyTitle>{hasFilter ? 'No matches' : `No ${entityName} yet`}</EmptyTitle>
+                <EmptyTitle>{hasFilter ? '无匹配结果' : `暂无${entityName}`}</EmptyTitle>
                 {hasFilter ? (
                     <EmptyDescription>
-                        No {entityName} match <code>{filterValue}</code>. Try a different query.
+                        没有找到与 <code>{filterValue}</code> 匹配的{entityName}，请尝试其他搜索词。
                     </EmptyDescription>
                 ) : null}
             </EmptyHeader>
@@ -312,7 +334,7 @@ function DataTable<TData, TValue = unknown>({
     data,
     empty,
     filterColumn,
-    filterPlaceholder = 'Filter...',
+    filterPlaceholder = '筛选…',
     filterValue: externalFilterValue,
     initialPageSize = 10,
     initialSorting = [],
@@ -699,7 +721,7 @@ function DataTable<TData, TValue = unknown>({
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                             <Button
-                                aria-label="Search in"
+                                aria-label="搜索范围"
                                 className="shrink-0"
                                 size="icon"
                                 variant="outline"
@@ -749,7 +771,7 @@ function DataTable<TData, TValue = unknown>({
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                         <Button
-                            aria-label="Columns"
+                            aria-label="列设置"
                             className="ml-auto shrink-0"
                             size="icon"
                             variant="outline"
@@ -852,16 +874,16 @@ function DataTable<TData, TValue = unknown>({
                 <div className="text-muted-foreground flex-1 text-xs text-nowrap">
                     {totalRows > 0 ? (
                         <>
-                            Showing {rangeStart}–{rangeEnd} of {totalRows}
+                            显示 {rangeStart}–{rangeEnd} 条，共 {totalRows} 条
                         </>
                     ) : empty?.entityName ? (
-                        `No ${empty.entityName}`
+                        '共 0 条'
                     ) : (
-                        'No results'
+                        '暂无结果'
                     )}
                 </div>
                 <div className="flex items-center gap-2">
-                    <span className="text-xs font-medium">Rows per page</span>
+                    <span className="text-xs font-medium">每页行数</span>
                     <Select
                         onValueChange={(value) => {
                             const pageSize = value === 'all' ? data.length : Number.parseInt(value, 10);
@@ -870,7 +892,7 @@ function DataTable<TData, TValue = unknown>({
                         value={pageSizeValue}
                     >
                         <SelectTrigger
-                            aria-label="Rows per page"
+                            aria-label="每页行数"
                             className="h-7 w-16 text-xs"
                         >
                             <SelectValue />
@@ -887,13 +909,13 @@ function DataTable<TData, TValue = unknown>({
                                     {size}
                                 </SelectItem>
                             ))}
-                            <SelectItem value="all">All</SelectItem>
+                            <SelectItem value="all">全部</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>
                 {pageCount > 0 ? (
                     <div className="flex items-center justify-center text-xs font-medium lg:w-24">
-                        Page {safePageIndex + 1} of {pageCount}
+                        第 {safePageIndex + 1} 页，共 {pageCount} 页
                     </div>
                 ) : (
                     <div
@@ -903,7 +925,7 @@ function DataTable<TData, TValue = unknown>({
                 )}
                 <div className="flex items-center gap-1">
                     <Button
-                        aria-label="First page"
+                        aria-label="首页"
                         disabled={!table.getCanPreviousPage()}
                         onClick={() => table.firstPage()}
                         size="icon-xs"
@@ -912,7 +934,7 @@ function DataTable<TData, TValue = unknown>({
                         <ChevronsLeft />
                     </Button>
                     <Button
-                        aria-label="Previous page"
+                        aria-label="上一页"
                         disabled={!table.getCanPreviousPage()}
                         onClick={() => table.previousPage()}
                         size="icon-xs"
@@ -921,7 +943,7 @@ function DataTable<TData, TValue = unknown>({
                         <ChevronLeft />
                     </Button>
                     <Button
-                        aria-label="Next page"
+                        aria-label="下一页"
                         disabled={!table.getCanNextPage()}
                         onClick={() => table.nextPage()}
                         size="icon-xs"
@@ -930,7 +952,7 @@ function DataTable<TData, TValue = unknown>({
                         <ChevronRight />
                     </Button>
                     <Button
-                        aria-label="Last page"
+                        aria-label="末页"
                         disabled={!table.getCanNextPage()}
                         onClick={() => table.lastPage()}
                         size="icon-xs"
@@ -1068,7 +1090,7 @@ function DataTableFilter({ onQueryChange, placeholder, query }: DataTableFilterP
             {localValue ? (
                 <InputGroupAddon align="inline-end">
                     <InputGroupButton
-                        aria-label="Clear search"
+                        aria-label="清除搜索"
                         onClick={handleClear}
                         type="button"
                     >

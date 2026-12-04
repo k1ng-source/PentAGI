@@ -1,3 +1,5 @@
+import { format } from 'date-fns';
+import { zhCN } from 'date-fns/locale';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { DayPicker, type DayPickerProps } from 'react-day-picker';
 
@@ -48,6 +50,28 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
                 Chevron: ({ orientation }) =>
                     orientation === 'left' ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />,
             }}
+            labels={{
+                labelDayButton: (date, modifiers) => {
+                    const label = format(date, 'yyyy年M月d日 EEEE', { locale: zhCN });
+
+                    return `${modifiers.today ? '今天，' : ''}${label}${modifiers.selected ? '，已选择' : ''}`;
+                },
+                labelGrid: (date) => format(date, 'yyyy年M月', { locale: zhCN }),
+                labelGridcell: (date, modifiers) => {
+                    const label = format(date, 'yyyy年M月d日 EEEE', { locale: zhCN });
+
+                    return modifiers?.today ? `今天，${label}` : label;
+                },
+                labelMonthDropdown: () => '选择月份',
+                labelNav: () => '日历导航',
+                labelNext: () => '下个月',
+                labelPrevious: () => '上个月',
+                labelWeekday: (date) => format(date, 'EEEE', { locale: zhCN }),
+                labelWeekNumber: (weekNumber) => `第 ${weekNumber} 周`,
+                labelWeekNumberHeader: () => '周数',
+                labelYearDropdown: () => '选择年份',
+            }}
+            locale={zhCN}
             showOutsideDays={showOutsideDays}
             {...props}
         />

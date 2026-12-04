@@ -57,9 +57,9 @@ const EMPTY_BULK_ACTIONS: readonly FileManagerBulkAction[] = Object.freeze([]);
 const EMPTY_AREA_ACTIONS: readonly FileManagerEmptyAreaAction[] = Object.freeze([]);
 
 const COLUMN_LABEL_FOR_ARIA: Record<FileManagerSortColumn, string> = {
-    modified: 'modified date',
-    name: 'name',
-    size: 'size',
+    modified: '修改日期',
+    name: '名称',
+    size: '大小',
 };
 
 const defaultSortHeaderAriaLabel = (
@@ -69,14 +69,14 @@ const defaultSortHeaderAriaLabel = (
     const label = COLUMN_LABEL_FOR_ARIA[column];
 
     if (direction === 'asc') {
-        return `Sort by ${label} (descending)`;
+        return `按${label}降序排列`;
     }
 
     if (direction === 'desc') {
-        return `Clear sorting on ${label}`;
+        return `清除${label}排序`;
     }
 
-    return `Sort by ${label} (ascending)`;
+    return `按${label}升序排列`;
 };
 
 const renderEmptyAreaItems = (items: readonly FileManagerEmptyAreaAction[]): ReactNode[] => {
@@ -412,7 +412,7 @@ export function FileManager({
     // clicks outside any row, which is the entire point.
     const treeBody = (
         <div
-            aria-label="File tree"
+            aria-label="文件树"
             aria-multiselectable={isCheckboxVisible || undefined}
             className={cn(
                 'flex flex-1 flex-col overflow-y-auto py-1 transition-colors',
@@ -472,7 +472,7 @@ export function FileManager({
             >
                 {isCheckboxVisible ? (
                     <Checkbox
-                        aria-label={effectiveLabels.selectAllAriaLabel ?? 'Select all'}
+                        aria-label={effectiveLabels.selectAllAriaLabel ?? '全选'}
                         checked={getCheckboxState(isAllSelected, isSomeSelected)}
                         onCheckedChange={toggleSelectAll}
                     />
@@ -488,8 +488,8 @@ export function FileManager({
                             aria-expanded={isAllExpanded}
                             aria-label={
                                 isAllExpanded
-                                    ? (effectiveLabels.collapseAllAriaLabel ?? 'Collapse all')
-                                    : (effectiveLabels.expandAllAriaLabel ?? 'Expand all')
+                                    ? (effectiveLabels.collapseAllAriaLabel ?? '全部折叠')
+                                    : (effectiveLabels.expandAllAriaLabel ?? '全部展开')
                             }
                             className="text-muted-foreground hover:bg-muted -mx-0.5 size-4 shrink-0 rounded hover:text-blue-400"
                             onClick={toggleExpandAll}
@@ -504,11 +504,11 @@ export function FileManager({
                             className="-mx-0.5 size-4 shrink-0"
                         />
                     )}
-                    {renderSortableHeader('name', effectiveLabels.columnName ?? 'Name', isNameSortable)}
+                    {renderSortableHeader('name', effectiveLabels.columnName ?? '名称', isNameSortable)}
                 </div>
-                {isSizeVisible && renderSortableHeader('size', effectiveLabels.columnSize ?? 'Size', isSizeSortable)}
+                {isSizeVisible && renderSortableHeader('size', effectiveLabels.columnSize ?? '大小', isSizeSortable)}
                 {isModifiedVisible &&
-                    renderSortableHeader('modified', effectiveLabels.columnModified ?? 'Modified', isModifiedSortable)}
+                    renderSortableHeader('modified', effectiveLabels.columnModified ?? '修改日期', isModifiedSortable)}
                 {hasActions && (
                     <span
                         aria-hidden="true"

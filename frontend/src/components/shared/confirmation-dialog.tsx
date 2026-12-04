@@ -36,30 +36,31 @@ interface ConfirmationDialogProps {
 
 function ConfirmationDialog({
     cancelIcon,
-    cancelText = 'Cancel',
+    cancelText = '取消',
     cancelVariant = 'outline',
     confirmIcon = <Trash2 />,
-    confirmText = 'Confirm',
+    confirmText = '确认',
     confirmVariant = 'destructive',
     description,
     handleConfirm,
     handleOpenChange,
     isOpen,
-    itemName = 'this',
-    itemType = 'item',
+    itemName = '此',
+    itemType = '项目',
     title,
 }: ConfirmationDialogProps) {
     const [isProcessing, setIsProcessing] = useState(false);
 
-    // `verb !== 'Confirm'` treats the default confirmText as "no custom verb": a bare
-    // Confirm gets the generic "Confirm Action" title instead of "Confirm <itemType>".
+    // Both localized and legacy default confirm labels use the generic title:
+    // Other labels retain the action-specific title.
     const verb = confirmText.trim();
-    const resolvedTitle = title ?? (verb && verb !== 'Confirm' ? `${verb} ${itemType}` : 'Confirm Action');
+    const resolvedTitle = title ?? (verb && verb !== '确认' && verb !== 'Confirm' ? `${verb}${itemType}` : '确认操作');
+
+    const actionText = verb && verb !== '确认' && verb !== 'Confirm' ? verb.toLowerCase() : '执行此操作';
 
     const defaultDescription = description || (
         <>
-            Are you sure you want to {verb.toLowerCase() || 'perform this action on'}{' '}
-            <strong className="text-foreground font-semibold">{itemName}</strong> {itemType}?
+            确定要{actionText} <strong className="text-foreground font-semibold">{itemName}</strong> {itemType}？
         </>
     );
 

@@ -49,8 +49,8 @@ import { useResources } from '@/providers/resources-provider';
 import { type Template, useTemplates } from '@/providers/templates-provider';
 
 const formSchema = z.object({
-    message: z.string().trim().min(1, { message: 'Message cannot be empty' }),
-    providerName: z.string().trim().min(1, { message: 'Provider must be selected' }),
+    message: z.string().trim().min(1, { message: '消息不能为空' }),
+    providerName: z.string().trim().min(1, { message: '请选择模型供应商' }),
     resourceIds: z.array(z.string()),
     useAgents: z.boolean(),
 });
@@ -79,7 +79,7 @@ export function FlowForm({
     isSubmitting,
     onCancel,
     onSubmit,
-    placeholder = 'Describe what you would like PentAGI to test...',
+    placeholder = '描述希望 PentAGI 测试的目标和内容…',
     type,
 }: FlowFormProps) {
     const { providers, setSelectedProvider } = useProviders();
@@ -339,13 +339,13 @@ export function FlowForm({
                         onChange={(event) => setTemplateSearch(event.target.value)}
                         onClick={(event) => event.stopPropagation()}
                         onKeyDown={(event) => event.stopPropagation()}
-                        placeholder="Search..."
+                        placeholder="搜索…"
                         value={templateSearch}
                     />
                     {templateSearch && (
                         <InputGroupAddon align="inline-end">
                             <InputGroupButton
-                                aria-label="Clear template search"
+                                aria-label="清除模板搜索"
                                 onClick={(event) => {
                                     event.stopPropagation();
                                     setTemplateSearch('');
@@ -364,7 +364,7 @@ export function FlowForm({
                         className="min-h-16 justify-center"
                         disabled
                     >
-                        {templateSearch ? 'No results found' : 'No available templates'}
+                        {templateSearch ? '未找到匹配项' : '暂无可用模板'}
                     </DropdownMenuItem>
                 ) : (
                     filteredTemplates.map((template) => (
@@ -394,13 +394,13 @@ export function FlowForm({
                         onChange={(event) => setResourceSearch(event.target.value)}
                         onClick={(event) => event.stopPropagation()}
                         onKeyDown={(event) => event.stopPropagation()}
-                        placeholder="Search..."
+                        placeholder="搜索…"
                         value={resourceSearch}
                     />
                     {resourceSearch && (
                         <InputGroupAddon align="inline-end">
                             <InputGroupButton
-                                aria-label="Clear resource search"
+                                aria-label="清除资源搜索"
                                 onClick={(event) => {
                                     event.stopPropagation();
                                     setResourceSearch('');
@@ -419,7 +419,7 @@ export function FlowForm({
                         className="min-h-16 justify-center"
                         disabled
                     >
-                        {resourceSearch ? 'No results found' : 'No available resources'}
+                        {resourceSearch ? '未找到匹配项' : '暂无可用资源'}
                     </DropdownMenuItem>
                 ) : (
                     filteredResources.map((resource) => {
@@ -475,7 +475,7 @@ export function FlowForm({
                 }}
             >
                 {upload.isUploading ? <Spinner variant="circle" /> : <Plus />}
-                {upload.isUploading ? 'Uploading…' : 'Upload files'}
+                {upload.isUploading ? '正在上传…' : '上传文件'}
             </DropdownMenuItem>
         </>
     );
@@ -512,7 +512,7 @@ export function FlowForm({
                                                         {resource.name}
                                                     </span>
                                                     <Button
-                                                        aria-label={`Remove ${resource.name}`}
+                                                        aria-label={`移除${resource.name}`}
                                                         className="text-muted-foreground hover:text-destructive -my-[5px] -mr-1.5 -ml-1 size-[26px] shrink-0 [&_svg]:size-3.5"
                                                         disabled={isFormDisabled}
                                                         onClick={() => handleRemoveAttachment(resourceId)}
@@ -562,7 +562,7 @@ export function FlowForm({
                                                             <span className="max-w-40 truncate">
                                                                 {currentProvider
                                                                     ? getProviderDisplayName(currentProvider)
-                                                                    : 'Select Provider'}
+                                                                    : '选择供应商'}
                                                             </span>
                                                             <ChevronDown />
                                                         </InputGroupButton>
@@ -579,13 +579,13 @@ export function FlowForm({
                                                                     }
                                                                     onClick={(event) => event.stopPropagation()}
                                                                     onKeyDown={(event) => event.stopPropagation()}
-                                                                    placeholder="Search..."
+                                                                    placeholder="搜索…"
                                                                     value={providerSearch}
                                                                 />
                                                                 {providerSearch && (
                                                                     <InputGroupAddon align="inline-end">
                                                                         <InputGroupButton
-                                                                            aria-label="Clear provider search"
+                                                                            aria-label="清除供应商搜索"
                                                                             onClick={(event) => {
                                                                                 event.stopPropagation();
                                                                                 setProviderSearch('');
@@ -604,9 +604,7 @@ export function FlowForm({
                                                                     className="min-h-16 justify-center"
                                                                     disabled
                                                                 >
-                                                                    {providerSearch
-                                                                        ? 'No results found'
-                                                                        : 'No available providers'}
+                                                                    {providerSearch ? '未找到匹配项' : '暂无可用供应商'}
                                                                 </DropdownMenuItem>
                                                             ) : (
                                                                 filteredProviders.map((provider) => (
@@ -667,14 +665,12 @@ export function FlowForm({
                                                                         useAgentsField.onChange(!useAgentsField.value)
                                                                     }
                                                                 >
-                                                                    Use Agents
+                                                                    使用智能体
                                                                 </FormLabel>
                                                             </FormItem>
                                                         </TooltipTrigger>
                                                         <TooltipContent>
-                                                            <p className="max-w-48">
-                                                                Enable multi-agent collaboration for complex tasks
-                                                            </p>
+                                                            <p className="max-w-48">为复杂任务启用多智能体协作</p>
                                                         </TooltipContent>
                                                     </Tooltip>
                                                 </TooltipProvider>
@@ -692,7 +688,7 @@ export function FlowForm({
                                     >
                                         <DropdownMenuTrigger asChild>
                                             <InputGroupButton
-                                                aria-label="Templates and resources"
+                                                aria-label="模板和资源"
                                                 className="ml-auto shrink-0"
                                                 disabled={isFormDisabled}
                                                 size="icon-xs"
@@ -742,14 +738,14 @@ export function FlowForm({
                                                         value="templates"
                                                     >
                                                         <FileText className="size-3.5" />
-                                                        Templates
+                                                        模板
                                                     </TabsTrigger>
                                                     <TabsTrigger
                                                         className="gap-1.5"
                                                         value="resources"
                                                     >
                                                         <Paperclip className="size-3.5" />
-                                                        Resources
+                                                        资源
                                                         {flowResources.length > 0 && (
                                                             <span className="bg-muted-foreground/20 text-foreground flex h-4 min-w-4 items-center justify-center rounded px-1 text-[10px] font-medium tabular-nums">
                                                                 {flowResources.length}
@@ -763,7 +759,7 @@ export function FlowForm({
 
                                     {!isLoading || isSubmitting ? (
                                         <InputGroupButton
-                                            aria-label={isSubmitting ? 'Submitting…' : 'Submit'}
+                                            aria-label={isSubmitting ? '正在提交…' : '提交'}
                                             className="shrink-0"
                                             disabled={isSubmitting || !isValid || upload.isUploading}
                                             size="icon-xs"
@@ -774,7 +770,7 @@ export function FlowForm({
                                         </InputGroupButton>
                                     ) : (
                                         <InputGroupButton
-                                            aria-label={isCanceling ? 'Stopping…' : 'Stop'}
+                                            aria-label={isCanceling ? '正在停止…' : '停止'}
                                             className="shrink-0"
                                             disabled={isCanceling || !onCancel}
                                             onClick={() => onCancel?.()}
@@ -803,9 +799,9 @@ export function FlowForm({
             />
             <ConfirmationDialog
                 confirmIcon={<FileSymlink />}
-                confirmText="Replace"
+                confirmText="替换"
                 confirmVariant="default"
-                description="Current message has content. Replace with the selected template?"
+                description="当前消息已有内容，是否使用选定模板替换？"
                 handleConfirm={handleConfirmReplaceTemplate}
                 handleOpenChange={(open) => {
                     if (!open) {
@@ -815,7 +811,7 @@ export function FlowForm({
                     setIsReplaceConfirmOpen(open);
                 }}
                 isOpen={isReplaceConfirmOpen}
-                title="Replace content?"
+                title="替换内容？"
             />
         </Form>
     );

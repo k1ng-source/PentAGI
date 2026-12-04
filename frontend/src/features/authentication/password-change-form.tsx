@@ -12,14 +12,14 @@ import { cn } from '@/lib/utils';
 
 const passwordChangeFormSchema = z
     .object({
-        confirmPassword: z.string().min(1, { message: 'Confirm your password' }),
-        currentPassword: z.string().min(1, { message: 'Current password is required' }),
+        confirmPassword: z.string().min(1, { message: '请确认密码' }),
+        currentPassword: z.string().min(1, { message: '请输入当前密码' }),
         newPassword: z
             .string()
-            .min(8, { message: 'Password must be at least 8 characters' })
+            .min(8, { message: '密码长度至少为 8 个字符' })
             // bcrypt, which hashes it server-side, refuses anything longer than 72 bytes.
             .refine((password) => new TextEncoder().encode(password).length <= 72, {
-                message: 'Password must not exceed 72 characters',
+                message: '密码长度不得超过 72 个字符',
             })
             .refine(
                 (password) => {
@@ -39,24 +39,24 @@ const passwordChangeFormSchema = z
                 },
                 {
                     message:
-                        'Password must be either longer than 15 characters, or at least 8 characters with a number, lowercase, uppercase, and special character (!@#$&*)',
+                        '密码长度超过 15 个字符，或至少 8 个字符且同时包含数字、小写字母、大写字母和特殊字符（!@#$&*）',
                 },
             ),
     })
     .refine((data) => data.newPassword === data.confirmPassword, {
-        message: "Passwords don't match",
+        message: '两次密码输入不一致',
         path: ['confirmPassword'],
     })
     .refine((data) => data.currentPassword !== data.newPassword, {
-        message: 'New password must be different from current password',
+        message: '新密码必须与当前密码不同',
         path: ['newPassword'],
     });
 
 const ERROR_BY_CODE: Record<string, string> = {
-    'Users.ChangePasswordCurrentUser.InvalidCurrentPassword': 'Current password is incorrect',
-    'Users.ChangePasswordCurrentUser.InvalidNewPassword': 'New password does not meet requirements',
-    'Users.ChangePasswordCurrentUser.InvalidPassword': 'Password validation failed',
-    'Users.NotFound': 'User not found',
+    'Users.ChangePasswordCurrentUser.InvalidCurrentPassword': '当前密码不正确',
+    'Users.ChangePasswordCurrentUser.InvalidNewPassword': '新密码不符合要求',
+    'Users.ChangePasswordCurrentUser.InvalidPassword': '密码验证失败',
+    'Users.NotFound': '未找到用户',
 };
 
 interface PasswordChangeFormProps {
@@ -98,11 +98,11 @@ export function PasswordChangeForm({
             });
 
             form.reset();
-            toast.success('Password successfully changed');
+            toast.success('密码修改成功');
 
             onSuccess?.();
         } catch (err: unknown) {
-            setError(resolveApiErrorMessage(err, ERROR_BY_CODE, 'Failed to change password'));
+            setError(resolveApiErrorMessage(err, ERROR_BY_CODE, '修改密码失败'));
         }
     };
 
@@ -116,7 +116,7 @@ export function PasswordChangeForm({
             type="button"
             variant="ghost"
         >
-            Skip for now
+            暂时跳过
         </Button>
     );
     const cancelButton = onCancel && (
@@ -127,7 +127,7 @@ export function PasswordChangeForm({
             type="button"
             variant="outline"
         >
-            Cancel
+            取消
         </Button>
     );
     const submitButton = (
@@ -135,7 +135,7 @@ export function PasswordChangeForm({
             className={cn(isVertical && 'w-full')}
             size={buttonSize}
         >
-            <span>Update Password</span>
+            <span>更新密码</span>
         </FormSubmitButton>
     );
 
@@ -151,11 +151,11 @@ export function PasswordChangeForm({
                     name="currentPassword"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Current Password</FormLabel>
+                            <FormLabel>当前密码</FormLabel>
                             <FormControl>
                                 <InputPassword
                                     {...field}
-                                    placeholder="Enter your current password"
+                                    placeholder="请输入当前密码"
                                 />
                             </FormControl>
                             <FormMessage />
@@ -168,16 +168,16 @@ export function PasswordChangeForm({
                     name="newPassword"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>New Password</FormLabel>
+                            <FormLabel>新密码</FormLabel>
                             <FormControl>
                                 <InputPassword
                                     {...field}
-                                    placeholder="Enter your new password"
+                                    placeholder="请输入新密码"
                                 />
                             </FormControl>
                             <FormDescription className="text-xs">
-                                Must be 16+ characters, or 8+ with number, lowercase, uppercase, and special character
-                                (!@#$&*)
+                                密码至少需要 16
+                                个字符；若同时包含数字、小写字母、大写字母和特殊字符（!@#$&*），则至少需要 8 个字符。
                             </FormDescription>
                             <FormMessage />
                         </FormItem>
@@ -189,11 +189,11 @@ export function PasswordChangeForm({
                     name="confirmPassword"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Confirm New Password</FormLabel>
+                            <FormLabel>确认新密码</FormLabel>
                             <FormControl>
                                 <InputPassword
                                     {...field}
-                                    placeholder="Confirm your new password"
+                                    placeholder="请再次输入新密码"
                                 />
                             </FormControl>
                             <FormMessage />

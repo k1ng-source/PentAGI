@@ -3,7 +3,6 @@ import { toast } from 'sonner';
 
 import type { OverwriteOutcome } from '@/components/shared/overwrite';
 
-import { pluralizeItems } from '@/components/shared/file-manager';
 import { api, getApiErrorMessage, getApiErrorStatusCode } from '@/lib/axios';
 
 import { CONTAINER_TARGET_DIRECTORY, FLOW_FILES_PULL_API_PATH } from './flow-files-constants';
@@ -56,10 +55,10 @@ export function useFlowFilesPull({ flowId, onSuccess }: UseFlowFilesPullParams):
 
                 const description =
                     paths.length === 1
-                        ? `Saved to local cache under ${CONTAINER_TARGET_DIRECTORY}`
-                        : `Saved ${paths.length} ${pluralizeItems(paths.length)} to local cache under ${CONTAINER_TARGET_DIRECTORY}`;
+                        ? `已保存至本地缓存 ${CONTAINER_TARGET_DIRECTORY}`
+                        : `已将 ${paths.length} 项保存至本地缓存 ${CONTAINER_TARGET_DIRECTORY}`;
 
-                toast.success('Pulled from container', { description });
+                toast.success('已从容器获取', { description });
                 onSuccess();
 
                 return { kind: 'ok' };
@@ -70,9 +69,9 @@ export function useFlowFilesPull({ flowId, onSuccess }: UseFlowFilesPullParams):
                     return { kind: 'conflict' };
                 }
 
-                const description = getApiErrorMessage(error, 'Failed to pull from container');
+                const description = getApiErrorMessage(error, '从容器获取文件失败');
 
-                toast.error('Pull failed', { description });
+                toast.error('获取失败', { description });
 
                 return { kind: 'error' };
             } finally {

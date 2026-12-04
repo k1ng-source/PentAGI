@@ -1,7 +1,7 @@
 function PageLoader() {
     return (
         <div className="grid h-screen w-full place-items-center">
-            <p>Loading...</p>
+            <p>正在加载…</p>
         </div>
     );
 }

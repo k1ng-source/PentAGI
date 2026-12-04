@@ -32,8 +32,8 @@ export interface UnsavedChangesDialogProps {
 
 function UnsavedChangesDialog({
     canSave,
-    description = 'You have unsaved changes on this page. Would you like to save them before leaving?',
-    discardText = 'Discard',
+    description = '当前页面存在未保存的修改，是否在离开前保存？',
+    discardText = '放弃修改',
     handleCancel,
     handleDiscard,
     handleOpenChange,
@@ -41,8 +41,8 @@ function UnsavedChangesDialog({
     isOpen,
     isSavingFromDialog,
     saveIcon = <Save />,
-    saveText = 'Save',
-    title = 'Unsaved changes',
+    saveText = '保存',
+    title = '未保存的修改',
 }: UnsavedChangesDialogProps) {
     return (
         <Dialog
@@ -72,7 +72,7 @@ function UnsavedChangesDialog({
                         onClick={handleCancel}
                         variant="outline"
                     >
-                        Cancel
+                        取消
                     </Button>
                     <Button
                         disabled={isSavingFromDialog}

@@ -90,37 +90,37 @@ describe('formatModifiedRelative', () => {
     });
 
     it('handles "just now"', () => {
-        expect(formatModifiedRelative(new Date(NOW - 10_000))).toBe('just now');
+        expect(formatModifiedRelative(new Date(NOW - 10_000))).toBe('刚刚');
     });
 
     it('formats minutes / hours / days within a week', () => {
-        expect(formatModifiedRelative(new Date(NOW - 5 * 60_000))).toBe('5m ago');
-        expect(formatModifiedRelative(new Date(NOW - 3 * 60 * 60_000))).toBe('3h ago');
-        expect(formatModifiedRelative(new Date(NOW - 4 * 24 * 60 * 60_000))).toBe('4d ago');
+        expect(formatModifiedRelative(new Date(NOW - 5 * 60_000))).toBe('5 分钟前');
+        expect(formatModifiedRelative(new Date(NOW - 3 * 60 * 60_000))).toBe('3 小时前');
+        expect(formatModifiedRelative(new Date(NOW - 4 * 24 * 60 * 60_000))).toBe('4 天前');
     });
 
     it('formats weeks for entries within 4 weeks', () => {
-        expect(formatModifiedRelative(new Date(NOW - 14 * 24 * 60 * 60_000))).toBe('2w ago');
-        expect(formatModifiedRelative(new Date(NOW - 21 * 24 * 60 * 60_000))).toBe('3w ago');
+        expect(formatModifiedRelative(new Date(NOW - 14 * 24 * 60 * 60_000))).toBe('2 周前');
+        expect(formatModifiedRelative(new Date(NOW - 21 * 24 * 60 * 60_000))).toBe('3 周前');
     });
 
     it('formats months for entries within a year', () => {
         // 90 days ≈ 2 calendar months from the fake `NOW`. Using subMonths
         // instead of arithmetic keeps the test robust against month-length
         // variation (date-fns' differenceInMonths is calendar-based, not 30d).
-        expect(formatModifiedRelative(subMonths(new Date(NOW), 2))).toBe('2mo ago');
-        expect(formatModifiedRelative(subMonths(new Date(NOW), 6))).toBe('6mo ago');
+        expect(formatModifiedRelative(subMonths(new Date(NOW), 2))).toBe('2 个月前');
+        expect(formatModifiedRelative(subMonths(new Date(NOW), 6))).toBe('6 个月前');
     });
 
     it('formats years for entries older than a year', () => {
-        expect(formatModifiedRelative(subYears(new Date(NOW), 1))).toBe('1y ago');
-        expect(formatModifiedRelative(subYears(new Date(NOW), 5))).toBe('5y ago');
+        expect(formatModifiedRelative(subYears(new Date(NOW), 1))).toBe('1 年前');
+        expect(formatModifiedRelative(subYears(new Date(NOW), 5))).toBe('5 年前');
     });
 
     it('accepts ISO strings', () => {
         const iso = new Date(NOW - 10 * 60_000).toISOString();
 
-        expect(formatModifiedRelative(iso)).toBe('10m ago');
+        expect(formatModifiedRelative(iso)).toBe('10 分钟前');
     });
 });
 
@@ -151,13 +151,13 @@ describe('formatModifiedAbsolute', () => {
     });
 
     it('renders day, month and time within the current calendar year', () => {
-        expect(formatModifiedAbsolute(new Date(2026, 0, 3, 8, 7))).toBe('3 Jan, 08:07');
-        expect(formatModifiedAbsolute(new Date(2026, 11, 15, 18, 0))).toBe('15 Dec, 18:00');
+        expect(formatModifiedAbsolute(new Date(2026, 0, 3, 8, 7))).toBe('1月3日 08:07');
+        expect(formatModifiedAbsolute(new Date(2026, 11, 15, 18, 0))).toBe('12月15日 18:00');
     });
 
     it('includes the year for entries from previous calendar years', () => {
-        expect(formatModifiedAbsolute(new Date(2024, 5, 1, 6, 30))).toBe('1 Jun 2024, 06:30');
-        expect(formatModifiedAbsolute(new Date(2020, 11, 31, 23, 45))).toBe('31 Dec 2020, 23:45');
+        expect(formatModifiedAbsolute(new Date(2024, 5, 1, 6, 30))).toBe('2024年6月1日 06:30');
+        expect(formatModifiedAbsolute(new Date(2020, 11, 31, 23, 45))).toBe('2020年12月31日 23:45');
     });
 
     it('accepts ISO strings', () => {
@@ -166,7 +166,7 @@ describe('formatModifiedAbsolute', () => {
         // back through the local clock returns the original wall-clock time.
         const local = new Date(2026, 2, 14, 10, 5);
 
-        expect(formatModifiedAbsolute(local.toISOString())).toBe('14 Mar, 10:05');
+        expect(formatModifiedAbsolute(local.toISOString())).toBe('3月14日 10:05');
     });
 });
 
@@ -463,12 +463,12 @@ describe('collectSubtreePaths', () => {
 
 describe('pluralizeItemsEnglish', () => {
     it('uses singular for 1', () => {
-        expect(pluralizeItemsEnglish(1)).toBe('1 item');
+        expect(pluralizeItemsEnglish(1)).toBe('1 项');
     });
 
     it('uses plural for 0 and >1', () => {
-        expect(pluralizeItemsEnglish(0)).toBe('0 items');
-        expect(pluralizeItemsEnglish(5)).toBe('5 items');
+        expect(pluralizeItemsEnglish(0)).toBe('0 项');
+        expect(pluralizeItemsEnglish(5)).toBe('5 项');
     });
 });
 

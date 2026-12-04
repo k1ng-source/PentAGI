@@ -93,10 +93,10 @@ export const generateReport = (tasks: TaskFragmentFragment[], flow?: FlowFragmen
         if (flow) {
             const flowEmoji = getStatusEmoji(flow.status);
 
-            return `# ${flowEmoji} ${flow.id}. ${flow.title}\n\nNo tasks available for this flow.`;
+            return `# ${flowEmoji} ${flow.id}. ${flow.title}\n\n此流程暂无任务。`;
         }
 
-        return 'No tasks available for this flow.';
+        return '此流程暂无任务。';
     }
 
     const sortedTasks = [...tasks].sort((a, b) => +a.id - +b.id);

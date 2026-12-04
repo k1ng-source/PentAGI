@@ -4,7 +4,6 @@ import { z } from 'zod';
 
 import type { OverwriteOutcome } from '@/components/shared/overwrite';
 
-import { pluralizeItems } from '@/components/shared/file-manager';
 import { api, getApiErrorMessage, getApiErrorStatusCode } from '@/lib/axios';
 
 import { RESOURCES_MOVE_API_PATH } from './resources-constants';
@@ -13,9 +12,9 @@ export const resourcesMoveFormSchema = z.object({
     destination: z
         .string()
         .trim()
-        .min(1, { message: 'Destination cannot be empty' })
-        .refine((value) => !value.startsWith('/'), { message: 'Destination must be a relative path' })
-        .refine((value) => !value.split('/').includes('..'), { message: 'Destination must not contain ".."' }),
+        .min(1, { message: '目标路径不能为空' })
+        .refine((value) => !value.startsWith('/'), { message: '目标必须为相对路径' })
+        .refine((value) => !value.split('/').includes('..'), { message: '目标路径不得包含“..”' }),
 });
 
 export type ResourcesMoveFormValues = z.infer<typeof resourcesMoveFormSchema>;
@@ -64,10 +63,10 @@ export function useResourcesMove(): UseResourcesMoveResult {
 
                 const description =
                     sources.length === 1
-                        ? `Moved to /${destination}`
-                        : `Moved ${sources.length} ${pluralizeItems(sources.length)} into /${destination}`;
+                        ? `已移动到 /${destination}`
+                        : `已将 ${sources.length} 项移动到 /${destination}`;
 
-                toast.success('Resource moved', { description });
+                toast.success('资源已移动', { description });
 
                 return { kind: 'ok' };
             } catch (error) {
@@ -79,9 +78,9 @@ export function useResourcesMove(): UseResourcesMoveResult {
                     return { kind: 'conflict' };
                 }
 
-                const description = getApiErrorMessage(error, 'Failed to move resource');
+                const description = getApiErrorMessage(error, '移动资源失败');
 
-                toast.error('Move failed', { description });
+                toast.error('移动失败', { description });
 
                 return { kind: 'error' };
             } finally {

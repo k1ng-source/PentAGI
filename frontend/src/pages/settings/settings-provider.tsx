@@ -89,10 +89,64 @@ interface ProviderTest {
 
 type ProviderTestResults = Record<string, null | undefined | { tests?: null | ProviderTest[] }>;
 
+const FIELD_LABELS: Record<string, string> = {
+    adviser: '顾问智能体',
+    agents: '智能体配置',
+    apiKey: 'API 密钥',
+    assistant: '助手智能体',
+    baseURL: 'API 地址',
+    baseUrl: 'API 地址',
+    browser: '浏览器智能体',
+    cacheRead: '缓存读取',
+    cacheWrite: '缓存写入',
+    coder: '编码智能体',
+    effort: '推理强度',
+    enricher: '信息增强智能体',
+    executor: '执行智能体',
+    extraBody: '附加请求体',
+    frequencyPenalty: '频率惩罚',
+    generator: '生成智能体',
+    input: '输入',
+    installer: '安装智能体',
+    json: 'JSON 模式',
+    maxLength: '最大长度',
+    maxOutputTokens: '最大输出 Token 数',
+    maxRetries: '最大重试次数',
+    maxTokens: '最大 Token 数',
+    memorist: '记忆智能体',
+    minLength: '最小长度',
+    minP: '最小 P 值',
+    mode: '推理模式',
+    model: '模型',
+    n: '候选数量',
+    name: '名称',
+    output: '输出',
+    pentester: '渗透测试智能体',
+    presencePenalty: '存在惩罚',
+    price: '价格',
+    primaryAgent: '主控智能体',
+    reasoning: '推理配置',
+    refiner: '优化智能体',
+    reflector: '反思智能体',
+    repetitionPenalty: '重复惩罚',
+    researcher: '研究智能体',
+    responseMimeType: '响应 MIME 类型',
+    searcher: '搜索智能体',
+    simple: '通用智能体',
+    simpleJson: 'JSON 输出智能体',
+    summarizer: '总结智能体',
+    temperature: '温度',
+    timeout: '超时时间',
+    topK: 'Top K',
+    topP: 'Top P',
+    type: '类型',
+    vectorStore: '向量存储',
+};
+
 const formatFieldName = (fieldPath: string): string =>
     fieldPath
         .split('.')
-        .map((part) => part.charAt(0).toUpperCase() + part.slice(1).replaceAll(/([A-Z])/g, ' $1'))
+        .map((part) => FIELD_LABELS[part] ?? part.charAt(0).toUpperCase() + part.slice(1).replaceAll(/([A-Z])/g, ' $1'))
         .join(' → ');
 
 const getErrorMessage = (error: unknown): string | undefined =>
@@ -240,13 +294,13 @@ function FormComboboxItem<T extends FieldValues = FieldValues>({
                             <CommandInput
                                 className="h-9"
                                 onValueChange={setSearch}
-                                placeholder={`Search ${label.toLowerCase()}...`}
+                                placeholder={`搜索${label}…`}
                                 value={search}
                             />
                             <CommandList>
                                 <CommandEmpty>
                                     <div className="py-2 text-center">
-                                        <p className="text-muted-foreground text-sm">No {label.toLowerCase()} found.</p>
+                                        <p className="text-muted-foreground text-sm">未找到{label}。</p>
                                         {search.trim() && allowCustom && (
                                             <Button
                                                 className="mt-2"
@@ -258,7 +312,7 @@ function FormComboboxItem<T extends FieldValues = FieldValues>({
                                                 size="sm"
                                                 variant="ghost"
                                             >
-                                                Use "{search}" as custom {label.toLowerCase()}
+                                                将“{search}”设为自定义{label}
                                             </Button>
                                         )}
                                     </div>
@@ -413,7 +467,7 @@ function FormModelComboboxItem<T extends FieldValues = FieldValues>({
         price?: null | { cacheRead: number; cacheWrite: number; input: number; output: number },
     ): string => {
         if (!price || ((!price.input || price.input === 0) && (!price.output || price.output === 0))) {
-            return 'free';
+            return '免费';
         }
 
         const formatValue = (value: number): string => {
@@ -428,11 +482,11 @@ function FormModelComboboxItem<T extends FieldValues = FieldValues>({
             const cacheParts: string[] = [];
 
             if (price.cacheRead && price.cacheRead > 0) {
-                cacheParts.push(`R:$${formatValue(price.cacheRead)}`);
+                cacheParts.push(`缓存读取：${formatValue(price.cacheRead)}`);
             }
 
             if (price.cacheWrite && price.cacheWrite > 0) {
-                cacheParts.push(`W:$${formatValue(price.cacheWrite)}`);
+                cacheParts.push(`缓存写入：${formatValue(price.cacheWrite)}`);
             }
 
             return `${basePrice} (${cacheParts.join(', ')})`;
@@ -467,7 +521,7 @@ function FormModelComboboxItem<T extends FieldValues = FieldValues>({
                         <InputGroupAddon align="inline-end">
                             <PopoverTrigger asChild>
                                 <InputGroupButton
-                                    aria-label={`Open ${label.toLowerCase()} list`}
+                                    aria-label={`打开${label}列表`}
                                     disabled={disabled}
                                     size="icon-sm"
                                 >
@@ -484,13 +538,13 @@ function FormModelComboboxItem<T extends FieldValues = FieldValues>({
                             <CommandInput
                                 className="h-9"
                                 onValueChange={setSearch}
-                                placeholder={`Search ${label.toLowerCase()}...`}
+                                placeholder={`搜索${label}…`}
                                 value={search}
                             />
                             <CommandList>
                                 <CommandEmpty>
                                     <div className="py-2 text-center">
-                                        <p className="text-muted-foreground text-sm">No {label.toLowerCase()} found.</p>
+                                        <p className="text-muted-foreground text-sm">未找到{label}。</p>
                                         {search.trim() && allowCustom && (
                                             <Button
                                                 className="mt-2"
@@ -503,7 +557,7 @@ function FormModelComboboxItem<T extends FieldValues = FieldValues>({
                                                 size="sm"
                                                 variant="ghost"
                                             >
-                                                Use "{search}" as custom {label.toLowerCase()}
+                                                将“{search}”设为自定义{label}
                                             </Button>
                                         )}
                                     </div>
@@ -601,7 +655,7 @@ export const optionalJsonObject = z
                 return false;
             }
         },
-        { message: 'Must be a valid JSON object' },
+        { message: '必须是有效的 JSON 对象' },
     );
 
 const requiredString = (message: string) =>
@@ -623,8 +677,8 @@ export const agentConfigSchema = z
         maxTokens: optionalNumber,
         minLength: optionalNumber,
         minP: optionalNumber,
-        model: requiredString('Model is required').pipe(
-            z.string().refine((value) => value.trim().length > 0, 'Model is required'),
+        model: requiredString('模型不能为空').pipe(
+            z.string().refine((value) => value.trim().length > 0, '模型不能为空'),
         ),
         n: optionalNumber,
         presencePenalty: optionalNumber,
@@ -652,11 +706,11 @@ export const agentConfigSchema = z
         topP: optionalNumber,
     })
     .refine((data) => data.minLength == null || data.maxLength == null || data.minLength <= data.maxLength, {
-        message: 'Min length must not exceed max length',
+        message: '最小长度不得超过最大长度',
         path: ['minLength'],
     })
     .refine((data) => data.reasoning?.maxTokens == null || data.reasoning.maxTokens <= MAX_REASONING_TOKENS, {
-        message: `Maximum ${MAX_REASONING_TOKENS} tokens`,
+        message: `Token 数不能超过 ${MAX_REASONING_TOKENS}`,
         path: ['reasoning', 'maxTokens'],
     })
     .refine(
@@ -664,7 +718,7 @@ export const agentConfigSchema = z
             data.reasoning?.mode !== ReasoningMode.Budget ||
             (data.reasoning.maxTokens != null && data.reasoning.maxTokens > 0),
         {
-            message: 'Budget mode requires a token budget',
+            message: '预算模式需要设置 Token 预算',
             path: ['reasoning', 'maxTokens'],
         },
     )
@@ -672,13 +726,13 @@ export const agentConfigSchema = z
 
 const formSchema = z.object({
     agents: z.record(z.string(), agentConfigSchema).optional(),
-    name: requiredString('Provider name is required').pipe(
+    name: requiredString('供应商名称不能为空').pipe(
         z
             .string()
-            .refine((value) => value.trim().length > 0, 'Provider name is required')
-            .refine((value) => [...value.trim()].length <= 50, 'Maximum 50 characters allowed'),
+            .refine((value) => value.trim().length > 0, '供应商名称不能为空')
+            .refine((value) => [...value.trim()].length <= 50, '最多允许输入 50 个字符'),
     ),
-    type: requiredString('Provider type is required'),
+    type: requiredString('供应商类型不能为空'),
 });
 
 type FormAgents = FormInput['agents'];
@@ -687,7 +741,8 @@ type FormData = z.output<typeof formSchema>;
 
 type FormInput = z.input<typeof formSchema>;
 
-const getName = (key: string): string => key.replaceAll(/([A-Z])/g, ' $1').replace(/^./, (item) => item.toUpperCase());
+const getName = (key: string): string =>
+    FIELD_LABELS[key] ?? key.replaceAll(/([A-Z])/g, ' $1').replace(/^./, (item) => item.toUpperCase());
 
 const getReasoningEffort = (effort: null | string | undefined): null | ReasoningEffort => {
     if (!effort) {
@@ -755,12 +810,12 @@ const refusesLevel = (agentKey: string, capability: ModelOption['reasoning'] | u
     capability?.rejectsEffortWithTools === true && !agentsCallingWithoutTools.has(agentKey);
 
 const reasoningEffortLabel: Record<ReasoningEffort, string> = {
-    [ReasoningEffort.High]: 'High',
-    [ReasoningEffort.Low]: 'Low',
-    [ReasoningEffort.Max]: 'Max',
-    [ReasoningEffort.Medium]: 'Medium',
-    [ReasoningEffort.Minimal]: 'Minimal',
-    [ReasoningEffort.Xhigh]: 'Extra High',
+    [ReasoningEffort.High]: '高',
+    [ReasoningEffort.Low]: '低',
+    [ReasoningEffort.Max]: '最高',
+    [ReasoningEffort.Medium]: '中',
+    [ReasoningEffort.Minimal]: '最低',
+    [ReasoningEffort.Xhigh]: '极高',
 };
 
 const isJsonObject = (value: unknown): value is Record<string, unknown> =>
@@ -808,9 +863,9 @@ function MaxTokensField({
     return (
         <FormInputNumberItem
             control={control}
-            description={ceiling == null ? undefined : `Model ceiling: ${ceiling.toLocaleString('en-US')} tokens`}
+            description={ceiling == null ? undefined : `模型上限：${ceiling.toLocaleString('zh-CN')} Token`}
             disabled={isLoading}
-            label="Max Tokens"
+            label="最大 Token 数"
             max={ceiling == null ? undefined : String(ceiling)}
             min="1"
             name={`agents.${agentKey}.maxTokens`}
@@ -923,9 +978,9 @@ function ReasoningFields({
         savedReasoning?.mode === ReasoningMode.Off
             ? null
             : savedEffort != null
-              ? `Reasoning Effort was ${reasoningEffortLabel[savedEffort]}`
+              ? `已保存的推理强度：${reasoningEffortLabel[savedEffort]}`
               : savedReasoning?.maxTokens != null
-                ? `Reasoning Max Tokens was ${savedReasoning.maxTokens}`
+                ? `已保存的推理最大 Token 数：${savedReasoning.maxTokens}`
                 : null;
     const droppedLevel = isLevelRefused && reasoningEffort == null && reasoningMaxTokens == null ? savedLevel : null;
     const droppedBudget =
@@ -936,15 +991,15 @@ function ReasoningFields({
     return (
         <div className="col-span-full p-px">
             <div className="mt-6 flex flex-col gap-4">
-                <h4 className="text-sm font-medium">Reasoning Configuration</h4>
+                <h4 className="text-sm font-medium">推理配置</h4>
                 {isSavedOffDropped && (
                     <p
                         className="text-muted-foreground text-sm"
                         role="status"
                     >
                         {isNonReasoning
-                            ? `Reasoning Mode was Off, but ${selectedModel} does not reason, so it was reset. Save to keep the change.`
-                            : `Reasoning Mode was Off, which ${selectedModel} cannot disable, so it was reset. Save to keep the change.`}
+                            ? `${selectedModel} 不支持推理，原有的“关闭推理”设置已重置。保存后将保留此更改。`
+                            : `${selectedModel} 不支持关闭推理，原有设置已重置。保存后将保留此更改。`}
                     </p>
                 )}
                 {droppedLevel && (
@@ -952,7 +1007,7 @@ function ReasoningFields({
                         className="text-muted-foreground text-sm"
                         role="status"
                     >
-                        {`${droppedLevel}, which ${selectedModel} refuses on requests with function tools, so it was reset. Save to keep the change.`}
+                        {`${droppedLevel}。${selectedModel} 在启用函数工具的请求中不支持此设置，因此已重置。保存后将保留此更改。`}
                     </p>
                 )}
                 {droppedBudget != null && (
@@ -960,12 +1015,12 @@ function ReasoningFields({
                         className="text-muted-foreground text-sm"
                         role="status"
                     >
-                        {`Reasoning Max Tokens was ${droppedBudget}, which ${selectedModel} does not take, so it was reset. Save to keep the change.`}
+                        {`推理最大 Token 数原为 ${droppedBudget}，但 ${selectedModel} 不支持该设置，因此已重置。保存后将保留此更改。`}
                     </p>
                 )}
                 {isNonReasoning && (
                     <p className="text-muted-foreground text-sm">
-                        {`${selectedModel} does not reason, so it has no reasoning settings.`}
+                        {`${selectedModel} 不支持推理，因此没有推理配置项。`}
                     </p>
                 )}
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -975,7 +1030,7 @@ function ReasoningFields({
                             name={`agents.${agentKey}.reasoning.mode`}
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Reasoning Mode</FormLabel>
+                                    <FormLabel>推理模式</FormLabel>
                                     <Select
                                         disabled={isLoading || (isAdaptiveOnly && !canDisable)}
                                         onValueChange={(value) => {
@@ -990,32 +1045,32 @@ function ReasoningFields({
                                     >
                                         <FormControl>
                                             <SelectTrigger>
-                                                <SelectValue placeholder="Select reasoning mode" />
+                                                <SelectValue placeholder="选择推理模式" />
                                             </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
-                                            {!isAdaptiveOnly && <SelectItem value="none">Not selected</SelectItem>}
+                                            {!isAdaptiveOnly && <SelectItem value="none">未选择</SelectItem>}
                                             {supportsAdaptive && (
-                                                <SelectItem value={ReasoningMode.Adaptive}>Adaptive</SelectItem>
+                                                <SelectItem value={ReasoningMode.Adaptive}>自适应</SelectItem>
                                             )}
                                             {isBudgetOffered && (
-                                                <SelectItem value={ReasoningMode.Budget}>Budget</SelectItem>
+                                                <SelectItem value={ReasoningMode.Budget}>预算</SelectItem>
                                             )}
                                             {canDisable && (
-                                                <SelectItem value={ReasoningMode.Off}>Off (no thinking)</SelectItem>
+                                                <SelectItem value={ReasoningMode.Off}>关闭（不启用思考）</SelectItem>
                                             )}
                                         </SelectContent>
                                     </Select>
                                     <FormDescription>
                                         {pinnedThinking
-                                            ? `Extra Body sets "${pinnedThinking}" for this agent, which overwrites this choice in the request.`
+                                            ? `附加请求体为该智能体固定设置了“${pinnedThinking}”，请求时将覆盖此处的选择。`
                                             : isLevelRefused
-                                              ? `${selectedModel} refuses a reasoning effort or budget on requests with function tools, which this agent sends: leave the mode unset or choose Off.`
+                                              ? `${selectedModel} 在启用函数工具的请求中不支持推理强度或预算设置，而此智能体会使用函数工具。请将推理模式留空或选择“关闭”。`
                                               : isAdaptiveOnly
                                                 ? canDisable
-                                                    ? 'This model thinks adaptively; choose Off to disable thinking.'
-                                                    : 'This model supports only adaptive thinking and cannot be disabled.'
-                                                : 'Adaptive lets the model decide how much to think; budget uses a fixed token budget; off disables thinking.'}
+                                                    ? '此模型采用自适应推理；选择“关闭”可禁用推理。'
+                                                    : '此模型仅支持自适应推理，无法关闭。'
+                                                : '自适应模式由模型决定推理深度；预算模式使用固定 Token 预算；关闭模式不启用推理。'}
                                     </FormDescription>
                                     <FormMessage />
                                 </FormItem>
@@ -1029,7 +1084,7 @@ function ReasoningFields({
                             name={`agents.${agentKey}.reasoning.effort`}
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Reasoning Effort</FormLabel>
+                                    <FormLabel>推理强度</FormLabel>
                                     <Select
                                         disabled={isLoading || isOff}
                                         onValueChange={(value) => {
@@ -1058,11 +1113,11 @@ function ReasoningFields({
                                     >
                                         <FormControl>
                                             <SelectTrigger>
-                                                <SelectValue placeholder="Select effort level (optional)" />
+                                                <SelectValue placeholder="选择推理强度（可选）" />
                                             </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
-                                            <SelectItem value="none">Not selected</SelectItem>
+                                            <SelectItem value="none">未选择</SelectItem>
                                             {allowedEfforts.map((effort) => (
                                                 <SelectItem
                                                     key={effort}
@@ -1083,7 +1138,7 @@ function ReasoningFields({
                         <FormInputNumberItem
                             control={control}
                             disabled={isLoading || shownMode !== ReasoningMode.Budget}
-                            label="Reasoning Max Tokens"
+                            label="推理最大 Token 数"
                             min="1"
                             name={`agents.${agentKey}.reasoning.maxTokens`}
                             placeholder="1000"
@@ -1234,7 +1289,7 @@ function TestResultsDialog({ handleOpenChange, isOpen, results }: TestResultsDia
                     className="shrink-0"
                     variant="green"
                 >
-                    Success
+                    成功
                 </Badge>
             );
         }
@@ -1245,7 +1300,7 @@ function TestResultsDialog({ handleOpenChange, isOpen, results }: TestResultsDia
                     className="shrink-0"
                     variant="destructive"
                 >
-                    Failed
+                    失败
                 </Badge>
             );
         }
@@ -1255,7 +1310,7 @@ function TestResultsDialog({ handleOpenChange, isOpen, results }: TestResultsDia
                 className="shrink-0"
                 variant="secondary"
             >
-                Unknown
+                未知
             </Badge>
         );
     };
@@ -1267,7 +1322,7 @@ function TestResultsDialog({ handleOpenChange, isOpen, results }: TestResultsDia
         >
             <DialogContent className="flex max-h-[80vh] flex-col sm:max-w-3xl">
                 <DialogHeader className="shrink-0">
-                    <DialogTitle>Provider Test Results</DialogTitle>
+                    <DialogTitle>模型供应商测试结果</DialogTitle>
                 </DialogHeader>
                 <div className="flex flex-1 flex-col overflow-y-auto">
                     <Accordion
@@ -1296,7 +1351,7 @@ function TestResultsDialog({ handleOpenChange, isOpen, results }: TestResultsDia
                                                     isNonePassed ? 'destructive' : isAllPassed ? 'green' : 'secondary'
                                                 }
                                             >
-                                                {successTestsCount}/{testsCount} passed
+                                                通过 {successTestsCount}/{testsCount} 项
                                             </Badge>
                                         </div>
                                     </AccordionTrigger>
@@ -1329,16 +1384,16 @@ function TestResultsDialog({ handleOpenChange, isOpen, results }: TestResultsDia
                                                         <div className="mt-2 flex flex-wrap gap-1.5">
                                                             {test.reasoning !== undefined && (
                                                                 <Badge variant="outline">
-                                                                    Reasoning: {test.reasoning ? 'Yes' : 'No'}
+                                                                    推理：{test.reasoning ? '支持' : '不支持'}
                                                                 </Badge>
                                                             )}
                                                             {test.streaming !== undefined && (
                                                                 <Badge variant="outline">
-                                                                    Streaming: {test.streaming ? 'Yes' : 'No'}
+                                                                    流式输出：{test.streaming ? '支持' : '不支持'}
                                                                 </Badge>
                                                             )}
                                                             {Boolean(test.latency) && (
-                                                                <Badge variant="outline">{test.latency} ms</Badge>
+                                                                <Badge variant="outline">{test.latency} 毫秒</Badge>
                                                             )}
                                                         </div>
                                                     )}
@@ -1353,7 +1408,7 @@ function TestResultsDialog({ handleOpenChange, isOpen, results }: TestResultsDia
                                             ))}
                                             {tests.length === 0 && (
                                                 <div className="text-muted-foreground py-4 text-center text-sm">
-                                                    No tests available for this agent
+                                                    该智能体暂无测试结果
                                                 </div>
                                             )}
                                         </div>
@@ -1410,13 +1465,13 @@ function DeleteProviderDialog({ control, handleConfirm, handleOpenChange, isOpen
 
     return (
         <ConfirmationDialog
-            cancelText="Cancel"
-            confirmText="Delete"
+            cancelText="取消"
+            confirmText="删除"
             handleConfirm={handleConfirm}
             handleOpenChange={handleOpenChange}
             isOpen={isOpen}
             itemName={providerName}
-            itemType="provider"
+            itemType="模型供应商"
         />
     );
 }
@@ -1622,7 +1677,7 @@ function SettingsProvider() {
             // unknown or disabled type would otherwise create a dead provider or dump a raw
             // zod error on submit. Bounce it to the list. (Clone-by-id is gated separately below.)
             if (!queryId && queryType && !providers.enabled[queryType as keyof typeof providers.enabled]) {
-                toast.error(`Provider type "${queryType}" is not available`);
+                toast.error(`模型供应商类型“${queryType}”不可用`);
                 navigate(routes.settings.providers, { replace: true });
 
                 return;
@@ -1637,7 +1692,7 @@ function SettingsProvider() {
                     // Cloning a provider whose type is now disabled would only make
                     // another dead one — gate it the same as the ?type= path.
                     if (sourceType && !providers.enabled[sourceType as keyof typeof providers.enabled]) {
-                        toast.error(`Provider type "${sourceType}" is not available`);
+                        toast.error(`模型供应商类型“${sourceType}”不可用`);
                         navigate(routes.settings.providers, { replace: true });
 
                         return;
@@ -1645,7 +1700,7 @@ function SettingsProvider() {
 
                     reset({
                         agents: agents ? (normalizeGraphQLData(agents) as FormAgents) : {},
-                        name: `${name} (Copy)`,
+                        name: `${name}（副本）`,
                         type: sourceType ?? undefined,
                     });
 
@@ -1720,16 +1775,14 @@ function SettingsProvider() {
             return true;
         } catch (error) {
             console.error('Submit error:', error);
-            setSubmitError(error instanceof Error ? error.message : 'An error occurred while saving');
+            setSubmitError(error instanceof Error ? error.message : '保存时发生错误');
 
             return false;
         }
     };
 
     const reportInvalid = (errors: FieldErrors<FormInput>) => {
-        setSubmitError(
-            `Please fix the following validation errors:\n\n${formatFormErrors(errors as Record<string, unknown>)}`,
-        );
+        setSubmitError(`请修正以下校验错误：\n\n${formatFormErrors(errors as Record<string, unknown>)}`);
     };
 
     const validateAndReport = async (): Promise<boolean> => {
@@ -1821,7 +1874,7 @@ function SettingsProvider() {
             navigate(routes.settings.providers);
         } catch (error) {
             console.error('Delete error:', error);
-            setSubmitError(error instanceof Error ? error.message : 'An error occurred while deleting');
+            setSubmitError(error instanceof Error ? error.message : '删除时发生错误');
         }
     };
 
@@ -1848,7 +1901,7 @@ function SettingsProvider() {
             setIsTestDialogOpen(true);
         } catch (error) {
             console.error('Test error:', error);
-            setSubmitError(error instanceof Error ? error.message : 'An error occurred while testing');
+            setSubmitError(error instanceof Error ? error.message : '测试时发生错误');
         }
     };
 
@@ -1883,7 +1936,7 @@ function SettingsProvider() {
             return;
         } catch (error) {
             console.error('Test error:', error);
-            setSubmitError(error instanceof Error ? error.message : 'An error occurred while testing');
+            setSubmitError(error instanceof Error ? error.message : '测试时发生错误');
             setCurrentAgentKey(null);
         }
     };
@@ -1894,14 +1947,14 @@ function SettingsProvider() {
                 <AppHeader>
                     <AppHeaderContent>
                         <AppHeaderTitle icon={<Plug className="size-4 shrink-0" />}>
-                            {isNew ? 'Create Provider' : 'Edit Provider'}
+                            {isNew ? '新建模型供应商' : '编辑模型供应商'}
                         </AppHeaderTitle>
                     </AppHeaderContent>
                 </AppHeader>
                 <div className="flex flex-1 items-center justify-center p-4">
                     <LoadingState
-                        description="Please wait while we fetch provider configuration"
-                        title="Loading provider data..."
+                        description="正在获取模型供应商配置，请稍候"
+                        title="正在加载供应商数据…"
                     />
                 </div>
             </>
@@ -1914,7 +1967,7 @@ function SettingsProvider() {
                 <AppHeader>
                     <AppHeaderContent>
                         <AppHeaderTitle icon={<Plug className="size-4 shrink-0" />}>
-                            {isNew ? 'Create Provider' : 'Edit Provider'}
+                            {isNew ? '新建模型供应商' : '编辑模型供应商'}
                         </AppHeaderTitle>
                     </AppHeaderContent>
                 </AppHeader>
@@ -1922,7 +1975,7 @@ function SettingsProvider() {
                     <ErrorState
                         message={error.message}
                         onRetry={refetch}
-                        title="Error loading provider data"
+                        title="加载供应商数据失败"
                     />
                 </div>
             </>
@@ -1936,30 +1989,30 @@ function SettingsProvider() {
     const metaFields = (
         <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2 text-center">
-                <h2 className="text-2xl font-semibold">{isNew ? 'Create a new provider' : 'Edit provider'}</h2>
+                <h2 className="text-2xl font-semibold">{isNew ? '新建模型供应商' : '编辑模型供应商'}</h2>
                 <p className="text-muted-foreground">
-                    {isNew ? 'Configure a new language model provider' : 'Update provider settings and configuration'}
+                    {isNew ? '配置新的大语言模型供应商' : '更新模型供应商设置和配置'}
                 </p>
             </div>
 
             <FormComboboxItem
                 allowCustom={false}
                 control={control}
-                description="The type of language model provider"
+                description="大语言模型供应商类型"
                 disabled={isLoading || !!selectedType}
-                label="Type"
+                label="类型"
                 name="type"
                 options={providers}
-                placeholder="Select provider"
+                placeholder="选择供应商"
             />
 
             <FormInputStringItem
                 control={control}
-                description="A unique name for your provider configuration"
+                description="供应商配置的唯一名称"
                 disabled={isLoading}
-                label="Name"
+                label="名称"
                 name="name"
-                placeholder="Enter provider name"
+                placeholder="输入供应商名称"
             />
         </div>
     );
@@ -2018,7 +2071,7 @@ function SettingsProvider() {
                                         <Play />
                                     )}
                                     <span className="no-underline! hover:no-underline!">
-                                        {isAgentTestLoading && currentAgentKey === agentKey ? 'Testing...' : 'Test'}
+                                        {isAgentTestLoading && currentAgentKey === agentKey ? '正在测试…' : '测试'}
                                     </span>
                                 </span>
                             </Button>
@@ -2029,7 +2082,7 @@ function SettingsProvider() {
                             <FormModelComboboxItem
                                 control={control}
                                 disabled={isLoading}
-                                label="Model"
+                                label="模型"
                                 name={`agents.${agentKey}.model`}
                                 onOptionSelect={(option) => {
                                     const price = option?.price;
@@ -2063,13 +2116,13 @@ function SettingsProvider() {
                                     }
                                 }}
                                 options={availableModels}
-                                placeholder="Select or enter model name"
+                                placeholder="选择或输入模型名称"
                             />
 
                             <FormInputNumberItem
                                 control={control}
                                 disabled={isLoading}
-                                label="Temperature"
+                                label="温度"
                                 max="2"
                                 min="0"
                                 name={`agents.${agentKey}.temperature`}
@@ -2108,7 +2161,7 @@ function SettingsProvider() {
                             <FormInputNumberItem
                                 control={control}
                                 disabled={isLoading}
-                                label="Min Length"
+                                label="最小长度"
                                 min="0"
                                 name={`agents.${agentKey}.minLength`}
                                 placeholder="0"
@@ -2118,7 +2171,7 @@ function SettingsProvider() {
                             <FormInputNumberItem
                                 control={control}
                                 disabled={isLoading}
-                                label="Max Length"
+                                label="最大长度"
                                 min="1"
                                 name={`agents.${agentKey}.maxLength`}
                                 placeholder="2000"
@@ -2128,7 +2181,7 @@ function SettingsProvider() {
                             <FormInputNumberItem
                                 control={control}
                                 disabled={isLoading}
-                                label="Repetition Penalty"
+                                label="重复惩罚"
                                 max="2"
                                 min="0"
                                 name={`agents.${agentKey}.repetitionPenalty`}
@@ -2139,7 +2192,7 @@ function SettingsProvider() {
                             <FormInputNumberItem
                                 control={control}
                                 disabled={isLoading}
-                                label="Frequency Penalty"
+                                label="频率惩罚"
                                 max="2"
                                 min="0"
                                 name={`agents.${agentKey}.frequencyPenalty`}
@@ -2150,7 +2203,7 @@ function SettingsProvider() {
                             <FormInputNumberItem
                                 control={control}
                                 disabled={isLoading}
-                                label="Presence Penalty"
+                                label="存在惩罚"
                                 max="2"
                                 min="0"
                                 name={`agents.${agentKey}.presencePenalty`}
@@ -2169,13 +2222,13 @@ function SettingsProvider() {
 
                         <div className="col-span-full p-px">
                             <div className="mt-6 flex flex-col gap-4">
-                                <h4 className="text-sm font-medium">Price Configuration</h4>
+                                <h4 className="text-sm font-medium">价格配置</h4>
                                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                                     <FormInputNumberItem
                                         control={control}
-                                        description="Price per 1M input tokens"
+                                        description="每百万输入 Token 的价格"
                                         disabled={isLoading}
-                                        label="Input Price"
+                                        label="输入价格"
                                         min="0"
                                         name={`agents.${agentKey}.price.input`}
                                         placeholder="0.001"
@@ -2184,9 +2237,9 @@ function SettingsProvider() {
 
                                     <FormInputNumberItem
                                         control={control}
-                                        description="Price per 1M output tokens"
+                                        description="每百万输出 Token 的价格"
                                         disabled={isLoading}
-                                        label="Output Price"
+                                        label="输出价格"
                                         min="0"
                                         name={`agents.${agentKey}.price.output`}
                                         placeholder="0.002"
@@ -2195,9 +2248,9 @@ function SettingsProvider() {
 
                                     <FormInputNumberItem
                                         control={control}
-                                        description="Price per 1M cached read tokens"
+                                        description="每百万缓存读取 Token 的价格"
                                         disabled={isLoading}
-                                        label="Cache Read Price"
+                                        label="缓存读取价格"
                                         min="0"
                                         name={`agents.${agentKey}.price.cacheRead`}
                                         placeholder="0.0001"
@@ -2206,9 +2259,9 @@ function SettingsProvider() {
 
                                     <FormInputNumberItem
                                         control={control}
-                                        description="Price per 1M cache write tokens"
+                                        description="每百万缓存写入 Token 的价格"
                                         disabled={isLoading}
-                                        label="Cache Write Price"
+                                        label="缓存写入价格"
                                         min="0"
                                         name={`agents.${agentKey}.price.cacheWrite`}
                                         placeholder="0.00015"
@@ -2220,12 +2273,12 @@ function SettingsProvider() {
 
                         <div className="col-span-full p-px">
                             <div className="mt-6 flex flex-col gap-4">
-                                <h4 className="text-sm font-medium">Extra Body</h4>
+                                <h4 className="text-sm font-medium">额外请求体</h4>
                                 <FormTextareaItem
                                     control={control}
-                                    description="Provider-specific request body fields as a JSON object, merged into every call (e.g. vLLM chat_template_kwargs)."
+                                    description="供应商专用请求体字段，以 JSON 对象形式合并到每次调用中（例如 vLLM chat_template_kwargs）。"
                                     disabled={isLoading}
-                                    label="Extra Body (JSON)"
+                                    label="额外请求体（JSON）"
                                     name={`agents.${agentKey}.extraBody`}
                                     placeholder={'{\n    "chat_template_kwargs": { "enable_thinking": false }\n}'}
                                 />
@@ -2242,14 +2295,14 @@ function SettingsProvider() {
             <AppHeader>
                 <AppHeaderContent>
                     <AppHeaderTitle icon={<Plug className="size-4 shrink-0" />}>
-                        {isNew ? 'Create Provider' : 'Edit Provider'}
+                        {isNew ? '新建模型供应商' : '编辑模型供应商'}
                     </AppHeaderTitle>
                 </AppHeaderContent>
                 <AppHeaderActions>
                     <AppHeaderAction
                         disabled={isLoading || isTestLoading || isAgentTestLoading}
                         icon={isTestLoading ? <Spinner variant="circle" /> : <Play />}
-                        label={isTestLoading ? 'Testing...' : 'Test'}
+                        label={isTestLoading ? '正在测试…' : '测试'}
                         onClick={() => handleTest()}
                         type="button"
                         variant="outline"
@@ -2257,7 +2310,7 @@ function SettingsProvider() {
                     <AppHeaderAction
                         form="provider-form"
                         icon={<Save />}
-                        label={isNew ? 'Create' : 'Save'}
+                        label={isNew ? '创建' : '保存'}
                         loading={isLoading}
                         type="submit"
                     />
@@ -2265,7 +2318,7 @@ function SettingsProvider() {
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                                 <Button
-                                    aria-label="Provider actions"
+                                    aria-label="供应商操作"
                                     className="size-8 p-0"
                                     type="button"
                                     variant="ghost"
@@ -2282,7 +2335,7 @@ function SettingsProvider() {
                                     onClick={handleDelete}
                                 >
                                     {isDeleteLoading ? <Spinner variant="circle" /> : <Trash2 />}
-                                    {isDeleteLoading ? 'Deleting...' : 'Delete'}
+                                    {isDeleteLoading ? '正在删除…' : '删除'}
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>

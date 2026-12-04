@@ -278,7 +278,7 @@ export function useFileManagerDnd({
             if (sources.length > 1) {
                 const badge = document.createElement('div');
 
-                badge.textContent = `${sources.length} items`;
+                badge.textContent = `${sources.length} 项`;
                 badge.style.cssText = [
                     'position: fixed',
                     // Render off-screen so we never flash it to the user — `setDragImage`

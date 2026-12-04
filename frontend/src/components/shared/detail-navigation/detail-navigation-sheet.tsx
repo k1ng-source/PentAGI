@@ -43,7 +43,7 @@ export function DetailNavigationSheet<T extends { id: string }>({
     controller,
     hasSearch = true,
     renderItem,
-    searchPlaceholder = 'Search…',
+    searchPlaceholder = '搜索…',
     sheetIcon,
     sheetTitle,
 }: DetailNavigationSheetProps<T>) {
@@ -407,7 +407,7 @@ export function DetailNavigationSheet<T extends { id: string }>({
                             {hasClearButton ? (
                                 <InputGroupAddon align="inline-end">
                                     <InputGroupButton
-                                        aria-label="Clear search"
+                                        aria-label="清除搜索"
                                         onClick={handleSearchClear}
                                         size="icon-sm"
                                         type="button"
@@ -471,8 +471,8 @@ export function DetailNavigationSheet<T extends { id: string }>({
                 ) : (
                     <div className="text-muted-foreground flex flex-1 items-center justify-center px-4 text-center text-sm">
                         {trimmedQuery.length > 0
-                            ? `No items match "${trimmedQuery}".`
-                            : 'No items match the current filter.'}
+                            ? `没有与“${trimmedQuery}”匹配的项目。`
+                            : '没有符合当前筛选条件的项目。'}
                     </div>
                 )}
             </SheetContent>

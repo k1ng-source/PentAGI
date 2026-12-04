@@ -98,7 +98,7 @@ axios.interceptors.response.use(
                     if (err.response?.data) {
                         Log.warn(err.response.data);
                         const warns = err.response.data as Record<string, string[]>;
-                        const globalMessage = warns[''] || ['Please confirm your input.'];
+                        const globalMessage = warns[''] || ['请检查输入内容。'];
                         error.message = globalMessage[0] as string;
                     }
 
@@ -189,7 +189,7 @@ export const unwrapApiResponse = <T>(response: ApiResponse<T>): T => {
     if (!isApiSuccess(response) || response.data == null) {
         const message = !isApiSuccess(response) ? (response.msg ?? response.error) : undefined;
 
-        throw new Error(message ?? 'Unexpected response from server');
+        throw new Error(message ?? '服务器返回了意外响应');
     }
 
     return response.data;

@@ -175,8 +175,8 @@ function FlowFilesAttachResourcesDialogBody({
     const selectedCount = selectedPaths.size;
     const hasResources = resources.length > 0;
     const isAttachDisabled = selectedCount === 0;
-    const primaryLabel = selectedCount > 0 ? `Attach ${selectedCount}` : 'Attach';
-    const overwriteLabel = selectedCount > 0 ? `Attach ${selectedCount} with overwrite` : 'Attach with overwrite';
+    const primaryLabel = selectedCount > 0 ? `附加 ${selectedCount} 项` : '附加';
+    const overwriteLabel = selectedCount > 0 ? `附加 ${selectedCount} 项并覆盖` : '附加并覆盖';
 
     const emptyState = (
         <Empty className="border-0">
@@ -184,8 +184,8 @@ function FlowFilesAttachResourcesDialogBody({
                 <EmptyMedia variant="icon">
                     <FolderInput />
                 </EmptyMedia>
-                <EmptyTitle>Resource library is empty</EmptyTitle>
-                <EmptyDescription>Upload resources first to attach them to a flow.</EmptyDescription>
+                <EmptyTitle>资源库为空</EmptyTitle>
+                <EmptyDescription>请先上传资源，再附加到流程。</EmptyDescription>
             </EmptyHeader>
         </Empty>
     );
@@ -196,9 +196,9 @@ function FlowFilesAttachResourcesDialogBody({
                 <EmptyMedia variant="icon">
                     <Search />
                 </EmptyMedia>
-                <EmptyTitle>No matches</EmptyTitle>
+                <EmptyTitle>无匹配结果</EmptyTitle>
                 <EmptyDescription>
-                    No resources match <code>{searchQuery.trim()}</code>.
+                    没有找到与 <code>{searchQuery.trim()}</code> 匹配的资源。
                 </EmptyDescription>
             </EmptyHeader>
         </Empty>
@@ -210,12 +210,11 @@ function FlowFilesAttachResourcesDialogBody({
                 <DialogHeader className="text-left">
                     <DialogTitle className="flex items-center gap-2">
                         <FolderInput className="size-4" />
-                        Attach resources
+                        附加资源
                     </DialogTitle>
                     <DialogDescription>
-                        Pick files and/or folders from your global library — they will be copied into{' '}
-                        <code>resources/</code> of this flow and made available at <code>/work/resources</code> inside
-                        the container.
+                        从全局资源库中选择文件或文件夹，它们将复制到此流程的 <code>resources/</code> 目录，并在容器内的{' '}
+                        <code>/work/resources</code> 路径下使用。
                     </DialogDescription>
                 </DialogHeader>
 
@@ -228,14 +227,14 @@ function FlowFilesAttachResourcesDialogBody({
                             autoComplete="off"
                             disabled={isAttaching || isResourcesLoading}
                             onChange={(event) => setSearchQuery(event.target.value)}
-                            placeholder="Search resources..."
+                            placeholder="搜索资源…"
                             type="text"
                             value={searchQuery}
                         />
                         {searchQuery && (
                             <InputGroupAddon align="inline-end">
                                 <InputGroupButton
-                                    aria-label="Clear resource search"
+                                    aria-label="清除资源搜索"
                                     onClick={() => setSearchQuery('')}
                                     type="button"
                                 >
@@ -264,11 +263,7 @@ function FlowFilesAttachResourcesDialogBody({
 
                 <DialogFooter className="flex-wrap gap-4 sm:items-center">
                     <span className="text-muted-foreground order-last mr-auto text-xs sm:order-first">
-                        {selectedCount > 0
-                            ? `${selectedCount} selected`
-                            : hasResources
-                              ? 'Select one or more items'
-                              : ''}
+                        {selectedCount > 0 ? `已选择 ${selectedCount} 项` : hasResources ? '选择一个或多个项目' : ''}
                     </span>
                     <div className="flex flex-col-reverse gap-2 sm:ml-auto sm:flex-row sm:justify-end">
                         <Button
@@ -277,7 +272,7 @@ function FlowFilesAttachResourcesDialogBody({
                             type="button"
                             variant="outline"
                         >
-                            Cancel
+                            取消
                         </Button>
                         <OverwriteButtons
                             isDisabled={isAttachDisabled}

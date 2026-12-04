@@ -31,14 +31,14 @@ interface UseFlowFilesUploadResult {
 const buildUploadSuccessMessage = (uploadedCount: number, firstFileName?: string) => {
     if (uploadedCount === 1) {
         return {
-            description: `Available at ${UPLOADS_TARGET_DIRECTORY}/${firstFileName ?? ''}`,
-            title: 'File uploaded',
+            description: `可在 ${UPLOADS_TARGET_DIRECTORY}/${firstFileName ?? ''} 访问`,
+            title: '文件已上传',
         };
     }
 
     return {
-        description: `${uploadedCount} files are now available under ${UPLOADS_TARGET_DIRECTORY}`,
-        title: `${uploadedCount} files uploaded`,
+        description: `${uploadedCount} 个文件已可在 ${UPLOADS_TARGET_DIRECTORY} 下访问`,
+        title: `已上传 ${uploadedCount} 个文件`,
     };
 };
 
@@ -77,7 +77,7 @@ export function useFlowFilesUpload({ flowId }: UseFlowFilesUploadParams): UseFlo
             });
 
             if (validationError) {
-                toast.error('Upload failed', { description: validationError });
+                toast.error('上传失败', { description: validationError });
 
                 return;
             }
@@ -101,9 +101,9 @@ export function useFlowFilesUpload({ flowId }: UseFlowFilesUploadParams): UseFlo
 
                 toast.success(successMessage.title, { description: successMessage.description });
             } catch (error) {
-                const description = getApiErrorMessage(error, 'Failed to upload files');
+                const description = getApiErrorMessage(error, '上传文件失败');
 
-                toast.error('Upload failed', { description });
+                toast.error('上传失败', { description });
             } finally {
                 setIsUploading(false);
             }

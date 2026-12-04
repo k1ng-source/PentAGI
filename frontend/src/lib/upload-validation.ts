@@ -29,7 +29,7 @@ const MEGABYTE = 1024 * 1024;
  */
 export const validateUploadBatch = (files: readonly File[], limits: UploadValidationLimits): null | string => {
     if (files.length > limits.maxFiles) {
-        return `Too many files: max ${limits.maxFiles} per upload`;
+        return `每次最多可上传 ${limits.maxFiles} 个文件`;
     }
 
     const maxBytesPerFile = limits.maxFileSizeMb * MEGABYTE;
@@ -38,14 +38,14 @@ export const validateUploadBatch = (files: readonly File[], limits: UploadValida
 
     for (const file of files) {
         if (file.size > maxBytesPerFile) {
-            return `File "${file.name}" is larger than ${limits.maxFileSizeMb} MB`;
+            return `文件“${file.name}”超过 ${limits.maxFileSizeMb} MB`;
         }
 
         totalBytes += file.size;
     }
 
     if (totalBytes > maxTotalBytes) {
-        return `Total upload size exceeds the ${limits.maxTotalSizeMb} MB limit`;
+        return `上传文件总大小超过 ${limits.maxTotalSizeMb} MB`;
     }
 
     return null;

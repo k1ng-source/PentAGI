@@ -33,12 +33,12 @@ interface InputSearchProps {
  * through `handleClear`. A second `Escape` on an empty field collapses + blurs.
  */
 export function InputSearch({
-    ariaLabel = 'Search',
+    ariaLabel = '搜索',
     className,
     hotkey = 'f',
     maxWidth = 140,
     onSearchChange,
-    placeholder = 'Search...',
+    placeholder = '搜索…',
     searchQuery,
 }: InputSearchProps) {
     const [isExpanded, setIsExpanded] = useState(() => searchQuery.trim().length > 0);
@@ -247,7 +247,7 @@ export function InputSearch({
             {isExpanded && localValue ? (
                 <InputGroupAddon align="inline-end">
                     <InputGroupButton
-                        aria-label={`Clear ${ariaLabel.toLowerCase()}`}
+                        aria-label={`清除${ariaLabel}`}
                         onClick={handleClear}
                         type="button"
                     >

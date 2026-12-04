@@ -52,7 +52,7 @@ function Knowledge() {
         }
 
         if (!knowledge) {
-            toast.error('Knowledge document not found');
+            toast.error('未找到知识文档');
             navigate(routes.knowledges, { replace: true });
         }
     }, [isNew, isLoadingKnowledge, knowledge, loadError, navigate]);
@@ -99,7 +99,7 @@ function Knowledge() {
                     <ErrorState
                         message={loadError.message}
                         onRetry={() => refetch()}
-                        title="Error loading knowledge document"
+                        title="加载知识文档失败"
                     />
                 </div>
             </KnowledgeLayout>

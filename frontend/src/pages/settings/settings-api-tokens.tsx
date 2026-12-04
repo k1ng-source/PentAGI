@@ -2,7 +2,7 @@ import type { ColumnDef } from '@tanstack/react-table';
 
 import { useMutation, useQuery, useSubscription } from '@apollo/client/react';
 import { addDays, addSeconds, differenceInSeconds, format, isPast, startOfDay } from 'date-fns';
-import { enUS } from 'date-fns/locale';
+import { zhCN } from 'date-fns/locale';
 import { CalendarIcon, Check, Copy, Ellipsis, ExternalLink, Key, Pencil, Plus, Trash, X } from 'lucide-react';
 import { useCallback, useId, useMemo, useState } from 'react';
 import { type Control, Controller, useFormState } from 'react-hook-form';
@@ -62,7 +62,7 @@ type APIToken = ApiTokenFragmentFragment;
 export const tokenNameSchema = z
     .string()
     .trim()
-    .refine((value) => [...value].length <= 100, 'Token name must be 100 characters or less')
+    .refine((value) => [...value].length <= 100, '令牌名称不能超过 100 个字符')
     .default('');
 
 const createTokenFormSchema = z.object({
@@ -71,7 +71,7 @@ const createTokenFormSchema = z.object({
     expiresAt: z
         .date()
         .nullable()
-        .refine((value) => value !== null, { message: 'Expiration date is required' }),
+        .refine((value) => value !== null, { message: '请选择到期日期' }),
     name: tokenNameSchema,
 });
 
@@ -109,16 +109,16 @@ const getStatusDisplay = (
 ): { label: string; variant: 'default' | 'destructive' | 'outline' | 'secondary' } => {
     if (token.status === 'active') {
         return isTokenExpired(token)
-            ? { label: 'expired', variant: 'destructive' }
-            : { label: 'active', variant: 'default' };
+            ? { label: '已过期', variant: 'destructive' }
+            : { label: '有效', variant: 'default' };
     }
 
     if (token.status === 'expired') {
-        return { label: 'expired', variant: 'destructive' };
+        return { label: '已过期', variant: 'destructive' };
     }
 
     if (token.status === 'revoked') {
-        return { label: 'revoked', variant: 'outline' };
+        return { label: '已撤销', variant: 'outline' };
     }
 
     return { label: token.status, variant: 'secondary' };
@@ -165,7 +165,7 @@ function CreateRowActions({
     return (
         <div className="flex justify-end">
             <Button
-                aria-label={isLoading ? 'Submitting…' : 'Submit'}
+                aria-label={isLoading ? '正在提交…' : '提交'}
                 className="shrink-0"
                 disabled={isLoading || !isValid}
                 onClick={onSubmit}
@@ -175,7 +175,7 @@ function CreateRowActions({
                 {isLoading ? <Spinner variant="circle" /> : <Check />}
             </Button>
             <Button
-                aria-label="Cancel"
+                aria-label="取消"
                 className="shrink-0"
                 onClick={onCancel}
                 size="icon-sm"
@@ -203,7 +203,7 @@ function EditRowActions({
     return (
         <div className="flex justify-end">
             <Button
-                aria-label={isLoading ? 'Submitting…' : 'Submit'}
+                aria-label={isLoading ? '正在提交…' : '提交'}
                 className="shrink-0"
                 disabled={isLoading || !isValid}
                 onClick={onSubmit}
@@ -213,7 +213,7 @@ function EditRowActions({
                 {isLoading ? <Spinner variant="circle" /> : <Check />}
             </Button>
             <Button
-                aria-label="Cancel"
+                aria-label="取消"
                 className="shrink-0"
                 onClick={onCancel}
                 size="icon-sm"
@@ -310,7 +310,7 @@ function SettingsAPITokens() {
                 setEditingTokenId(null);
                 editForm.reset(EDIT_TOKEN_DEFAULTS);
             } catch (error) {
-                toast.error('Failed to update token', {
+                toast.error('更新令牌失败', {
                     description: error instanceof Error ? error.message : undefined,
                 });
             }
@@ -364,7 +364,7 @@ function SettingsAPITokens() {
             setCreatingToken(false);
             createForm.reset(CREATE_TOKEN_DEFAULTS);
         } catch (error) {
-            toast.error('Failed to create token', {
+            toast.error('创建令牌失败', {
                 description: error instanceof Error ? error.message : undefined,
             });
         }
@@ -389,7 +389,7 @@ function SettingsAPITokens() {
 
                 setDeletingToken(null);
             } catch (error) {
-                toast.error('Failed to delete token', {
+                toast.error('删除令牌失败', {
                     description: error instanceof Error ? error.message : undefined,
                 });
             }
@@ -401,12 +401,12 @@ function SettingsAPITokens() {
         const success = await copyToClipboard(tokenId);
 
         if (success) {
-            toast.success('Token ID copied to clipboard');
+            toast.success('令牌 ID 已复制到剪贴板');
 
             return;
         }
 
-        toast.error('Failed to copy token ID to clipboard');
+        toast.error('复制令牌 ID 失败');
     }, []);
 
     const columns: ColumnDef<APIToken>[] = useMemo(
@@ -430,7 +430,7 @@ function SettingsAPITokens() {
                                         autoFocus
                                         className="h-8"
                                         id={createNameFieldId}
-                                        placeholder="Token name (optional)"
+                                        placeholder="令牌名称（可选）"
                                     />
                                 )}
                             />
@@ -449,7 +449,7 @@ function SettingsAPITokens() {
                                         autoFocus
                                         className="h-8"
                                         id={editNameFieldId}
-                                        placeholder="Token name (optional)"
+                                        placeholder="令牌名称（可选）"
                                     />
                                 )}
                             />
@@ -461,7 +461,7 @@ function SettingsAPITokens() {
                             className="truncate font-medium"
                             title={token.name || undefined}
                         >
-                            {token.name || <span className="text-muted-foreground font-normal italic">(unnamed)</span>}
+                            {token.name || <span className="text-muted-foreground font-normal italic">（未命名）</span>}
                         </div>
                     );
                 },
@@ -469,7 +469,7 @@ function SettingsAPITokens() {
                 header: ({ column }) => (
                     <DataTableColumnHeader
                         column={column}
-                        title="Name"
+                        title="名称"
                     />
                 ),
                 meta: { searchable: true },
@@ -482,7 +482,7 @@ function SettingsAPITokens() {
                     const isCreating = token.id === 'create-new';
 
                     if (isCreating) {
-                        return <div className="text-muted-foreground text-sm">N/A</div>;
+                        return <div className="text-muted-foreground text-sm">未提供</div>;
                     }
 
                     const tokenId = row.getValue('tokenId') as string;
@@ -491,7 +491,7 @@ function SettingsAPITokens() {
                         <div className="flex items-center gap-2">
                             <code className="text-sm">{tokenId}</code>
                             <Button
-                                aria-label="Copy token ID"
+                                aria-label="复制令牌 ID"
                                 className="size-6 p-0"
                                 onClick={() => handleCopyTokenId(tokenId)}
                                 variant="ghost"
@@ -505,10 +505,10 @@ function SettingsAPITokens() {
                 header: ({ column }) => (
                     <DataTableColumnHeader
                         column={column}
-                        title="Token ID"
+                        title="令牌 ID"
                     />
                 ),
-                meta: { columnMenuLabel: 'Token ID', searchable: true },
+                meta: { columnMenuLabel: '令牌 ID', searchable: true },
                 size: 200,
             },
             {
@@ -518,7 +518,7 @@ function SettingsAPITokens() {
                     const isCreating = token.id === 'create-new';
 
                     if (isCreating) {
-                        return <Badge variant="default">active</Badge>;
+                        return <Badge variant="default">有效</Badge>;
                     }
 
                     const isEditing = editingTokenId === token.tokenId;
@@ -540,15 +540,15 @@ function SettingsAPITokens() {
                                         value={field.value}
                                     >
                                         <SelectTrigger
-                                            aria-label="Token status"
+                                            aria-label="令牌状态"
                                             className="h-8 w-32"
                                         >
                                             <SelectValue />
                                         </SelectTrigger>
                                         <SelectContent>
                                             <SelectGroup>
-                                                <SelectItem value={TokenStatusEnum.Active}>active</SelectItem>
-                                                <SelectItem value={TokenStatusEnum.Revoked}>revoked</SelectItem>
+                                                <SelectItem value={TokenStatusEnum.Active}>有效</SelectItem>
+                                                <SelectItem value={TokenStatusEnum.Revoked}>已撤销</SelectItem>
                                             </SelectGroup>
                                         </SelectContent>
                                     </Select>
@@ -562,7 +562,7 @@ function SettingsAPITokens() {
                 header: ({ column }) => (
                     <DataTableColumnHeader
                         column={column}
-                        title="Status"
+                        title="状态"
                     />
                 ),
                 meta: { searchable: true },
@@ -594,9 +594,9 @@ function SettingsAPITokens() {
                                             >
                                                 <CalendarIcon className="mr-2 size-4" />
                                                 {field.value ? (
-                                                    format(field.value, 'd MMM yyyy', { locale: enUS })
+                                                    format(field.value, 'yyyy年M月d日', { locale: zhCN })
                                                 ) : (
-                                                    <span>Pick date</span>
+                                                    <span>选择日期</span>
                                                 )}
                                             </Button>
                                         </PopoverTrigger>
@@ -626,7 +626,7 @@ function SettingsAPITokens() {
                 header: ({ column }) => (
                     <DataTableColumnHeader
                         column={column}
-                        title="Expires"
+                        title="到期时间"
                     />
                 ),
                 size: 150,
@@ -644,7 +644,7 @@ function SettingsAPITokens() {
                     const isCreating = token.id === 'create-new';
 
                     if (isCreating) {
-                        return <div className="text-muted-foreground text-sm">N/A</div>;
+                        return <div className="text-muted-foreground text-sm">未提供</div>;
                     }
 
                     const dateString = row.getValue('createdAt') as string;
@@ -654,10 +654,10 @@ function SettingsAPITokens() {
                 header: ({ column }) => (
                     <DataTableColumnHeader
                         column={column}
-                        title="Created"
+                        title="创建时间"
                     />
                 ),
-                meta: { columnMenuLabel: 'Created' },
+                meta: { columnMenuLabel: '创建时间' },
                 size: 120,
                 sortingFn: (rowA, rowB) => {
                     const dateA = new Date(rowA.getValue('createdAt') as string);
@@ -699,7 +699,7 @@ function SettingsAPITokens() {
                             <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
                                     <Button
-                                        aria-label="Open menu"
+                                        aria-label="打开菜单"
                                         className="shrink-0"
                                         size="icon-sm"
                                         variant="ghost"
@@ -713,11 +713,11 @@ function SettingsAPITokens() {
                                 >
                                     <DropdownMenuItem onClick={() => handleEdit(token)}>
                                         <Pencil />
-                                        Edit
+                                        编辑
                                     </DropdownMenuItem>
                                     <DropdownMenuItem onClick={() => handleCopyTokenId(token.tokenId)}>
                                         <Copy />
-                                        Copy Token ID
+                                        复制令牌 ID
                                     </DropdownMenuItem>
                                     <DropdownMenuSeparator />
                                     <DropdownMenuItem
@@ -727,12 +727,12 @@ function SettingsAPITokens() {
                                         {isDeleteLoading && deletingToken?.tokenId === token.tokenId ? (
                                             <>
                                                 <Spinner variant="circle" />
-                                                Deleting...
+                                                正在删除…
                                             </>
                                         ) : (
                                             <>
                                                 <Trash />
-                                                Delete
+                                                删除
                                             </>
                                         )}
                                     </DropdownMenuItem>
@@ -778,11 +778,11 @@ function SettingsAPITokens() {
                 <>
                     <ContextMenuItem onClick={() => handleEdit(token)}>
                         <Pencil />
-                        Edit
+                        编辑
                     </ContextMenuItem>
                     <ContextMenuItem onClick={() => handleCopyTokenId(token.tokenId)}>
                         <Copy />
-                        Copy Token ID
+                        复制令牌 ID
                     </ContextMenuItem>
                     <ContextMenuSeparator />
                     <ContextMenuItem
@@ -790,7 +790,7 @@ function SettingsAPITokens() {
                         onClick={() => handleDeleteDialogOpen(token)}
                     >
                         <Trash />
-                        {isDeleteLoading && deletingToken?.tokenId === token.tokenId ? 'Deleting...' : 'Delete'}
+                        {isDeleteLoading && deletingToken?.tokenId === token.tokenId ? '正在删除…' : '删除'}
                     </ContextMenuItem>
                 </>
             );
@@ -801,19 +801,19 @@ function SettingsAPITokens() {
     const pageHeader = (
         <AppHeader>
             <AppHeaderContent>
-                <AppHeaderTitle icon={<Key className="size-4 shrink-0" />}>API Tokens</AppHeaderTitle>
+                <AppHeaderTitle icon={<Key className="size-4 shrink-0" />}>API 令牌</AppHeaderTitle>
             </AppHeaderContent>
             <AppHeaderActions>
                 <AppHeaderAction
                     icon={<Plus />}
-                    label="Create Token"
+                    label="创建令牌"
                     onClick={handleCreateNew}
                     variant="secondary"
                 />
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                         <Button
-                            aria-label="Developer tools"
+                            aria-label="开发者工具"
                             className="size-8 p-0"
                             size="sm"
                             variant="ghost"
@@ -856,8 +856,8 @@ function SettingsAPITokens() {
             return (
                 <div className="flex flex-1 flex-col gap-4 p-4">
                     <LoadingState
-                        description="Please wait while we fetch your API tokens"
-                        title="Loading tokens..."
+                        description="正在获取 API 令牌，请稍候"
+                        title="正在加载令牌…"
                     />
                 </div>
             );
@@ -870,7 +870,7 @@ function SettingsAPITokens() {
                     <ErrorState
                         message={error.message}
                         onRetry={refetch}
-                        title="Error loading tokens"
+                        title="加载令牌失败"
                     />
                 </div>
             );
@@ -886,10 +886,8 @@ function SettingsAPITokens() {
                             <EmptyMedia variant="icon">
                                 <Key />
                             </EmptyMedia>
-                            <EmptyTitle>No API tokens configured</EmptyTitle>
-                            <EmptyDescription>
-                                Create your first API token to access PentAGI programmatically
-                            </EmptyDescription>
+                            <EmptyTitle>尚未配置 API 令牌</EmptyTitle>
+                            <EmptyDescription>创建第一个 API 令牌，通过程序访问 PentAGI</EmptyDescription>
                         </EmptyHeader>
                         <EmptyContent>
                             <Button
@@ -897,7 +895,7 @@ function SettingsAPITokens() {
                                 variant="secondary"
                             >
                                 <Plus />
-                                Create Token
+                                创建令牌
                             </Button>
                         </EmptyContent>
                     </Empty>
@@ -910,10 +908,10 @@ function SettingsAPITokens() {
                 <DataTable<APIToken>
                     columns={columns}
                     data={creatingToken ? [createNewTokenPlaceholder, ...tokens] : tokens}
-                    empty={{ entityName: 'API tokens' }}
-                    filterPlaceholder="Filter tokens..."
+                    empty={{ entityName: 'API 令牌' }}
+                    filterPlaceholder="搜索令牌…"
                     filterValue={filter}
-                    label="API Tokens"
+                    label="API 令牌"
                     onFilterChange={setFilter}
                     onPageChange={handlePageChange}
                     pageIndex={currentPage}
@@ -933,10 +931,8 @@ function SettingsAPITokens() {
             >
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>API Token Created</DialogTitle>
-                        <DialogDescription>
-                            Copy this token now. You won't be able to see it again for security reasons.
-                        </DialogDescription>
+                        <DialogTitle>API 令牌已创建</DialogTitle>
+                        <DialogDescription>请立即复制此令牌。出于安全考虑，之后将无法再次查看。</DialogDescription>
                     </DialogHeader>
                     <div className="bg-muted rounded p-4">
                         <code className="text-sm break-all">{tokenSecret}</code>
@@ -949,16 +945,16 @@ function SettingsAPITokens() {
                                     const success = await copyToClipboard(tokenSecret);
 
                                     if (success) {
-                                        toast.success('Token copied to clipboard');
+                                        toast.success('令牌已复制到剪贴板');
                                     } else {
-                                        toast.error('Failed to copy token to clipboard');
+                                        toast.error('复制令牌失败');
                                     }
                                 }
                             }}
                             variant="secondary"
                         >
                             <Copy />
-                            Copy Token
+                            复制令牌
                         </Button>
                         <Button
                             className="flex-1"
@@ -968,20 +964,20 @@ function SettingsAPITokens() {
                             }}
                             variant="outline"
                         >
-                            Close
+                            关闭
                         </Button>
                     </div>
                 </DialogContent>
             </Dialog>
 
             <ConfirmationDialog
-                cancelText="Cancel"
-                confirmText="Delete"
+                cancelText="取消"
+                confirmText="删除"
                 handleConfirm={() => handleDelete(deletingToken?.tokenId)}
                 handleOpenChange={setIsDeleteDialogOpen}
                 isOpen={isDeleteDialogOpen}
                 itemName={deletingToken?.name || deletingToken?.tokenId}
-                itemType="token"
+                itemType="API 令牌"
             />
         </>
     );

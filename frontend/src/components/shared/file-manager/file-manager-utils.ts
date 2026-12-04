@@ -13,7 +13,7 @@ import {
     isToday,
     isValid,
 } from 'date-fns';
-import { enUS } from 'date-fns/locale';
+import { zhCN } from 'date-fns/locale';
 
 import type {
     FileManagerInternalNode,
@@ -64,30 +64,30 @@ export const formatModifiedRelative = (modifiedAt?: Date | string): string => {
     const years = differenceInYears(now, date);
 
     if (seconds < 60 || !minutes) {
-        return 'just now';
+        return '刚刚';
     }
 
     if (minutes < 60 || !hours) {
-        return `${minutes}m ago`;
+        return `${minutes} 分钟前`;
     }
 
     if (hours < 24 || !days) {
-        return `${hours}h ago`;
+        return `${hours} 小时前`;
     }
 
     if (days < 7 || !weeks) {
-        return `${days}d ago`;
+        return `${days} 天前`;
     }
 
     if (weeks < 4 || !months) {
-        return `${weeks}w ago`;
+        return `${weeks} 周前`;
     }
 
     if (months < 12 || !years) {
-        return `${months}mo ago`;
+        return `${months} 个月前`;
     }
 
-    return `${years}y ago`;
+    return `${years} 年前`;
 };
 
 /**
@@ -100,9 +100,7 @@ export const formatModifiedRelative = (modifiedAt?: Date | string): string => {
  *   - same calendar year  → `d MMM, HH:mm` (e.g. `15 Apr, 14:32`)
  *   - any other year      → `d MMM yyyy, HH:mm` (e.g. `15 Apr 2024, 14:32`)
  *
- * Locale is forced to `en-US` so day/month tokens stay stable regardless of
- * the user's browser locale (matches the rest of the FileManager UI strings,
- * which are English-only by default).
+ * The formatter uses the Chinese locale so month labels match the localized interface.
  */
 export const formatModifiedAbsolute = (modifiedAt?: Date | string): string => {
     if (!modifiedAt) {
@@ -120,10 +118,10 @@ export const formatModifiedAbsolute = (modifiedAt?: Date | string): string => {
     }
 
     if (isThisYear(date)) {
-        return format(date, 'd MMM, HH:mm', { locale: enUS });
+        return format(date, 'M月d日 HH:mm', { locale: zhCN });
     }
 
-    return format(date, 'd MMM yyyy, HH:mm', { locale: enUS });
+    return format(date, 'yyyy年M月d日 HH:mm', { locale: zhCN });
 };
 
 /** Strip trailing slashes from a `pathPrefix`. Empty / `'/'` collapse to `''`. */
@@ -596,9 +594,9 @@ export const collectSubtreePaths = (node: FileManagerInternalNode): string[] => 
     return result;
 };
 
-export const pluralizeItems = (count: number): string => (count === 1 ? 'item' : 'items');
+export const pluralizeItems = (_count: number): string => '项';
 
-export const pluralizeItemsEnglish = (count: number): string => `${count} ${pluralizeItems(count)}`;
+export const pluralizeItemsEnglish = (count: number): string => `${count} 项`;
 
 /**
  * Recursively sum every file's `size` inside a node's subtree. Synthetic group

@@ -152,8 +152,8 @@ function ResourcesCopyDialogForm({ files, onClose }: ResourcesCopyDialogFormProp
     // Convention: stay enabled until the first submit, then reflect validity (so an invalid submit surfaces
     // errors instead of a silently-dead button). Mirrors FormSubmitButton's requireValid gate.
     const isSubmitDisabled = form.formState.isSubmitted && !form.formState.isValid;
-    const titleText = isMulti ? `Copy ${files.length} items` : files[0].isDir ? 'Copy directory' : 'Copy resource';
-    const overwriteCtaLabel = isMulti ? `Copy ${files.length} with overwrite` : 'Copy with overwrite';
+    const titleText = isMulti ? `复制 ${files.length} 个项目` : files[0].isDir ? '复制目录' : '复制资源';
+    const overwriteCtaLabel = isMulti ? `覆盖复制 ${files.length} 个项目` : '覆盖复制';
 
     return (
         <>
@@ -165,10 +165,10 @@ function ResourcesCopyDialogForm({ files, onClose }: ResourcesCopyDialogFormProp
                     </DialogTitle>
                     <DialogDescription>
                         {isMulti ? (
-                            <>Duplicate every selected item into the destination directory.</>
+                            <>将所有选中项目复制到目标目录。</>
                         ) : (
                             <>
-                                Duplicate <code>{files[0].path}</code> to a new path.
+                                将 <code>{files[0].path}</code> 复制到新路径。
                             </>
                         )}
                     </DialogDescription>
@@ -185,26 +185,21 @@ function ResourcesCopyDialogForm({ files, onClose }: ResourcesCopyDialogFormProp
                             name="destination"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>{isMulti ? 'Destination directory' : 'Destination path'}</FormLabel>
+                                    <FormLabel>{isMulti ? '目标目录' : '目标路径'}</FormLabel>
                                     <FormControl>
                                         <Input
                                             {...field}
                                             autoComplete="off"
                                             autoFocus
                                             disabled={isCopying}
-                                            placeholder={
-                                                isMulti ? 'Leave empty to copy into the library root' : undefined
-                                            }
+                                            placeholder={isMulti ? '留空表示复制到资源库根目录' : undefined}
                                         />
                                     </FormControl>
                                     <FormDescription>
                                         {isMulti ? (
-                                            <>
-                                                Relative directory inside your library. Leave empty for the root. Each
-                                                item keeps its current filename.
-                                            </>
+                                            <>资源库中的相对目录。留空表示根目录。每个项目保留当前文件名。</>
                                         ) : (
-                                            <>Relative path inside your library.</>
+                                            <>资源库中的相对路径。</>
                                         )}
                                     </FormDescription>
                                     <FormMessage />
@@ -219,7 +214,7 @@ function ResourcesCopyDialogForm({ files, onClose }: ResourcesCopyDialogFormProp
                                 type="button"
                                 variant="outline"
                             >
-                                Cancel
+                                取消
                             </Button>
                             <OverwriteButtons
                                 isDisabled={isSubmitDisabled}
@@ -229,7 +224,7 @@ function ResourcesCopyDialogForm({ files, onClose }: ResourcesCopyDialogFormProp
                                 }}
                                 overwriteLabel={overwriteCtaLabel}
                                 primaryIcon={Copy}
-                                primaryLabel="Copy"
+                                primaryLabel="复制"
                                 primaryType="submit"
                             />
                         </div>

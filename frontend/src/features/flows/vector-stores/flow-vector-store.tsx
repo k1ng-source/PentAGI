@@ -9,7 +9,7 @@ import FlowAgentIcon from '@/features/flows/agents/flow-agent-icon';
 import { VectorStoreAction } from '@/graphql/types';
 import { copyMessageToClipboard } from '@/lib/clipboard';
 import { matchesSearchTerm } from '@/lib/text-filter';
-import { formatDate } from '@/lib/utils/format';
+import { formatDate, formatName } from '@/lib/utils/format';
 
 import FlowVectorStoreActionIcon from './flow-vector-store-action-icon';
 
@@ -24,31 +24,30 @@ const getDescription = (log: VectorStoreLogFragmentFragment) => {
     } = JSON.parse(filter) || {};
 
     let description = '';
-    const prefix = action === VectorStoreAction.Store ? 'Stored' : 'Retrieved';
-    const preposition = action === VectorStoreAction.Store ? 'in' : 'from';
+    const prefix = action === VectorStoreAction.Store ? '已存储' : '已检索';
 
     if (docType) {
         if (docType === 'memory') {
-            description += `${prefix} ${preposition} memory`;
+            description += `${prefix}记忆`;
         } else {
-            description += `${prefix} ${docType}`;
+            description += `${prefix}${formatName(docType)}`;
         }
     }
 
     if (codeLang) {
-        description += `${description ? ' on' : 'On'} ${codeLang} language`;
+        description += `${description ? '，' : ''}编程语言：${codeLang}`;
     }
 
     if (toolName) {
-        description += `${description ? ' by' : 'By'} ${toolName} tool`;
+        description += `${description ? '，' : ''}工具：${toolName}`;
     }
 
     if (guideType) {
-        description += `${description ? ' about' : 'About'} ${guideType}`;
+        description += `${description ? '，' : ''}指南类型：${formatName(guideType)}`;
     }
 
     if (answerType) {
-        description += `${description ? ' as' : 'As'} a ${answerType}`;
+        description += `${description ? '，' : ''}答案类型：${formatName(answerType)}`;
     }
 
     return description;
@@ -127,7 +126,7 @@ function FlowVectorStore({ log, searchValue = '' }: FlowVectorStoreProps) {
                             className="cursor-pointer"
                             onClick={() => setIsDetailsVisible(!isDetailsVisible)}
                         >
-                            {isDetailsVisible ? 'Hide details' : 'Show details'}
+                            {isDetailsVisible ? '收起详情' : '展开详情'}
                         </div>
                         {isDetailsVisible && (
                             <>
@@ -162,19 +161,19 @@ function FlowVectorStore({ log, searchValue = '' }: FlowVectorStoreProps) {
                             onClick={handleCopy}
                         />
                     </TooltipTrigger>
-                    <TooltipContent>Copy</TooltipContent>
+                    <TooltipContent>复制</TooltipContent>
                 </Tooltip>
                 <span className="text-muted-foreground/50">{formatDate(new Date(createdAt))}</span>
                 {taskId && (
                     <>
                         <span className="text-muted-foreground/50">|</span>
-                        <span className="text-muted-foreground/50">Task ID: {taskId}</span>
+                        <span className="text-muted-foreground/50">任务 ID：{taskId}</span>
                     </>
                 )}
                 {subtaskId && (
                     <>
                         <span className="text-muted-foreground/50">|</span>
-                        <span className="text-muted-foreground/50">Subtask ID: {subtaskId}</span>
+                        <span className="text-muted-foreground/50">子任务 ID：{subtaskId}</span>
                     </>
                 )}
             </div>
